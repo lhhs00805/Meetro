@@ -3,6 +3,7 @@ package com.meetro;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonParseException;
 import com.google.gson.JsonParser;
 
 import java.io.IOException;
@@ -75,9 +76,18 @@ public class JsonLoader {
     }
 
     private static JsonObject readJson(Path file) throws IOException {
+        JsonElement json;
         try (Reader reader = Files.newBufferedReader(file)) {
-            return JsonParser.parseReader(reader).getAsJsonObject();
+            json = JsonParser.parseReader(reader);
+        } catch (JsonParseException e) {
+            throw new IOException("Invalid JSON in " + file.getFileName()
+                    + ": " + e.getMessage(), e);
         }
+        if (!json.isJsonObject()) {
+            throw new IOException("Invalid JSON in " + file.getFileName()
+                    + ": the file must start with { and end with }");
+        }
+        return json.getAsJsonObject();
     }
 
     private static List<Path> jsonFiles(Path directory) throws IOException {
