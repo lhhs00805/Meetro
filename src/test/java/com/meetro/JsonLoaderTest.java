@@ -125,4 +125,28 @@ class JsonLoaderTest {
         assertEquals("Missing field 'facilities' in gongneung.json",
                 exception.getMessage());
     }
+
+        @Test
+    void loadFacilitiesWithBrokenJson() throws IOException {
+        Path directory = Files.createDirectory(tempDir.resolve("facilities"));
+        Files.writeString(directory.resolve("gangnam.json"), "{ \"station\": \"Gangnam\"");
+
+        IOException exception = assertThrows(IOException.class,
+                () -> JsonLoader.loadFacilities(directory));
+
+        assertTrue(exception.getMessage().startsWith("Invalid JSON in gangnam.json: "),
+                exception.getMessage());
+    }
+
+    @Test
+    void loadLinesWithEmptyFile() throws IOException {
+        Path directory = Files.createDirectory(tempDir.resolve("lines"));
+        Files.writeString(directory.resolve("line2.json"), "");
+
+        IOException exception = assertThrows(IOException.class,
+                () -> JsonLoader.loadLines(directory));
+
+        assertEquals("Invalid JSON in line2.json: the file must start with { and end with }",
+                exception.getMessage());
+    }
 }
