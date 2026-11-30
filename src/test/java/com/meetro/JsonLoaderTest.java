@@ -1,4 +1,3 @@
-
 package com.meetro;
 
 import org.junit.jupiter.api.Test;
@@ -70,5 +69,60 @@ class JsonLoaderTest {
         assertEquals(3, facilities.get(0).scoreFor("walk"));
         assertEquals(0, facilities.get(0).scoreFor("movie"));
         assertEquals(0, facilities.get(0).scoreFor("unknown"));
+    }
+
+    @Test
+    void loadLinesWithMissingLineField() throws IOException {
+        Path directory = Files.createDirectory(tempDir.resolve("lines"));
+
+        Files.writeString(directory.resolve("line3.json"), """
+                {
+                    "circular": false,
+                    "stations": []
+                }
+                """);
+
+        IOException exception = assertThrows(
+                IOException.class,
+                () -> JsonLoader.loadLines(directory));
+
+        assertEquals("Missing field 'line' in line3.json",
+                exception.getMessage());
+    }
+
+    @Test
+    void loadFacilitiesWithMissingStationField() throws IOException {
+        Path directory = Files.createDirectory(tempDir.resolve("facilities"));
+
+        Files.writeString(directory.resolve("invalid.json"), """
+                {
+                    "facilities": {}
+                }
+                """);
+
+        IOException exception = assertThrows(
+                IOException.class,
+                () -> JsonLoader.loadFacilities(directory));
+
+        assertEquals("Missing field 'station' in invalid.json",
+                exception.getMessage());
+    }
+
+    @Test
+    void loadFacilitiesWithMissingFacilitiesField() throws IOException {
+        Path directory = Files.createDirectory(tempDir.resolve("facilities"));
+
+        Files.writeString(directory.resolve("gongneung.json"), """
+                {
+                    "station": "Gongneung"
+                }
+                """);
+
+        IOException exception = assertThrows(
+                IOException.class,
+                () -> JsonLoader.loadFacilities(directory));
+
+        assertEquals("Missing field 'facilities' in gongneung.json",
+                exception.getMessage());
     }
 }

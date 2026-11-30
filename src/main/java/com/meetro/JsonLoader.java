@@ -1,4 +1,3 @@
-
 package com.meetro;
 
 import com.google.gson.JsonArray;
@@ -20,6 +19,15 @@ import java.util.stream.Stream;
  * Loads subway lines and facility scores from JSON files.
  */
 public class JsonLoader {
+        private static JsonElement requireField(
+            JsonObject json, String field, Path file)
+            throws IOException {
+        if (!json.has(field) || json.get(field).isJsonNull()) {
+            throw new IOException("Missing field '" + field
+                    + "' in " + file.getFileName());
+        }
+        return json.get(field);
+    }
 
     public static List<Line> loadLines(Path directory) throws IOException {
         List<Line> lines = new ArrayList<>();
@@ -27,15 +35,15 @@ public class JsonLoader {
         for (Path file : jsonFiles(directory)) {
             JsonObject json = readJson(file);
 
-            String name = json.get("line").getAsString();
-            boolean circular = json.get("circular").getAsBoolean();
+            String name = requireField(json, "line", file).getAsString();
+            boolean circular = requireField(json, "circular", file).getAsBoolean();
 
             List<String> stations = new ArrayList<>();
-            JsonArray stationArray = json.getAsJsonArray("stations");
+            JsonArray stationArray = requireField(json, "stations", file).getAsJsonArray();
 
             for (JsonElement element : stationArray) {
                 JsonObject station = element.getAsJsonObject();
-                stations.add(station.get("name").getAsString());
+                stations.add(requireField(station, "name", file).getAsString());
             }
 
             lines.add(new Line(name, circular, stations));
@@ -51,9 +59,8 @@ public class JsonLoader {
         for (Path file : jsonFiles(directory)) {
             JsonObject json = readJson(file);
 
-            String station = json.get("station").getAsString();
-            JsonObject scoresJson = json.getAsJsonObject("facilities");
-
+            String station = requireField(json, "station", file).getAsString();
+            JsonObject scoresJson = requireField(json, "facilities", file).getAsJsonObject();
             Map<String, Integer> scores = new TreeMap<>();
 
             for (Map.Entry<String, JsonElement> entry
