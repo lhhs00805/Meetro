@@ -126,7 +126,7 @@ class JsonLoaderTest {
                 exception.getMessage());
     }
 
-        @Test
+    @Test
     void loadFacilitiesWithBrokenJson() throws IOException {
         Path directory = Files.createDirectory(tempDir.resolve("facilities"));
         Files.writeString(directory.resolve("gangnam.json"), "{ \"station\": \"Gangnam\"");
