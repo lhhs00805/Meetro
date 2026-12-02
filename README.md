@@ -88,39 +88,46 @@ All data is stored as JSON files, so you can contribute **without writing Java c
 ```
 data/
 ├── lines/         subway lines and stations
-└── facilities/    places around each station
+└── facilities/    facility scores around each station
 ```
 
-**Line file** (`data/lines/line2.json`)
+**Line file** (`data/lines/line7.json`, first 3 of 22 stations)
 
 ```json
 {
-  "line": "Line 2",
-  "circular": true,
+  "line": "Line 7",
+  "circular": false,
   "stations": [
-    { "name": "City Hall", "elevator": true },
-    { "name": "Euljiro 1(il)-ga", "elevator": true }
+    { "name": "Nowon" },
+    { "name": "Junggye" },
+    { "name": "Hagye" }
   ]
 }
 ```
 
-Stations listed next to each other are connected. If `circular` is `true`, the last station is also connected to the first one.
+Stations listed next to each other are connected. If `circular` is `true` (as in `line2.json`), the last station is also connected to the first one. If two line files have a station with exactly the same name, Meetro connects them as one transfer station.
 
-**Facility file** (`data/facilities/hongik-univ.json`)
+**Facility file** (`data/facilities/gangnam.json`)
 
 ```json
 {
-  "station": "Hongik Univ.",
+  "station": "Gangnam",
   "updated": "2026-11",
-  "facilities": { "food": 5, "cafe": 5, "movie": 2, "karaoke": 4, "study": 3, "walk": 3 },
-  "places": [
-    { "name": "Example Café", "type": "cafe" }
-  ]
+  "source": "Naver Map search within 700m of the station, checked 2026-11-19",
+  "facilities": { "food": 5, "cafe": 5, "movie": 4, "karaoke": 5, "study": 5, "walk": 2 },
+  "places": []
 }
 ```
 
-Each facility score is from **0** (none) to **5** (a lot).
+| Field | Used by Meetro? | What to write |
+| --- | --- | --- |
+| `station` | Yes (required) | The same name as in the line files |
+| `facilities` | Yes (required) | A score from **0** (none) to **5** (a lot) for each purpose: `food`, `cafe`, `movie`, `karaoke`, `study`, `walk`. A missing purpose counts as 0. |
+| `updated` | No (for people) | The month you checked the data, e.g. `2026-11` |
+| `source` | No (for people) | Where and how you counted, and the date |
+| `places` | No | Leave it as `[]` for now. It is kept for the planned "nearby places" feature. |
 
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to score each purpose.
 
 ## Getting started
 
@@ -181,8 +188,9 @@ We use AI tools during development. For each feature, we record what we asked th
 
 ## Data sources
 
-- Station data: _to be added (we will list every public data source we use)_
-- Facility scores: collected and rated by the Meetro team and contributors
+- **Station names and line order:** the official English station names on the Seoul Metro subway map. Our naming rules are in #6.
+- **Facility scores:** counted by the Meetro team with Naver Map search within 700m (about a 10-minute walk) of each station, checked on 2026-11-19 (#16). Each facility file also records this in its `source` field.
+- If you add data from another public source, please list it here.
 
 ## License
 
