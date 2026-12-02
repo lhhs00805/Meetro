@@ -83,6 +83,9 @@ public class JsonLoader {
             throw new IOException("Invalid JSON in " + file.getFileName()
                     + ": " + e.getMessage(), e);
         }
+        if (json.isJsonNull()) {
+            throw new IOException("Invalid JSON in " + file.getFileName() + ": the file is empty");
+        }
         if (!json.isJsonObject()) {
             throw new IOException("Invalid JSON in " + file.getFileName()
                     + ": the file must start with { and end with }");

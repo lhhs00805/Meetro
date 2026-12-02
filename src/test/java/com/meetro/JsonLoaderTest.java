@@ -146,6 +146,18 @@ class JsonLoaderTest {
         IOException exception = assertThrows(IOException.class,
                 () -> JsonLoader.loadLines(directory));
 
+        assertEquals("Invalid JSON in line2.json: the file is empty",
+                exception.getMessage());
+    }
+
+    @Test
+    void loadLinesWithJsonArray() throws IOException {
+        Path directory = Files.createDirectory(tempDir.resolve("lines"));
+        Files.writeString(directory.resolve("line2.json"), "[]");
+
+        IOException exception = assertThrows(IOException.class,
+                () -> JsonLoader.loadLines(directory));
+
         assertEquals("Invalid JSON in line2.json: the file must start with { and end with }",
                 exception.getMessage());
     }
