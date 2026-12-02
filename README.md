@@ -2,7 +2,7 @@
 
 **Meet + Metro.** Meetro finds a fair subway station for your group, based on everyone's travel time and what you want to do there.
 
-> 🚧 **Work in progress.** Meetro is being built as a team project for the Open Source Software course at Seoul National University of Science and Technology (Fall 2026). The console demo works now. Some features below are planned and not finished yet.
+> 🚧 **Work in progress.** Meetro is being built as a team project for the Open Source Software course at Seoul National University of Science and Technology (Fall 2026). Both the console demo and the Java Swing GUI are available. Some features below are planned and not finished yet.
 
 ## Why Meetro?
 
@@ -72,7 +72,7 @@ This is a real result from the current data. With the "longest trip" mode, Ttuks
 | Core | Find the fairest station from each person's starting station (BFS) | ✅ Done |
 | Core | Purpose-based recommendation (food, cafe, movie, karaoke, study, walk) | ✅ Done |
 | Core | Console demo: enter stations and purpose, show top 3 | ✅ Done |
-| Extension | Simple local UI (Java Swing) | 📝 Planned |
+| Extension | Simple local UI (Java Swing) | ✅ Done |
 | Extension | Collect facility data automatically with an API | 📝 Planned |
 | Extension | Show nearby places and map search links | 📝 Planned |
 | Extension | Personal travel conditions (e.g. "at most 1 transfer", "stations with elevators only") | 📝 Planned |
@@ -155,6 +155,39 @@ Then answer the questions:
 | How should we compare travel? | `1` or Enter: fair (default), `2`: total |
 
 If you type something wrong, Meetro asks again.
+
+### Run Meetro with GUI
+
+Meetro also provides a simple graphical user interface (GUI) built with Java Swing.
+
+Run the following command from the project folder:
+
+```bash
+mvn -q compile exec:java -Dexec.mainClass=com.meetro.GuiMain
+```
+
+The GUI requires a desktop environment that supports Java Swing. If you use WSL, make sure GUI applications are supported.
+
+#### How to use the GUI
+
+1. Enter the starting station of each person.
+2. Use **Add person** or **Remove** to set the group size (2–6 people).
+3. Select a purpose: Food, Cafe, Movie, Karaoke, Study, or Walk.
+4. Select a travel mode: **Fair** (default) or **Total**.
+5. Click **Find meeting stations** to see the recommendations.
+
+The GUI displays:
+
+- Up to 3 recommended meeting stations
+- Overall scores (0–100) and facility scores (0–5)
+- The number of stops and estimated travel time for each person
+- Error messages for empty or unknown station names
+- Station name suggestions for partial matches
+- Notes about travel time estimates and facility data coverage
+
+The GUI uses the same recommendation algorithm and station matching rules as the console version. Station names must currently be entered in English.
+
+The original console version is still available with `mvn -q compile exec:java`.
 
 ### Travel modes
 
