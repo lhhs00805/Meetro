@@ -2,7 +2,7 @@
 
 **Meet + Metro.** Meetro finds a fair subway station for your group, based on everyone's travel time and what you want to do there.
 
-> 🚧 **Work in progress.** Meetro is being built as a team project for the Open Source Software course at Seoul National University of Science and Technology (Fall 2026). Some features below are planned and not finished yet.
+> 🚧 **Work in progress.** Meetro is being built as a team project for the Open Source Software course at Seoul National University of Science and Technology (Fall 2026). The console demo works now. Some features below are planned and not finished yet.
 
 ## Why Meetro?
 
@@ -31,34 +31,54 @@ University students and friend groups in Seoul who meet often but find it hard t
 
    - **Distance score**: higher when the person who travels the longest still arrives quickly. You can also choose the smallest total travel time instead.
    - **Facility score**: higher when the station has more places for your purpose.
-6. Meetro shows the **top 3 stations**, how long each person needs to travel, 2–3 nearby places, and a map search link.
+6. Meetro shows the **top 3 stations**, how many stops and minutes each person needs to travel, and the facility score for your purpose.
 
 ## Example output
 
+Three friends start from Gongneung, Hongik Univ., and Gangnam and want to go to a café:
+
 ```
-Purpose: Café
-Rank 1. Euljiro 3(sam)-ga   (score 81)
-   - Minsu  (Gangnam):        6 stops, about 12 min
-   - Jiwon  (Hongik Univ.):   7 stops, about 14 min
-   - Myeongju (Gongneung):   8 stops, about 16 min
-   Map: https://map.naver.com/... (search: "Euljiro 3(sam)-ga café")
+===== Recommended stations for Cafe =====
+
+1. Ttukseom  (score 100)
+   Person 1 (Gongneung): 13 stops, about 26 min
+   Person 2 (Hongik Univ.): 14 stops, about 28 min
+   Person 3 (Gangnam): 12 stops, about 24 min
+   Cafe score: 5 / 5
+
+2. Wangsimni  (score 95)
+   Person 1 (Gongneung): 15 stops, about 30 min
+   Person 2 (Hongik Univ.): 12 stops, about 24 min
+   Person 3 (Gangnam): 14 stops, about 28 min
+   Cafe score: 5 / 5
+
+3. Konkuk Univ.  (score 89)
+   Person 1 (Gongneung): 11 stops, about 22 min
+   Person 2 (Hongik Univ.): 16 stops, about 32 min
+   Person 3 (Gangnam): 10 stops, about 20 min
+   Cafe score: 5 / 5
+
+* Score compares the stations in this search (0-100).
+* Travel time is an estimate (about 2 minutes per stop). Transfer time is not included.
+* Only stations with facility data (12 of 64) can be recommended.
 ```
 
-
-> **Note:** The travel times and scores in the example above are illustrative values, not actual measured data. Travel time is estimated at about 2 minutes per stop and may differ from real travel times.
-
+This is a real result from the current data. With the "longest trip" mode, Ttukseom is first because nobody travels more than 14 stops.
 
 ## Features
 
-| Priority | Feature |
-| --- | --- |
-| Core | Find the fairest station from each person's starting station (BFS) |
-| Core | Purpose-based recommendation (food, cafe, movie, karaoke, study, walk) |
-| Extension | Show nearby places and map search links |
-| Extension | Personal travel conditions (e.g. "at most 1 transfer", "stations with elevators only") |
-| Extension | Fairness history: give priority to people who traveled far last time |
-| Stretch | Return-home deadline and departure time for each person |
-| Stretch | Total cost (transport fare + expected spending) |
+| Priority | Feature | Status |
+| --- | --- | --- |
+| Core | Find the fairest station from each person's starting station (BFS) | ✅ Done |
+| Core | Purpose-based recommendation (food, cafe, movie, karaoke, study, walk) | ✅ Done |
+| Core | Console demo: enter stations and purpose, show top 3 | ✅ Done |
+| Extension | Simple local UI (Java Swing) | 📝 Planned |
+| Extension | Collect facility data automatically with an API | 📝 Planned |
+| Extension | Show nearby places and map search links | 📝 Planned |
+| Extension | Personal travel conditions (e.g. "at most 1 transfer", "stations with elevators only") | 📝 Planned |
+| Extension | Fairness history: give priority to people who traveled far last time | 📝 Planned |
+| Stretch | Return-home deadline and departure time for each person | 📝 Planned |
+| Stretch | Total cost (transport fare + expected spending) | 📝 Planned |
 
 
 ## Data
@@ -104,27 +124,51 @@ Each facility score is from **0** (none) to **5** (a lot).
 
 ## Getting started
 
-> Meetro is currently under development. The commands below will be available as implementation progresses.
-
 ### Requirements
 
 - Java 17 or later
 - Apache Maven
 
-### Installation and testing
+### Install and test
 
 ```bash
 git clone https://github.com/lhhs00805/Meetro.git
 cd Meetro
-mvn compile
 mvn test
 ```
 
-### Running the application
+### Run Meetro
 
-The application run command will be added after the main class is implemented.
+Run this **from the project folder** (the folder that has `data/`), because Meetro reads the data files from there:
 
-> Note: The project is still in development. Some features and tests are not yet implemented.
+```bash
+mvn -q compile exec:java
+```
+
+Then answer the questions:
+
+| Question | What you can type |
+| --- | --- |
+| How many people? | a number from 2 to 6 |
+| Starting station | a station name in English. Upper/lower case, spaces, and symbols are ignored (`hongik univ` works for "Hongik Univ."), and the part in parentheses is optional (`euljiro 3-ga` works for "Euljiro 3(sam)-ga"). Type `list` to see all stations. |
+| What do you want to do? | a number (1–6) or a name (`food`, `cafe`, `movie`, `karaoke`, `study`, `walk`) |
+| How should we compare travel? | `1` or Enter: fair (default), `2`: total |
+
+If you type something wrong, Meetro asks again.
+
+### Travel modes
+
+- **Fair (default):** make the longest trip as short as possible, so nobody has to travel much more than the others.
+- **Total:** make everyone's travel added together as small as possible. One person may travel much more than the others.
+
+## Current limitations
+
+- Only **Line 2 and part of Line 7** (64 stations) are on the map.
+- Only **12 stations** have facility data, so only these 12 can be recommended.
+- Travel time is an estimate: about **2 minutes per stop**. Transfer time and waiting time are not included.
+- The score (0–100) compares the stations **within one search**, so the top station usually gets 90–100.
+- Station names must be typed in English.
+- Food and café scores are 5 at almost every station, so for these purposes the ranking depends mostly on travel. We are looking at better data in #20.
 
 ## Contributing
 

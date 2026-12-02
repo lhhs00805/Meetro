@@ -1,8 +1,29 @@
-
 package com.meetro;
 
+import java.io.IOException;
+import java.nio.file.Path;
+import java.util.List;
+import java.util.Scanner;
+
+/**
+ * Starts Meetro in the console.
+ * Run it from the project folder, because the data is read from data/.
+ */
 public class Main {
     public static void main(String[] args) {
-        System.out.println("Welcome to Meetro!");
+        List<Line> lines;
+        List<Facility> facilities;
+        try {
+            lines = JsonLoader.loadLines(Path.of("data", "lines"));
+            facilities = JsonLoader.loadFacilities(Path.of("data", "facilities"));
+        } catch (IOException e) {
+            System.out.println("Could not read the data files: " + e.getMessage());
+            System.out.println("Please run Meetro from the project folder (the folder that has data/).");
+            return;
+        }
+
+        MeetroService service = new MeetroService(new SubwayGraph(lines), facilities);
+        new ConsoleApp(new Scanner(System.in), System.out, service).run();
     }
 }
+
