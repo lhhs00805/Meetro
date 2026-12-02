@@ -12,6 +12,8 @@ import java.util.Scanner;
  */
 public class ConsoleApp {
 
+    private static final int STATIONS_PER_LINE = 6;
+
     /** Thrown when there is no more input (e.g. the input stream ends). */
     private static class InputEndedException extends RuntimeException {
     }
@@ -95,8 +97,12 @@ public class ConsoleApp {
         StationMatcher matcher = service.matcher();
         while (true) {
             String text = readLine("Person " + person + " starting station (type 'list' to see all): ").trim();
+            if (text.isEmpty()) {
+                out.println("  Please enter a station name.");
+                continue;
+            }
             if (text.equalsIgnoreCase("list")) {
-                out.println("  " + String.join(", ", matcher.allStations()));
+                printStationList(matcher.allStations());
                 continue;
             }
             String station = matcher.find(text);
@@ -110,6 +116,14 @@ public class ConsoleApp {
                 out.println("  Unknown station: \"" + text + "\". Did you mean: "
                         + String.join(", ", similar) + "?");
             }
+        }
+    }
+
+    /** Prints the stations a few per line, so the list is easy to read. */
+    private void printStationList(List<String> stations) {
+        for (int i = 0; i < stations.size(); i += STATIONS_PER_LINE) {
+            List<String> line = stations.subList(i, Math.min(i + STATIONS_PER_LINE, stations.size()));
+            out.println("  " + String.join(", ", line));
         }
     }
 
@@ -130,8 +144,8 @@ public class ConsoleApp {
 
     private TravelMode askTravelMode() {
         out.println("\nHow should we compare travel?");
-        out.println("  1. Longest trip: the person who travels the most arrives soonest (fair, default)");
-        out.println("  2. Total trip: everyone's travel added together is the smallest");
+        out.println("  1. Fair (default): make the longest trip as short as possible");
+        out.println("  2. Total: make everyone's travel added together as small as possible");
         while (true) {
             TravelMode mode = InputRules.parseTravelMode(readLine("Your choice (Enter = 1): "));
             if (mode != null) {

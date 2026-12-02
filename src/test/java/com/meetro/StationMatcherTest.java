@@ -27,6 +27,13 @@ class StationMatcherTest {
     }
 
     @Test
+    void findsAStationWithoutThePartInParentheses() {
+        assertEquals("Euljiro 3(sam)-ga", matcher.find("Euljiro 3-ga"));
+        assertEquals("Euljiro 3(sam)-ga", matcher.find("euljiro 3ga"));
+        assertEquals(List.of("Euljiro 3(sam)-ga"), matcher.suggest("euljiro 3"));
+    }
+
+    @Test
     void returnsNullForUnknownOrEmptyText() {
         assertNull(matcher.find("Seoul Station"));
         assertNull(matcher.find("   "));

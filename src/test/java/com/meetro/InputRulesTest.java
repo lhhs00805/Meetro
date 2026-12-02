@@ -3,6 +3,8 @@ package com.meetro;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
+import java.util.Set;
+
 import org.junit.jupiter.api.Test;
 
 class InputRulesTest {
@@ -34,6 +36,12 @@ class InputRulesTest {
         assertNull(InputRules.parsePurpose("0"));
         assertNull(InputRules.parsePurpose("7"));
         assertNull(InputRules.parsePurpose("shopping"));
+    }
+
+    @Test
+    void purposesMatchTheRecommender() {
+        // The menu (InputRules) and the Recommender must know the same purposes
+        assertEquals(Recommender.PURPOSES, Set.copyOf(InputRules.PURPOSES));
     }
 
     @Test

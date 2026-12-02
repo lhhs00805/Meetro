@@ -150,16 +150,16 @@ Then answer the questions:
 | Question | What you can type |
 | --- | --- |
 | How many people? | a number from 2 to 6 |
-| Starting station | a station name in English. Upper/lower case, spaces, and symbols are ignored (`hongik univ` works for "Hongik Univ."). Type `list` to see all stations. |
+| Starting station | a station name in English. Upper/lower case, spaces, and symbols are ignored (`hongik univ` works for "Hongik Univ."), and the part in parentheses is optional (`euljiro 3-ga` works for "Euljiro 3(sam)-ga"). Type `list` to see all stations. |
 | What do you want to do? | a number (1–6) or a name (`food`, `cafe`, `movie`, `karaoke`, `study`, `walk`) |
-| How should we compare travel? | `1` or Enter: longest trip (fair, default), `2`: total trip |
+| How should we compare travel? | `1` or Enter: fair (default), `2`: total |
 
 If you type something wrong, Meetro asks again.
 
 ### Travel modes
 
-- **Longest trip (default):** the station where the person who travels the most arrives soonest. This keeps it fair.
-- **Total trip:** the station where everyone's travel added together is the smallest. One person may travel much more than the others.
+- **Fair (default):** make the longest trip as short as possible, so nobody has to travel much more than the others.
+- **Total:** make everyone's travel added together as small as possible. One person may travel much more than the others.
 
 ## Current limitations
 

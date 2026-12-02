@@ -82,6 +82,21 @@ class ConsoleAppTest {
     }
 
     @Test
+    void asksForANameWhenTheStationIsEmpty() {
+        String output = run("2\n\nA\nE\n2\n1\nN\n");
+
+        assertTrue(output.contains("Please enter a station name."), output);
+        assertTrue(output.contains("Person 1 (A)"), output);
+    }
+
+    @Test
+    void showsTheFairTravelModeText() {
+        String output = run("2\nA\nE\n2\n1\nN\n");
+
+        assertTrue(output.contains("1. Fair (default): make the longest trip as short as possible"), output);
+    }
+
+    @Test
     void stopsCleanlyWhenTheInputEnds() {
         String output = run("2\nA\n");
 

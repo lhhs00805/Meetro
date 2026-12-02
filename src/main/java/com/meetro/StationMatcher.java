@@ -9,6 +9,7 @@ import java.util.Map;
  * Finds stations by the name a user types.
  * Upper/lower case, spaces, and symbols are ignored:
  * "hongik univ" -> "Hongik Univ.", "childrens grand park" -> "Children's Grand Park".
+ * The part in parentheses is optional: "euljiro 3-ga" -> "Euljiro 3(sam)-ga".
  *
  * It does not print anything, so the console and a future GUI can both use it.
  */
@@ -23,6 +24,8 @@ public class StationMatcher {
         this.stations = graph.stations().stream().sorted().toList();
         for (String station : stations) {
             stationByKey.put(normalize(station), station);
+            // Also find "Euljiro 3(sam)-ga" when the user types "Euljiro 3-ga"
+            stationByKey.putIfAbsent(normalize(withoutParentheses(station)), station);
         }
     }
 
@@ -39,7 +42,7 @@ public class StationMatcher {
             return List.of();
         }
         return stations.stream()
-                .filter(s -> normalize(s).contains(key))
+                .filter(s -> normalize(s).contains(key) || normalize(withoutParentheses(s)).contains(key))
                 .limit(MAX_SUGGESTIONS)
                 .toList();
     }
@@ -47,6 +50,11 @@ public class StationMatcher {
     /** All station names, sorted A to Z. */
     public List<String> allStations() {
         return stations;
+    }
+
+    /** "Euljiro 3(sam)-ga" -> "Euljiro 3-ga". */
+    static String withoutParentheses(String text) {
+        return text.replaceAll("\\(.*?\\)", "");
     }
 
     /** Lower case, only letters and digits: "Children's Grand Park" -> "childrensgrandpark". */
