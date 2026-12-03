@@ -97,15 +97,25 @@ data/
 {
   "line": "Line 7",
   "circular": false,
+  "source": "Korean names and coordinates: 서울시 역사마스터 정보 (Seoul Metropolitan Government, Seoul Open Data; license: 이용허락범위 제한 없음 = no limits on use), downloaded 2026-12-03. A transfer station uses the midpoint of its rows.",
   "stations": [
-    { "name": "Nowon" },
-    { "name": "Junggye" },
-    { "name": "Hagye" }
+    { "name": "Nowon", "ko": "노원", "lat": 37.654836, "lng": 127.060462 },
+    { "name": "Junggye", "ko": "중계", "lat": 37.644583, "lng": 127.064303 },
+    { "name": "Hagye", "ko": "하계", "lat": 37.636352, "lng": 127.06799 }
   ]
 }
 ```
 
 Stations listed next to each other are connected. If `circular` is `true` (as in `line2.json`), the last station is also connected to the first one. If two line files have a station with exactly the same name, Meetro connects them as one transfer station.
+
+| Field | Used by Meetro? | What to write |
+| --- | --- | --- |
+| `line` | Yes (required) | The line name, e.g. `Line 7` |
+| `circular` | Yes (required) | `true` only if the line is a loop, like Line 2 |
+| `name` | Yes (required) | The official English station name |
+| `ko` | Not yet (planned Korean search, #38) | The Korean name without the sub-name in parentheses, e.g. `교대` |
+| `lat`, `lng` | Not yet (for the facility counting tools, #20) | Latitude and longitude in decimal degrees |
+| `source` | No (for people) | Where the Korean names and coordinates come from, their license, and the date |
 
 **Facility file** (`data/facilities/gangnam.json`)
 
@@ -189,6 +199,7 @@ We use AI tools during development. For each feature, we record what we asked th
 ## Data sources
 
 - **Station names and line order:** the official English station names on the Seoul Metro subway map. Our naming rules are in #6.
+- **Korean station names and coordinates:** 서울시 역사마스터 정보 from Seoul Open Data (data.seoul.go.kr), downloaded on 2026-12-03 (#32). Its license has no limits on use (이용허락범위 제한 없음). Konkuk Univ. has one row for Line 2 and one for Line 7, so we use the midpoint of the two rows.
 - **Facility scores:** counted by the Meetro team with Naver Map search within 700m (about a 10-minute walk) of each station, checked on 2026-11-19 (#16). Each facility file also records this in its `source` field.
 - If you add data from another public source, please list it here.
 
