@@ -133,19 +133,17 @@ This is the easiest way to contribute. Facility files are in `data/facilities/`.
 
 ### Step by step
 
-1. Copy an existing file, for example `data/facilities/hongik-univ.json`.
-2. Rename it using the station's English name in lowercase with hyphens (e.g. `gangnam.json`).
+1. Copy an existing file, for example `data/facilities/gangnam.json`.
+2. Rename it with the station's name (see [Station and file names](#station-and-file-names)), e.g. `hongik-univ.json`.
 3. Fill in the information:
 
 ```json
 {
   "station": "Gangnam",
   "updated": "2026-11",
-  "facilities": { "food": 5, "cafe": 5, "movie": 3, "karaoke": 4, "study": 4, "walk": 2 },
-  "places": [
-    { "name": "Example Café", "type": "cafe" },
-    { "name": "Example Restaurant", "type": "food" }
-  ]
+  "source": "Naver Map search within 700m of the station, checked 2026-11-19",
+  "facilities": { "food": 5, "cafe": 5, "movie": 4, "karaoke": 5, "study": 5, "walk": 2 },
+  "places": []
 }
 ```
 
@@ -153,23 +151,59 @@ This is the easiest way to contribute. Facility files are in `data/facilities/`.
 
 ### How to score facilities (0–5)
 
-Count places within about a **10-minute walk** from the station.
+Count the places within **700m (about a 10-minute walk)** of the station with a map app search. We use Naver Map. Map search results are not exact (ads, closed places), so the ranges get wider for higher scores.
 
-| Score | Meaning |
+| Score | food, cafe | karaoke, study | movie (theaters) |
+| --- | --- | --- | --- |
+| 0 | 0 | 0 | 0 |
+| 1 | 1–3 | 1 | – |
+| 2 | 4–8 | 2–3 | – |
+| 3 | 9–15 | 4–6 | 1 |
+| 4 | 16–30 | 7–10 | 2 |
+| 5 | 31+ | 11+ | 3+ |
+
+For `movie`, one theater is already enough for the purpose, so it starts from 3.
+
+`walk` is based on what kind of place is near the station:
+
+| Score | walk |
 | --- | --- |
-| 0 | None |
-| 1 | 1–2 places |
-| 2 | A few places |
-| 3 | Many places, easy to find one |
-| 4 | Lots of places, popular area for this purpose |
-| 5 | One of the best areas in Seoul for this purpose |
+| 0 | No park or walking path |
+| 1 | One small park |
+| 2 | Two or more small parks |
+| 3 | One large park or a stream walking path |
+| 4 | Both a large park and a stream walking path |
+| 5 | A Han River park or a large park (e.g. Seoul Forest, Olympic Park) |
+
+These are the rules used for the current hand-collected data (#10). In #20, we are working on calculating the scores from public data: food, cafe, karaoke, and study with a collection tool, and movie and walk with separate code. This section will be updated when those PRs are merged.
 
 ### Rules for facility data
 
 - Use the purpose keys exactly: `food`, `cafe`, `movie`, `karaoke`, `study`, `walk`.
-- Add 2–3 places for each purpose with a score of 1 or more, if you can.
+- Write a `"source"`: the map app or data you used, the search area, and the date you checked.
 - Update `"updated"` to the year and month you checked (e.g. `"2026-11"`).
+- Leave `"places"` as `[]` for now.
 - Only add information you checked yourself. **Do not copy text, reviews, or photos from map services or other websites.**
+
+### Station and file names
+
+These rules were decided in #6.
+
+- **Station names:** use the official English names on the Seoul Metro map.
+  - Remove sub-names in parentheses: "Jamsil(Songpa-gu Office)" → `Jamsil`
+  - Keep number readings that are part of the name: `Euljiro 3(sam)-ga`
+  - Use exactly the same name in every file. A transfer station is recognized when two lines use the same name.
+- **File names:** made from the station name in four steps, so a file name has only lowercase letters, numbers, and hyphens.
+  1. Remove the part in parentheses.
+  2. Change all letters to lowercase.
+  3. Change every space or symbol (`.`, `'`, `&`, `-`) to a hyphen. Two or more hyphens in a row become one.
+  4. Remove a hyphen at the start or the end.
+
+  Examples:
+  - `Hongik Univ.` → `hongik-univ.json`
+  - `Euljiro 3(sam)-ga` → `euljiro-3-ga.json`
+  - `Children's Grand Park` → `children-s-grand-park.json`
+  - `Seoul Nat'l Univ. of Education` → `seoul-nat-l-univ-of-education.json`
 
 ---
 
@@ -179,11 +213,13 @@ Line files are in `data/lines/`.
 
 ```json
 {
-  "line": "Line 2",
-  "circular": true,
+  "line": "Line 7",
+  "circular": false,
+  "source": "Korean names and coordinates: 서울시 역사마스터 정보 (Seoul Metropolitan Government, Seoul Open Data; license: 이용허락범위 제한 없음 = no limits on use), downloaded 2026-12-03. A transfer station uses the midpoint of its rows.",
   "stations": [
-    { "name": "City Hall", "elevator": true },
-    { "name": "Euljiro 1(il)-ga", "elevator": true }
+    { "name": "Nowon", "ko": "노원", "lat": 37.654836, "lng": 127.060462 },
+    { "name": "Junggye", "ko": "중계", "lat": 37.644583, "lng": 127.064303 },
+    { "name": "Hagye", "ko": "하계", "lat": 37.636352, "lng": 127.06799 }
   ]
 }
 ```
@@ -191,8 +227,11 @@ Line files are in `data/lines/`.
 - List stations **in order**. Stations next to each other are connected.
 - Set `"circular": true` only if the line is a loop (like Line 2).
 - A branch line (a line that splits off) should be a separate file.
-- Use the **same station name** in every file. A transfer station is recognized when two lines use the same name.
+- Add `ko`, `lat`, and `lng` for every station, taken from a public source. Write the source, its license, and the date in the file's `"source"` field.
+- A transfer station must have the same `ko`, `lat`, and `lng` in every line file.
+- Follow the [station name rules](#station-and-file-names). A transfer station is recognized when two lines use the same name.
 - If you use public data, write the source in your PR and in the README's **Data sources** section.
+- Run `mvn test` before you open a PR. `LineDataTest` checks that every station has a Korean name and coordinates in the Seoul area, and that a transfer station has the same values in every line file.
 
 ---
 
