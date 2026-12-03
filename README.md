@@ -201,6 +201,9 @@ We use AI tools during development. For each feature, we record what we asked th
 - **Station names and line order:** the official English station names on the Seoul Metro subway map. Our naming rules are in #6.
 - **Korean station names and coordinates:** 서울시 역사마스터 정보 from Seoul Open Data (data.seoul.go.kr), downloaded on 2026-12-03 (#32). Its license has no limits on use (이용허락범위 제한 없음). Konkuk Univ. has one row for Line 2 and one for Line 7, so we use the midpoint of the two rows.
 - **Facility scores:** counted by the Meetro team with Naver Map search within 700m (about a 10-minute walk) of each station, checked on 2026-11-19 (#16). Each facility file also records this in its `source` field.
+- **Big parks (walk tool):** 전국도시공원정보표준데이터 from the Public Data Portal (data.go.kr, modified 2026-06-22) and 서울시 주요 공원현황 from Seoul Open Data (이용허락범위 제한 없음), downloaded on 2026-12-03 (#34). Forest trail points were picked on Google Maps.
+- **Han River park entrances (walk tool):** 한강공원 접근시설(나들목) 현황 from Seoul Open Data (공공누리 Type 1), downloaded on 2026-12-03 (#34).
+- Rows we fixed or left out are in `data/sources/corrections.json`, with the reason for each one.
 - If you add data from another public source, please list it here.
 
 ## License
