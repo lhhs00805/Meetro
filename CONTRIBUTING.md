@@ -193,10 +193,17 @@ These rules were decided in #6.
   - Remove sub-names in parentheses: "Jamsil(Songpa-gu Office)" → `Jamsil`
   - Keep number readings that are part of the name: `Euljiro 3(sam)-ga`
   - Use exactly the same name in every file. A transfer station is recognized when two lines use the same name.
-- **File names:** lowercase with hyphens, and no parentheses, periods, or apostrophes. A period or an apostrophe becomes a hyphen.
+- **File names:** made from the station name in four steps, so a file name has only lowercase letters, numbers, and hyphens.
+  1. Remove the part in parentheses.
+  2. Change all letters to lowercase.
+  3. Change every space or symbol (`.`, `'`, `&`, `-`) to a hyphen. Two or more hyphens in a row become one.
+  4. Remove a hyphen at the start or the end.
+
+  Examples:
   - `Hongik Univ.` → `hongik-univ.json`
   - `Euljiro 3(sam)-ga` → `euljiro-3-ga.json`
   - `Children's Grand Park` → `children-s-grand-park.json`
+  - `Seoul Nat'l Univ. of Education` → `seoul-nat-l-univ-of-education.json`
 
 ---
 
