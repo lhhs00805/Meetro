@@ -215,10 +215,11 @@ Line files are in `data/lines/`.
 {
   "line": "Line 7",
   "circular": false,
+  "source": "Korean names and coordinates: 서울시 역사마스터 정보 (Seoul Metropolitan Government, Seoul Open Data; license: 이용허락범위 제한 없음 = no limits on use), downloaded 2026-12-03. A transfer station uses the midpoint of its rows.",
   "stations": [
-    { "name": "Nowon" },
-    { "name": "Junggye" },
-    { "name": "Hagye" }
+    { "name": "Nowon", "ko": "노원", "lat": 37.654836, "lng": 127.060462 },
+    { "name": "Junggye", "ko": "중계", "lat": 37.644583, "lng": 127.064303 },
+    { "name": "Hagye", "ko": "하계", "lat": 37.636352, "lng": 127.06799 }
   ]
 }
 ```
@@ -226,8 +227,11 @@ Line files are in `data/lines/`.
 - List stations **in order**. Stations next to each other are connected.
 - Set `"circular": true` only if the line is a loop (like Line 2).
 - A branch line (a line that splits off) should be a separate file.
+- Add `ko`, `lat`, and `lng` for every station, taken from a public source. Write the source, its license, and the date in the file's `"source"` field.
+- A transfer station must have the same `ko`, `lat`, and `lng` in every line file.
 - Follow the [station name rules](#station-and-file-names). A transfer station is recognized when two lines use the same name.
 - If you use public data, write the source in your PR and in the README's **Data sources** section.
+- Run `mvn test` before you open a PR. `LineDataTest` checks that every station has a Korean name and coordinates in the Seoul area, and that a transfer station has the same values in every line file.
 
 ---
 

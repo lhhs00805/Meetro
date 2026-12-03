@@ -1,7 +1,7 @@
 {
   "line": "Line 7",
   "circular": false,
-  "source": "Korean names and coordinates: 서울시 역사마스터 정보 (Seoul Metropolitan Government, Seoul Open Data), downloaded 2026-12-03. A transfer station uses the midpoint of its rows.",
+  "source": "Korean names and coordinates: 서울시 역사마스터 정보 (Seoul Metropolitan Government, Seoul Open Data; license: 이용허락범위 제한 없음 = no limits on use), downloaded 2026-12-03. A transfer station uses the midpoint of its rows.",
   "stations": [
     { "name": "Nowon", "ko": "노원", "lat": 37.654836, "lng": 127.060462 },
     { "name": "Junggye", "ko": "중계", "lat": 37.644583, "lng": 127.064303 },
