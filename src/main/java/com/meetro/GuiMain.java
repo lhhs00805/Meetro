@@ -24,7 +24,7 @@ public class GuiMain {
             facilities = JsonLoader.loadFacilities(
                     Path.of("data", "facilities"));
 
-        } catch (IOException e) {
+        } catch (IOException | RuntimeException e) {
             SwingUtilities.invokeLater(() ->
                     JOptionPane.showMessageDialog(
                             null,

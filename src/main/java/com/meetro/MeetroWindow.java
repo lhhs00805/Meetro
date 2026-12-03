@@ -246,57 +246,16 @@ public class MeetroWindow extends JFrame {
                 validation.purpose(),
                 validation.mode());
 
-        showResults(results);
+        showResults(results, validation.purpose());
     }
 
-    private void showResults(List<StationResult> results) {
+    private void showResults(List<StationResult> results, String purpose) {
         if (results.isEmpty()) {
-            resultArea.setText(
-                    "No stations match the selected purpose.");
-
-            resultArea.setCaretPosition(0);
-            return;
+            resultArea.setText(ResultText.noResult(purpose));
+        } else {
+            // Same text as the console, from ResultText
+            resultArea.setText(String.join("\n", ResultText.results(results, purpose)));
         }
-
-        StringBuilder text = new StringBuilder();
-
-        text.append("Top ")
-                .append(results.size())
-                .append(" recommendations\n\n");
-
-        for (StationResult result : results) {
-            text.append("#")
-                    .append(result.rank())
-                    .append("  ")
-                    .append(result.station())
-                    .append("\n");
-
-            text.append("Score: ")
-                    .append(result.score())
-                    .append("/100\n");
-
-            text.append("Facility score: ")
-                    .append(result.facilityScore())
-                    .append("/5\n");
-
-            for (int i = 0; i < result.trips().size(); i++) {
-                StationResult.Trip trip = result.trips().get(i);
-
-                text.append("  Person ")
-                        .append(i + 1)
-                        .append(" (")
-                        .append(trip.start())
-                        .append("): ")
-                        .append(trip.stops())
-                        .append(" stops, about ")
-                        .append(trip.minutes())
-                        .append(" min\n");
-            }
-
-            text.append("\n");
-        }
-
-        resultArea.setText(text.toString());
         resultArea.setCaretPosition(0);
     }
 }

@@ -97,6 +97,14 @@ class ConsoleAppTest {
     }
 
     @Test
+    void asksForEnglishWhenTheStationIsKorean() {
+        String output = run("2\n홍익\nA\nE\n2\n1\nN\n");
+
+        assertTrue(output.contains("Please enter station names in English for now."), output);
+        assertTrue(output.contains("Person 1 (A)"), output);
+    }
+
+    @Test
     void stopsCleanlyWhenTheInputEnds() {
         String output = run("2\nA\n");
 

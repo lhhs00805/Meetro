@@ -101,6 +101,16 @@ class SearchFormTest {
     }
 
     @Test
+    void asksForEnglishWhenTheStationIsKorean() {
+        var result = form.validate(
+                List.of("홍익", "E"), "cafe", TravelMode.LONGEST);
+
+        assertFalse(result.isValid());
+        assertTrue(result.errors().get(0)
+                .contains("Please enter station names in English for now."));
+    }
+
+    @Test
     void producesSameResultsAsDirectServiceSearch() {
         for (TravelMode mode : List.of(
                 TravelMode.LONGEST, TravelMode.TOTAL)) {

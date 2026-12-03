@@ -53,17 +53,8 @@ public class SearchForm {
             String station = matcher.find(input);
 
             if (station == null) {
-                List<String> suggestions = matcher.suggest(input);
-
-                String message = person
-                        + ": Unknown station: " + input;
-
-                if (!suggestions.isEmpty()) {
-                    message += ". Did you mean: "
-                            + String.join(", ", suggestions) + "?";
-                }
-
-                errors.add(message);
+                errors.add(person + ": "
+                        + ResultText.unknownStation(input, matcher.suggest(input)));
             } else {
                 starts.add(station);
             }

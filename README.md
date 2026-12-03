@@ -163,8 +163,10 @@ Meetro also provides a simple graphical user interface (GUI) built with Java Swi
 Run the following command from the project folder:
 
 ```bash
-mvn -q compile exec:java -Dexec.mainClass=com.meetro.GuiMain
+mvn -q compile exec:java "-Dexec.mainClass=com.meetro.GuiMain"
 ```
+
+Keep the quotes around `-Dexec.mainClass=...`. Without them, Windows PowerShell splits the option and shows `Unknown lifecycle phase ".mainClass=com.meetro.GuiMain"`. The quoted command works in PowerShell, CMD, and Bash.
 
 The GUI requires a desktop environment that supports Java Swing. If you use WSL, make sure GUI applications are supported.
 
@@ -185,7 +187,7 @@ The GUI displays:
 - Station name suggestions for partial matches
 - Notes about travel time estimates and facility data coverage
 
-The GUI uses the same recommendation algorithm and station matching rules as the console version. Station names must currently be entered in English.
+The GUI uses the same recommendation algorithm, station matching rules, and result text as the console version. Station names must currently be entered in English; if you type a Korean name, Meetro asks you to use English for now.
 
 The original console version is still available with `mvn -q compile exec:java`.
 
