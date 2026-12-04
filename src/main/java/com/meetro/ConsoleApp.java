@@ -59,19 +59,12 @@ public class ConsoleApp {
 
     private void printResults(List<StationResult> results, String purpose) {
         if (results.isEmpty()) {
-            out.println("\nNo station has a place for \"" + purpose + "\" that everyone can reach.");
-            out.println("Try another purpose.");
+            out.println("\n" + ResultText.noResult(purpose));
             return;
         }
-        out.println("\n===== Recommended stations for " + capitalize(purpose) + " =====");
-        for (StationResult r : results) {
-            out.println("\n" + r.rank() + ". " + r.station() + "  (score " + r.score() + ")");
-            for (int i = 0; i < r.trips().size(); i++) {
-                StationResult.Trip trip = r.trips().get(i);
-                out.println("   Person " + (i + 1) + " (" + trip.start() + "): "
-                        + trip.stops() + " stops, about " + trip.minutes() + " min");
-            }
-            out.println("   " + capitalize(purpose) + " score: " + r.facilityScore() + " / 5");
+        out.println();
+        for (String line : ResultText.results(results, purpose)) {
+            out.println(line);
         }
         out.println();
         for (String note : service.notes()) {
@@ -110,12 +103,11 @@ public class ConsoleApp {
                 return station;
             }
             List<String> similar = matcher.suggest(text);
-            if (similar.isEmpty()) {
-                out.println("  Unknown station: \"" + text + "\". Type 'list' to see all stations.");
-            } else {
-                out.println("  Unknown station: \"" + text + "\". Did you mean: "
-                        + String.join(", ", similar) + "?");
+            String message = ResultText.unknownStation(text, similar);
+            if (similar.isEmpty() && !ResultText.containsKorean(text)) {
+                message += " Type 'list' to see all stations.";
             }
+            out.println("  " + message);
         }
     }
 
