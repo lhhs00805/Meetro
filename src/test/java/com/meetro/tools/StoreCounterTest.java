@@ -50,4 +50,10 @@ class StoreCounterTest {
         assertThrows(IllegalArgumentException.class,
                 () -> StoreCounter.count(STORES, "caffe"));
     }
+    
+    @Test
+    void unknownPurposeThrowsEvenWithNoStores() {
+        assertThrows(IllegalArgumentException.class,
+                () -> StoreCounter.count(List.of(), "caffe"));
+    }
 }
