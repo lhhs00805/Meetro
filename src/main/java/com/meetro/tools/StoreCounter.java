@@ -7,18 +7,18 @@ import java.util.List;
  * 
  * <p>Only food, cafe, karaoke, and study come from the store data.
  * Movie and walk come from other tools (#34, #36).
- * StoreCounter
  */
-
 public class StoreCounter {
 
     /** How many stores in the list match the purpose ("food", "cafe", "karaoke", or "study") */
     public static int count(List<Store> stores, String purpose) {
+        if (!List.of("food", "cafe", "karaoke", "study").contains(purpose)) {
+            throw new IllegalArgumentException("Unknown purpose: " + purpose);
+        }
         int count = 0;
         for (Store store : stores) {
             if (matches(store, purpose)) {
-                count++;
-                
+                count++;                
             }
         }
         return count;
@@ -35,8 +35,7 @@ public class StoreCounter {
         } else if (purpose.equals("study")) {
             return isStudy(store);
         } 
-        throw new IllegalArgumentException("Unknown purpose: " + purpose);
-        
+        throw new IllegalArgumentException("Unknown purpose: " + purpose);        
     }
 
     /** Food: I2, without bars (I211) and non-alcoholic drinks (I212). */
