@@ -3,6 +3,7 @@ package com.meetro;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Map;
 import java.util.Scanner;
 
 /**
@@ -13,8 +14,10 @@ public class Main {
     public static void main(String[] args) {
         List<Line> lines;
         List<Facility> facilities;
+        Map<String, String> koreanNames;
         try {
             lines = JsonLoader.loadLines(Path.of("data", "lines"));
+            koreanNames = JsonLoader.loadKoreanNames(Path.of("data", "lines"));
             facilities = JsonLoader.loadFacilities(Path.of("data", "facilities"));
         } catch (IOException e) {
             System.out.println("Could not read the data files: " + e.getMessage());
@@ -22,7 +25,7 @@ public class Main {
             return;
         }
 
-        MeetroService service = new MeetroService(new SubwayGraph(lines), facilities);
+        MeetroService service = new MeetroService(new SubwayGraph(lines), facilities, koreanNames);
         new ConsoleApp(new Scanner(System.in), System.out, service).run();
     }
 }

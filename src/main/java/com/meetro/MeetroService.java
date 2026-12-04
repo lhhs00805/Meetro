@@ -20,9 +20,14 @@ public class MeetroService {
     private final int stationsWithFacilities;
 
     public MeetroService(SubwayGraph graph, List<Facility> facilities) {
+        this(graph, facilities, Map.of());
+    }
+
+    public MeetroService(SubwayGraph graph, List<Facility> facilities,
+                        Map<String, String> koreanNames) {
         this.graph = graph;
         this.recommender = new Recommender(graph, facilities);
-        this.matcher = new StationMatcher(graph);
+        this.matcher = new StationMatcher(graph, koreanNames);
         for (Facility facility : facilities) {
             facilityByStation.put(facility.station(), facility);
         }

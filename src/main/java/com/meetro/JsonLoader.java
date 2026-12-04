@@ -20,7 +20,7 @@ import java.util.stream.Stream;
  * Loads subway lines and facility scores from JSON files.
  */
 public class JsonLoader {
-        private static JsonElement requireField(
+    private static JsonElement requireField(
             JsonObject json, String field, Path file)
             throws IOException {
         if (!json.has(field) || json.get(field).isJsonNull()) {
@@ -51,6 +51,38 @@ public class JsonLoader {
         }
 
         return lines;
+    }
+
+    /**
+     * Loads Korean names keyed by canonical English station names.
+     */
+    public static Map<String, String> loadKoreanNames(Path directory)
+            throws IOException {
+        Map<String, String> koreanNames = new TreeMap<>();
+
+        for (Path file : jsonFiles(directory)) {
+            JsonObject json = readJson(file);
+            JsonArray stationArray = requireField(
+                    json, "stations", file).getAsJsonArray();
+
+            for (JsonElement element : stationArray) {
+                JsonObject station = element.getAsJsonObject();
+
+                String name = requireField(
+                        station, "name", file).getAsString();
+
+                if (station.has("ko")
+                        && !station.get("ko").isJsonNull()) {
+                    String korean = station.get("ko").getAsString().trim();
+
+                    if (!korean.isEmpty()) {
+                        koreanNames.put(name, korean);
+                    }
+                }
+            }
+        }
+
+        return koreanNames;
     }
 
     public static List<Facility> loadFacilities(Path directory)
