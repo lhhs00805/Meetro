@@ -21,20 +21,26 @@ public class WalkReport {
     public static void main(String[] args) throws Exception {
         Path data = Path.of("data");
         Map<String, GeoPoint> stations = StationLocations.load(data.resolve("lines"));
-        WalkCounter counter = new WalkCounter(
+        WalkCounter counter = WalkCounter.withParkNames(
                 WalkData.loadParks(data.resolve("sources")),
-                WalkData.loadEntrances(data.resolve("sources")));
+                WalkData.loadHanRiverEntrances(data.resolve("sources")));
 
         List<String> rows = new ArrayList<>();
         rows.add("| Station | Big parks | Han River | Parks |");
         rows.add("| --- | --- | --- | --- |");
         for (Map.Entry<String, GeoPoint> station : stations.entrySet()) {
             WalkResult result = counter.count(station.getValue());
+            List<String> parks = new ArrayList<>();
+            for (String park : result.bigParks()) {
+                // the area helps us choose the size of a "very big" park in #20
+                double area = result.areaOf(park);
+                parks.add(park + (area == 0 ? " (trail)" : String.format(" (%.1fha)", area / 10_000)));
+            }
             rows.add(String.format("| %s | %d | %s | %s |",
                     station.getKey(),
                     result.bigParks().size(),
-                    result.hanRiver() ? "Yes" : "-",
-                    String.join(", ", result.bigParks())));
+                    result.hanRiver() ? String.join(", ", result.hanRiverParks()) : "-",
+                    String.join(", ", parks)));
         }
 
         Path out = Path.of("target", "walk-report.md");
