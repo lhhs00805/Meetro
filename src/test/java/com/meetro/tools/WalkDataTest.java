@@ -39,7 +39,8 @@ class WalkDataTest {
             JsonObject park = e.getAsJsonObject();
             assertTrue(park.get("area").getAsDouble() >= 10_000, park + " is smaller than 10,000㎡");
             String from = park.get("from").getAsString();
-            assertTrue(from.equals("standard") || from.equals("seoul"), park + " has from " + from);
+            assertTrue(from.equals("standard") || from.equals("seoul") || from.equals("upis"),
+                    park + " has from " + from);
         }
     }
 
@@ -97,6 +98,27 @@ class WalkDataTest {
     @Test
     void jayangStationIsNextToHanRiverPark() {
         assertTrue(counter.count(stations.get("Jayang")).hanRiver());
+    }
+
+    @Test
+    void gongneungStationHasHannaePark() {
+        // Before #35, Gongneung had only 경춘선숲길, because the standard data has only 4 parks in Nowon-gu.
+        assertTrue(counter.count(stations.get("Gongneung")).bigParks().contains("한내근린공원"));
+    }
+
+    @Test
+    void hagyeCountsJunggyeAndDeungnamuParksAsOne() {
+        // The two parks are joined by a footbridge, so they are one park in parks.json (corrections.json).
+        List<String> parks = counter.count(stations.get("Hagye")).bigParks();
+        assertTrue(parks.contains("중계·등나무근린공원"), parks.toString());
+        assertFalse(parks.contains("중계근린공원") || parks.contains("등나무근린공원"), parks.toString());
+    }
+
+    @Test
+    void streamParkAlongJungnangcheonIsNotCounted() {
+        // 강변공원(중랑천) is a long path along a stream, so it was left out (corrections.json).
+        assertFalse(counter.count(stations.get("Meokgol")).bigParks().stream()
+                .anyMatch(name -> name.contains("중랑천")));
     }
 
     @Test

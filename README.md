@@ -237,6 +237,7 @@ We use AI tools during development. For each feature, we record what we asked th
 - **Korean station names and coordinates:** 서울시 역사마스터 정보 from Seoul Open Data (data.seoul.go.kr), downloaded on 2026-12-03 (#32). Its license has no limits on use (이용허락범위 제한 없음). Konkuk Univ. has one row for Line 2 and one for Line 7, so we use the midpoint of the two rows.
 - **Facility scores:** counted by the Meetro team with Naver Map search within 700m (about a 10-minute walk) of each station, checked on 2026-11-19 (#16). Each facility file also records this in its `source` field.
 - **Big parks (walk tool):** 전국도시공원정보표준데이터 from the Public Data Portal (data.go.kr, modified 2026-06-22) and 서울시 주요 공원현황 from Seoul Open Data (이용허락범위 제한 없음), downloaded on 2026-12-03 (#34). Forest trail points were picked on Google Maps.
+- **Nowon-gu parks (walk tool):** 서울시 생활권계획 시설(공원) 공간정보 from Seoul Open Data (2018 data, 이용허락범위 제한 없음), downloaded on 2026-12-05 (#35). The standard data has only 4 parks in Nowon-gu, so we added the Nowon-gu parks of 10,000㎡ or more from this data. Parks built after 2018 are not in it.
 - **Han River park entrances (walk tool):** 한강공원 접근시설(나들목) 현황 from Seoul Open Data (공공누리 Type 1), downloaded on 2026-12-03 (#34).
 - Rows we fixed or left out are in `data/sources/corrections.json`, with the reason for each one.
 - If you add data from another public source, please list it here.

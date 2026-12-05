@@ -189,6 +189,24 @@
       "action": "changed to 37.508419, 126.9951",
       "reason": "Degrees, minutes, and seconds were written as a decimal (37°30'30.31\" was written as 37.303031).",
       "check": "Checked the new point on Naver Map: 반포동 1-10, at the entrance of Banpo Hangang Park."
+    },
+    {
+      "data": "서울시 생활권계획 시설(공원) 공간정보",
+      "item": "강변공원(중랑천)",
+      "field": "-",
+      "original": "A 32,200㎡ park along the Jungnangcheon stream",
+      "action": "excluded",
+      "reason": "It is a long path along a stream, and we do not count stream paths for walk (#34). A circle with the same area would also put it in the wrong place.",
+      "check": "Read the row and checked its shape."
+    },
+    {
+      "data": "서울시 생활권계획 시설(공원) 공간정보",
+      "item": "근린공원(중계), 근린공원(등나무)",
+      "field": "-",
+      "original": "Two parks: 중계 (22,625㎡) and 등나무 (23,566㎡)",
+      "action": "merged into one park: 중계·등나무근린공원, 46190.6㎡, at the area-weighted center (37.639911, 127.066455)",
+      "reason": "They are on both sides of Dongil-ro and joined by a footbridge, so people use them as one green space. Counting them as two would give Junggye and Hagye one extra park.",
+      "check": "Checked on Naver Map: 중계문화공원 and 등나무문화공원 are next to each other with a footbridge over Dongil-ro."
     }
   ]
 }
