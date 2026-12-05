@@ -18,7 +18,8 @@ class SearchFormTest {
             List.of(
                     new Facility("B", Map.of("cafe", 5)),
                     new Facility("C", Map.of("cafe", 3)),
-                    new Facility("D", Map.of("cafe", 1))));
+                    new Facility("D", Map.of("cafe", 1))),
+            Map.of("A", "강남", "E", "성수"));
 
     private final SearchForm form = new SearchForm(service.matcher());
 
@@ -100,14 +101,32 @@ class SearchFormTest {
                 .contains("Did you mean: Hongik Univ.?"));
     }
 
-    @Test
-    void asksForEnglishWhenTheStationIsKorean() {
+        @Test
+    void acceptsKoreanStationNames() {
         var result = form.validate(
-                List.of("홍익", "E"), "cafe", TravelMode.LONGEST);
+                List.of("강남역", "성수"), "cafe", TravelMode.LONGEST);
+
+        assertTrue(result.isValid());
+        assertEquals(List.of("A", "E"), result.starts());
+    }
+
+    @Test
+    void acceptsMixedEnglishAndKoreanNames() {
+        var result = form.validate(
+                List.of("강남", "E"), "cafe", TravelMode.LONGEST);
+
+        assertTrue(result.isValid());
+        assertEquals(List.of("A", "E"), result.starts());
+    }
+
+    @Test
+    void rejectsUnknownKoreanStation() {
+        var result = form.validate(
+                List.of("없는역", "E"), "cafe", TravelMode.LONGEST);
 
         assertFalse(result.isValid());
         assertTrue(result.errors().get(0)
-                .contains("Please enter station names in English for now."));
+                .contains("Unknown station: \"없는역\"."));
     }
 
     @Test
