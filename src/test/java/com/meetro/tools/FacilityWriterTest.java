@@ -10,35 +10,16 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class FacilityWriterTest {
 
-    private static final BigParkRule RULE = new BigParkRule(200_000, 2);
-
-    // 어린이대공원 (big), 마들근린공원 (small), 경춘선숲길 (a trail, area 0)
-    private static final WalkResult PARKS = new WalkResult(
-            List.of("어린이대공원", "마들근린공원", "경춘선숲길"), false,
-            Map.of("어린이대공원", 536_000.0, "마들근린공원", 67_157.0, "경춘선숲길", 0.0), List.of());
+    private static final WalkRule WALK = new WalkRule(200_000, 3, 3, 2, 1, List.of("불암산"));
+    private static final MovieRule MOVIE = new MovieRule(List.of("CGV", "롯데시네마", "메가박스", "CINE Q"), 3, 1);
 
     @Test
-    void veryBigParkCountsAsWeightAndOthersAsOne() {
-        assertEquals(2 + 1 + 1, FacilityWriter.walkCount(PARKS, RULE));
-    }
-
-    @Test
-    void parkJustUnderTheMinimumAreaCountsAsOne() {
-        WalkResult result = new WalkResult(List.of("A", "B"), false,
-                Map.of("A", 199_999.0, "B", 200_000.0), List.of());
-        assertEquals(1 + 2, FacilityWriter.walkCount(result, RULE));
-    }
-
-    @Test
-    void hanRiverParkCountsOnceAsAVeryBigPark() {
-        WalkResult result = new WalkResult(List.of(), true, Map.of(), List.of("뚝섬한강공원", "광나루한강공원"));
-        assertEquals(2, FacilityWriter.walkCount(result, RULE));
-    }
-
-    @Test
-    void walkPlacesSayTheSizeOfEachPark() {
-        WalkResult result = new WalkResult(PARKS.bigParks(), true, PARKS.areas(), List.of("뚝섬한강공원"));
-        List<JsonObject> places = FacilityWriter.walkPlaces(result, RULE);
+    void walkPlacesSayTheSizeOfEachParkAndLeaveOutMountains() {
+        WalkResult result = new WalkResult(
+                List.of("어린이대공원", "마들근린공원", "경춘선숲길", "불암산<시공원>"), true,
+                Map.of("어린이대공원", 536_000.0, "마들근린공원", 67_157.0, "경춘선숲길", 0.0, "불암산<시공원>", 5_332_422.0),
+                List.of("뚝섬한강공원"));
+        List<JsonObject> places = FacilityWriter.walkPlaces(result, WALK);
 
         assertEquals(List.of("어린이대공원:big", "마들근린공원:small", "경춘선숲길:trail", "뚝섬한강공원:big"),
                 places.stream().map(p -> p.get("name").getAsString() + ":" + p.get("size").getAsString()).toList());
@@ -46,10 +27,11 @@ class FacilityWriterTest {
     }
 
     @Test
-    void moviePlacesAreTheCinemaNames() {
-        List<JsonObject> places = FacilityWriter.moviePlaces(List.of("CGV 강남", "메가박스 강남"));
+    void moviePlacesSayIfACinemaIsAMultiplex() {
+        List<JsonObject> places = FacilityWriter.moviePlaces(List.of("CGV 강남", "강남비디오소극장"), MOVIE);
         assertEquals("CGV 강남", places.get(0).get("name").getAsString());
+        assertEquals("big", places.get(0).get("size").getAsString());
+        assertEquals("small", places.get(1).get("size").getAsString());
         assertEquals("movie", places.get(1).get("type").getAsString());
-        assertFalse(places.get(0).has("size"));
     }
 }

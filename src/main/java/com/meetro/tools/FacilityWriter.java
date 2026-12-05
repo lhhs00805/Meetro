@@ -16,22 +16,18 @@ import java.util.Map;
  * It changes only "movie", "walk", their places, "updated", and its own part of "source",
  * and keeps the other purposes from the store tool or from the hand-collected files.
  *
- * <p>Run it only after the score ranges and the big park rule are chosen in #20 and written
- * in data/sources/score-ranges.json. Without them it stops before writing anything.
+ * <p>The score rules are in data/sources/score-rules.json (see {@link MovieRule} and
+ * {@link WalkRule}). Without that file it stops before writing anything.
  *
  * <p>Run from the project folder:
  * {@code mvn -q compile exec:java "-Dexec.mainClass=com.meetro.tools.FacilityWriter"}
  */
 public class FacilityWriter {
 
-    static final List<String> PURPOSES = List.of("movie", "walk");
-
     public static void main(String[] args) throws Exception {
         Path data = Path.of("data");
         Path sources = data.resolve("sources");
-        Path rangesFile = sources.resolve("score-ranges.json");
-        Map<String, ScoreRanges> ranges = ScoreRanges.load(rangesFile, PURPOSES);
-        BigParkRule bigPark = BigParkRule.load(rangesFile);
+        ScoreRules rules = ScoreRules.load(sources.resolve("score-rules.json"));
 
         Map<String, GeoPoint> stations = StationLocations.load(data.resolve("lines"));
         MovieCounter movie = new MovieCounter(MovieData.loadCinemas(sources));
@@ -40,8 +36,8 @@ public class FacilityWriter {
 
         Path directory = data.resolve("facilities");
         Map<String, Path> files = FacilityFile.findFiles(directory);
-        String ownPart = "movie, walk: open cinemas, big parks, and Han River park entrances within 700m,"
-                + " counted from the data in data/sources/ (" + LocalDate.now() + ")";
+        String ownPart = "movie, walk: cinemas, parks, forest trails, and Han River park entrances within 700m"
+                + " from the data in data/sources/, scored with score-rules.json (" + LocalDate.now() + ")";
         String updated = YearMonth.now().toString();
 
         int newFiles = 0;
@@ -50,10 +46,10 @@ public class FacilityWriter {
             WalkResult parks = walk.count(station.getValue());
 
             Map<String, Integer> scores = new LinkedHashMap<>();
-            scores.put("movie", ranges.get("movie").score(cinemas.size()));
-            scores.put("walk", ranges.get("walk").score(walkCount(parks, bigPark)));
-            List<JsonObject> places = new ArrayList<>(moviePlaces(cinemas));
-            places.addAll(walkPlaces(parks, bigPark));
+            scores.put("movie", rules.movie().score(cinemas));
+            scores.put("walk", rules.walk().score(parks));
+            List<JsonObject> places = new ArrayList<>(moviePlaces(cinemas, rules.movie()));
+            places.addAll(walkPlaces(parks, rules.walk()));
 
             if (FacilityFile.write(directory, files, station.getKey(), scores, places, ownPart, updated)) {
                 newFiles++;
@@ -64,30 +60,16 @@ public class FacilityWriter {
     }
 
     /**
-     * A very big park counts as {@link BigParkRule#weight()} parks and any other park as 1.
-     * A near Han River park counts once, as a very big park.
-     */
-    static int walkCount(WalkResult result, BigParkRule rule) {
-        int count = 0;
-        for (String park : result.bigParks()) {
-            count += rule.isBig(result.areaOf(park)) ? rule.weight() : 1;
-        }
-        if (result.hanRiver()) {
-            count += rule.weight();
-        }
-        return count;
-    }
-
-    /**
      * The parks as places with a "size": "big" (a very big park or a Han River park),
-     * "small", or "trail" (a forest trail). Then a result can show the big parks by name
-     * and the others by kind, for example "어린이대공원, 1 small park".
+     * "small", or "trail" (a forest trail). Mountains that are not counted are left out.
+     * Then a result can show why a station got its score, for example "어린이대공원, 1 small park".
      */
-    static List<JsonObject> walkPlaces(WalkResult result, BigParkRule rule) {
+    static List<JsonObject> walkPlaces(WalkResult result, WalkRule rule) {
         List<JsonObject> places = new ArrayList<>();
         for (String park : result.bigParks()) {
-            double area = result.areaOf(park);
-            places.add(place(park, "walk", area == 0 ? "trail" : rule.isBig(area) ? "big" : "small"));
+            if (!rule.isExcluded(park)) {
+                places.add(place(park, "walk", rule.sizeOf(result.areaOf(park))));
+            }
         }
         for (String park : result.hanRiverParks()) {
             places.add(place(park, "walk", "big"));
@@ -95,10 +77,11 @@ public class FacilityWriter {
         return places;
     }
 
-    static List<JsonObject> moviePlaces(List<String> cinemas) {
+    /** The cinemas as places with a "size": "big" for a multiplex and "small" for other cinemas. */
+    static List<JsonObject> moviePlaces(List<String> cinemas, MovieRule rule) {
         List<JsonObject> places = new ArrayList<>();
         for (String cinema : cinemas) {
-            places.add(place(cinema, "movie", null));
+            places.add(place(cinema, "movie", rule.isMultiplex(cinema) ? "big" : "small"));
         }
         return places;
     }
@@ -107,9 +90,7 @@ public class FacilityWriter {
         JsonObject place = new JsonObject();
         place.addProperty("name", name);
         place.addProperty("type", type);
-        if (size != null) {
-            place.addProperty("size", size);
-        }
+        place.addProperty("size", size);
         return place;
     }
 }
