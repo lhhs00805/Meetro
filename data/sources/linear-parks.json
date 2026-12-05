@@ -1,0 +1,34 @@
+{
+  "source": "Forest trails from 서울시 주요 공원현황 (Seoul Open Data). They are official parks, but long and narrow, so each trail is a path of points joined by straight lines instead of a circle. The points were picked along the green trail on Google Maps on 2026-12-03 as Plus Codes, and changed to latitude and longitude (each Plus Code is a cell of about 14m). 경의선숲길 has only the part from Yeonnam-dong to Sinsu-dong; the rest (Daeheung to Wonhyo-ro) is more than 1km from every station on our map. 서울로7017 is left out (see corrections.json).",
+  "parks": [
+    {
+      "name": "경춘선숲길",
+      "plusCodes": ["J3F7+9X", "J3F6+9W", "J3J6+2P", "J3J8+F4", "J3JC+G6", "J3HF+PH", "J3GG+RG", "J3CH+98", "J39J+VP", "J3FR+74", "J3FR+44", "J3JX+CX", "J4P6+P7"],
+      "path": [
+        [37.623438, 127.064937],
+        [37.623438, 127.062313],
+        [37.630063, 127.061813],
+        [37.631187, 127.065313],
+        [37.631312, 127.070562],
+        [37.629312, 127.073937],
+        [37.627063, 127.076313],
+        [37.620937, 127.078312],
+        [37.619687, 127.081812],
+        [37.623188, 127.090312],
+        [37.622813, 127.090312],
+        [37.631062, 127.099937],
+        [37.636813, 127.110687]
+      ]
+    },
+    {
+      "name": "경의선숲길",
+      "plusCodes": ["HW89+V2", "HW6F+9J", "HW4H+9X", "HW3M+9F"],
+      "path": [
+        [37.567187, 126.917563],
+        [37.560938, 126.924063],
+        [37.555937, 126.929937],
+        [37.553438, 126.933688]
+      ]
+    }
+  ]
+}
