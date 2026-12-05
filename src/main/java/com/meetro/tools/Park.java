@@ -28,6 +28,11 @@ public record Park(String name, List<GeoPoint> points, double radius) {
         return new Park(name, points, 0);
     }
 
+    /** The area in ㎡ of a circle park, and 0 for a path (we do not know a trail's area). */
+    public double area() {
+        return Math.PI * radius * radius;
+    }
+
     /**
      * Distance in meters from a point to the nearest edge of the park.
      * It is 0 or less if the point is inside the circle.
