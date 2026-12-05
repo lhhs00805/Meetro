@@ -37,9 +37,9 @@ public final class ResultText {
     }
 
     /**
-    * Shown when a station name is not found.
-    * Suggestions are available for both English and Korean input.
-    */
+     * Shown when a station name is not found.
+     * Suggestions are available for both English and Korean input.
+     */
     public static String unknownStation(String text, List<String> suggestions) {
         String message = "Unknown station: \"" + text.trim() + "\".";
         if (!suggestions.isEmpty()) {

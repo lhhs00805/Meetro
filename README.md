@@ -221,6 +221,7 @@ The original console version is still available with `mvn -q compile exec:java`.
 - The score (0–100) compares the stations **within one search**, so the top station usually gets 90–100.
 - Station names can be entered in English or Korean, but recommendation results and station suggestions are currently displayed in English.
 - Korean input requires a compatible font and input method. In some WSL environments, users may need to press Tab or confirm the final character before moving to another input field.
+- In some Windows terminals, Korean text in **console** messages can appear broken (for example, `Unknown station: "��"`). The search itself still works, and the **GUI shows Korean correctly**, so we recommend the GUI for Korean input. This is tracked in a follow-up issue.
 - Food and café scores are 5 at almost every station, so for these purposes the ranking depends mostly on travel. We are looking at better data in #20.
 
 ## Contributing

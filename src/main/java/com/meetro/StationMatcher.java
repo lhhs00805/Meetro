@@ -6,9 +6,13 @@ import java.util.Locale;
 import java.util.Map;
 
 /**
- * Finds stations by English or Korean names.
- * Case, spaces, and symbols are ignored.
- * Korean names can be entered with or without the suffix "역".
+ * Finds stations by the name a user types, in English or Korean.
+ * Upper/lower case, spaces, and symbols are ignored:
+ * "hongik univ" -> "Hongik Univ.", "childrens grand park" -> "Children's Grand Park".
+ * The part in parentheses is optional: "euljiro 3-ga" -> "Euljiro 3(sam)-ga".
+ * Korean names work with or without "역": "강남", "강남역" -> "Gangnam".
+ *
+ * It does not print anything, so the console and the GUI can both use it.
  */
 public class StationMatcher {
 
@@ -28,6 +32,7 @@ public class StationMatcher {
 
         for (String station : stations) {
             stationByKey.put(normalize(station), station);
+            // Also find "Euljiro 3(sam)-ga" when the user types "Euljiro 3-ga"
             stationByKey.putIfAbsent(
                     normalize(withoutParentheses(station)), station);
         }
@@ -53,7 +58,10 @@ public class StationMatcher {
         return key.isEmpty() ? null : stationByKey.get(key);
     }
 
-    /** Returns up to 5 matching station suggestions. */
+    /**
+     * Up to 5 stations whose English or Korean name contains the text,
+     * e.g. "hongik" -> ["Hongik Univ."], "강" -> ["Gangbyeon", "Gangnam", ...].
+     */
     public List<String> suggest(String text) {
         String key = normalize(text);
 
@@ -74,10 +82,15 @@ public class StationMatcher {
         return stations;
     }
 
+    /** "Euljiro 3(sam)-ga" -> "Euljiro 3-ga". */
     static String withoutParentheses(String text) {
         return text.replaceAll("\\(.*?\\)", "");
     }
 
+    /**
+     * Lower case, only letters (English and Korean) and digits:
+     * "Children's Grand Park" -> "childrensgrandpark", "을지로 3가" -> "을지로3가".
+     */
     static String normalize(String text) {
         if (text == null) {
             return "";
