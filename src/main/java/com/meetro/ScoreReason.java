@@ -8,7 +8,7 @@ import java.util.Map;
 /**
  * Why a station got its facility score, so users can understand and trust it (#47).
  * For example: "노고산공원 +3, 경의선숲길 +2, 1 small park +1 (6 points, max 5)"
- * or "144 cafés within 700m".
+ * or "144 cafés within 700m (about the middle of our stations)".
  *
  * @param parts   places or groups of places with their points, e.g. "노고산공원" with 3 points
  * @param points  the points of all places added up (can be more than the score)
@@ -24,6 +24,18 @@ public record ScoreReason(List<Part> parts, int points, int score, Integer count
     private static final Map<String, String> PLACE_WORDS = Map.of(
             "food", "restaurants", "cafe", "cafés", "movie", "cinemas",
             "karaoke", "karaoke rooms", "study", "study cafés", "walk", "parks");
+
+    /**
+     * For a count, how the score compares with our other stations. The count ranges for stores
+     * are chosen so that each score has about a fifth of the stations (#20), so a store score is
+     * a comparison, not an amount: 242 restaurants can still be a 1.
+     */
+    private static final Map<Integer, String> COMPARED = Map.of(
+            1, "fewer than most of our stations",
+            2, "fewer than many of our stations",
+            3, "about the middle of our stations",
+            4, "more than many of our stations",
+            5, "more than most of our stations");
 
     /** Sizes in the order they are shown. */
     private static final List<String> SIZE_ORDER = List.of("big", "trail", "small");
@@ -127,7 +139,11 @@ public record ScoreReason(List<Part> parts, int points, int score, Integer count
     /** The reason as one line of text, or "" if there is nothing to explain. */
     public String text() {
         if (parts.isEmpty()) {
-            return count == null ? "" : count + " " + PLACE_WORDS.getOrDefault(purpose, "places") + " within 700m";
+            if (count == null) {
+                return "";
+            }
+            String text = count + " " + PLACE_WORDS.getOrDefault(purpose, "places") + " within 700m";
+            return COMPARED.containsKey(score) ? text + " (" + COMPARED.get(score) + ")" : text;
         }
         List<String> items = new ArrayList<>();
         for (Part part : parts) {

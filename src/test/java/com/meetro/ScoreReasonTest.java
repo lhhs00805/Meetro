@@ -65,9 +65,19 @@ class ScoreReasonTest {
     }
 
     @Test
-    void aCountIsShownWhenThereAreNoPlaces() {
-        assertEquals("144 cafés within 700m", ScoreReason.of(List.of(), 144, 4, "cafe").text());
-        assertEquals("1559 restaurants within 700m", ScoreReason.of(List.of(), 1559, 5, "food").text());
+    void aCountSaysHowTheScoreComparesWithOurStations() {
+        // store scores compare our stations, so 242 restaurants can still be a 1 (#20)
+        assertEquals("242 restaurants within 700m (fewer than most of our stations)",
+                ScoreReason.of(List.of(), 242, 1, "food").text());
+        assertEquals("144 cafés within 700m (about the middle of our stations)",
+                ScoreReason.of(List.of(), 144, 3, "cafe").text());
+        assertEquals("1559 restaurants within 700m (more than most of our stations)",
+                ScoreReason.of(List.of(), 1559, 5, "food").text());
+    }
+
+    @Test
+    void aCountWithScoreZeroHasNoComparison() {
+        assertEquals("0 study cafés within 700m", ScoreReason.of(List.of(), 0, 0, "study").text());
     }
 
     @Test
