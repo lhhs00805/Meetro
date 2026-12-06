@@ -48,6 +48,16 @@ public final class WalkData {
         return entrances;
     }
 
+    /** Han River park entrances with the name of the park each one leads to. */
+    public static List<Entrance> loadHanRiverEntrances(Path sources) throws IOException {
+        List<Entrance> entrances = new ArrayList<>();
+        for (JsonElement e : read(sources.resolve("hangang-entrances.json")).getAsJsonArray("entrances")) {
+            JsonObject entrance = e.getAsJsonObject();
+            entrances.add(new Entrance(entrance.get("park").getAsString(), point(entrance)));
+        }
+        return entrances;
+    }
+
     static GeoPoint point(JsonObject json) {
         return new GeoPoint(json.get("lat").getAsDouble(), json.get("lng").getAsDouble());
     }

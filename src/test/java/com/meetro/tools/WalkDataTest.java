@@ -72,6 +72,15 @@ class WalkDataTest {
     }
 
     @Test
+    void everyEntranceSaysWhichHanRiverParkItLeadsTo() throws IOException {
+        List<Entrance> entrances = WalkData.loadHanRiverEntrances(SOURCES);
+        assertEquals(62, entrances.size());
+        for (Entrance e : entrances) {
+            assertTrue(e.park().endsWith("한강공원"), e.park());
+        }
+    }
+
+    @Test
     void sebitseomEntranceUsesFixedCoordinates() throws IOException {
         // The source had 37.303031, 126.594236 (degrees and minutes written as a decimal).
         JsonObject sebitseom = WalkData.read(SOURCES.resolve("hangang-entrances.json"))

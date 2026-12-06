@@ -135,7 +135,7 @@ Stations listed next to each other are connected. If `circular` is `true` (as in
 | `facilities` | Yes (required) | A score from **0** (none) to **5** (a lot) for each purpose: `food`, `cafe`, `movie`, `karaoke`, `study`, `walk`. A missing purpose counts as 0. |
 | `updated` | No (for people) | The month you checked the data, e.g. `2026-11` |
 | `source` | No (for people) | Where and how you counted, and the date |
-| `places` | No | Leave it as `[]` for now. It is kept for the planned "nearby places" feature. |
+| `places` | No (not shown yet) | The places that were counted, so people can see why a station got its score. FacilityWriter writes cinemas (`"type": "movie"`, `"size"`: `"big"` for a multiplex, `"small"` for other cinemas) and parks (`"type": "walk"`, `"size"`: `"big"` for a very big park or a Han River park, `"small"`, or `"trail"` for a forest trail). If you add a file by hand, you can leave it as `[]`. |
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for how to score each purpose.
 
@@ -239,6 +239,7 @@ We use AI tools during development. For each feature, we record what we asked th
 - **Big parks (walk tool):** 전국도시공원정보표준데이터 from the Public Data Portal (data.go.kr, modified 2026-06-22) and 서울시 주요 공원현황 from Seoul Open Data (이용허락범위 제한 없음), downloaded on 2026-12-03 (#34). Forest trail points were picked on Google Maps.
 - **Nowon-gu parks (walk tool):** 서울시 생활권계획 시설(공원) 공간정보 from Seoul Open Data (2018 data, 이용허락범위 제한 없음), downloaded on 2026-12-05 (#35). The standard data has only 4 parks in Nowon-gu, so we added the Nowon-gu parks of 10,000㎡ or more from this data. Parks built after 2018 are not in it.
 - **Han River park entrances (walk tool):** 한강공원 접근시설(나들목) 현황 from Seoul Open Data (공공누리 Type 1), downloaded on 2026-12-03 (#34).
+- **Cinemas (movie tool):** 서울시 영화상영관 인허가 정보 from Seoul Open Data (이용허락범위 제한 없음), downloaded on 2026-12-03 (#36). Each row in the data is one screen, so screens at the same point count as one cinema, and only open screens are counted. The open status may not always be up to date.
 - Rows we fixed or left out are in `data/sources/corrections.json`, with the reason for each one.
 - If you add data from another public source, please list it here.
 

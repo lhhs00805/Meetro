@@ -191,6 +191,60 @@
       "check": "Checked the new point on Naver Map: 반포동 1-10, at the entrance of Banpo Hangang Park."
     },
     {
+      "data": "서울시 영화상영관 인허가 정보",
+      "item": "메가박스중앙(주) 구의이스트폴지점 (8 screens)",
+      "field": "좌표정보(X), 좌표정보(Y)",
+      "original": "(empty)",
+      "action": "set to 37.53667, 127.08781",
+      "reason": "All 8 screens have no coordinates (registered 2025-05-27). The cinema is at 아차산로 402, next to Guui station, so without a point Guui would miss it.",
+      "check": "Average of the 61 stores at 아차산로 402 in 소상공인시장진흥공단 상가(상권)정보 (stdrYm 202609); they are all within about 4m. Checked on Naver Map on 2026-12-02: the point is on 아차산로 402 (자양동 870), next to Guui station."
+    },
+    {
+      "data": "서울시 영화상영관 인허가 정보",
+      "item": "(주)케이엠티브이",
+      "field": "영업상태명",
+      "original": "영업/정상 (서울특별시 강남구 학동로 171)",
+      "action": "excluded",
+      "reason": "There is no cinema at this address now. The building has 삼익아트홀, which is a concert hall, not a cinema.",
+      "check": "Checked the address on a map and searched the name on 2026-12-03."
+    },
+    {
+      "data": "서울시 영화상영관 인허가 정보",
+      "item": "이동상영관",
+      "field": "영업상태명",
+      "original": "영업/정상 (서울특별시 은평구 녹번로 16)",
+      "action": "excluded",
+      "reason": "This is 은평문화예술회관 (an arts center), not a cinema.",
+      "check": "Checked the address on a map and searched the name on 2026-12-03."
+    },
+    {
+      "data": "서울시 영화상영관 인허가 정보",
+      "item": "떼아뜨르 이동영화",
+      "field": "영업상태명",
+      "original": "영업/정상 (서울특별시 구로구 개봉로3길 109)",
+      "action": "excluded",
+      "reason": "It is closed; there is no cinema at this address now.",
+      "check": "Checked the address on a map and searched the name on 2026-12-03."
+    },
+    {
+      "data": "서울시 영화상영관 인허가 정보",
+      "item": "씨너스 이오이(EOE)4 남산자동차극장",
+      "field": "영업상태명",
+      "original": "영업/정상 (서울특별시 중구 장충단로 72)",
+      "action": "excluded",
+      "reason": "It is closed; the record still says open.",
+      "check": "Checked the address on a map and searched the name on 2026-12-03."
+    },
+    {
+      "data": "서울시 영화상영관 인허가 정보",
+      "item": "KTX시네마",
+      "field": "영업상태명",
+      "original": "영업/정상 (서울특별시 중구 청파로 426 (서울역))",
+      "action": "excluded",
+      "reason": "It is closed; there is no cinema in Seoul Station now.",
+      "check": "Checked the address on a map and searched the name on 2026-12-03."
+    },
+    {
       "data": "서울시 생활권계획 시설(공원) 공간정보",
       "item": "강변공원(중랑천)",
       "field": "-",
