@@ -238,6 +238,7 @@ We use AI tools during development. For each feature, we record what we asked th
 - **Facility scores:** counted by the Meetro team with Naver Map search within 700m (about a 10-minute walk) of each station, checked on 2026-11-19 (#16). Each facility file also records this in its `source` field.
 - **Big parks (walk tool):** 전국도시공원정보표준데이터 from the Public Data Portal (data.go.kr, modified 2026-06-22) and 서울시 주요 공원현황 from Seoul Open Data (이용허락범위 제한 없음), downloaded on 2026-12-03 (#34). Forest trail points were picked on Google Maps.
 - **Han River park entrances (walk tool):** 한강공원 접근시설(나들목) 현황 from Seoul Open Data (공공누리 Type 1), downloaded on 2026-12-03 (#34).
+- **Cinemas (movie tool):** 서울시 영화상영관 인허가 정보 from Seoul Open Data (이용허락범위 제한 없음), downloaded on 2026-12-03 (#36). Each row in the data is one screen, so screens at the same point count as one cinema, and only open screens are counted. The open status may not always be up to date.
 - Rows we fixed or left out are in `data/sources/corrections.json`, with the reason for each one.
 - If you add data from another public source, please list it here.
 
