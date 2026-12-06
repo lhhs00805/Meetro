@@ -1,0 +1,16 @@
+{
+  "note": "Score rules for movie and walk, proposed in #20 (2026-12-05). The points of the places near a station are added up, and the score is at most 5. Users should be able to see the places in the result and understand the score. movie: one multiplex is enough to watch a movie, so it gives 3 points; other cinemas give 1 point each. walk: each kind of place counts once, because people walk in one good park instead of moving between parks: any small parks 1, a forest trail 2, a very big park (200,000㎡ or more) 3, a Han River park 3. Mountains are for hiking, not for a walk, so they are not counted.",
+  "movie": {
+    "multiplexBrands": ["CGV", "롯데시네마", "메가박스", "CINE Q"],
+    "multiplexPoints": 3,
+    "otherPoints": 1
+  },
+  "walk": {
+    "bigParkMinArea": 200000,
+    "bigParkPoints": 3,
+    "hanRiverPoints": 3,
+    "trailPoints": 2,
+    "smallParkPoints": 1,
+    "excludedParks": ["불암산", "용마폭포공원", "우면산", "초안산"]
+  }
+}
