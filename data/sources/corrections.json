@@ -1,0 +1,248 @@
+{
+  "note": "Rows in the source data that we fixed or removed. Each one says the original value, what we did, why, and how we checked it.",
+  "corrections": [
+    {
+      "data": "서울시 주요 공원현황",
+      "item": "진관근린공원(구파발폭포)",
+      "field": "면적",
+      "original": "휴양 및 편익시설 : 평의자 7개 화장실 23.18㎡ 조경시설 - 은하폭",
+      "action": "excluded",
+      "reason": "No area in the data, so the park size is unknown.",
+      "check": "Read the row."
+    },
+    {
+      "data": "서울시 주요 공원현황",
+      "item": "중마루근린공원",
+      "field": "면적",
+      "original": "6456㎥",
+      "action": "read as 6456㎡",
+      "reason": "㎥ (cubic meters) is a typo for ㎡. A park area is in square meters.",
+      "check": "The other parks in the same data use ㎡."
+    },
+    {
+      "data": "서울시 주요 공원현황",
+      "item": "천호근린공원",
+      "field": "면적",
+      "original": "26696.8㎥",
+      "action": "read as 26696.8㎡",
+      "reason": "㎥ (cubic meters) is a typo for ㎡. A park area is in square meters.",
+      "check": "The other parks in the same data use ㎡."
+    },
+    {
+      "data": "서울시 주요 공원현황",
+      "item": "낙산근린공원",
+      "field": "면적",
+      "original": "201779㎥",
+      "action": "read as 201779㎡",
+      "reason": "㎥ (cubic meters) is a typo for ㎡. A park area is in square meters.",
+      "check": "The other parks in the same data use ㎡."
+    },
+    {
+      "data": "서울시 주요 공원현황",
+      "item": "효창근린공원",
+      "field": "면적",
+      "original": "171,277㎥",
+      "action": "read as 171,277㎡",
+      "reason": "㎥ (cubic meters) is a typo for ㎡. A park area is in square meters.",
+      "check": "The other parks in the same data use ㎡."
+    },
+    {
+      "data": "서울시 주요 공원현황",
+      "item": "감로천생태공원(관악산)",
+      "field": "면적",
+      "original": "총 15000㎡",
+      "action": "read as 15000㎡",
+      "reason": "The value starts with \"총\" (total), so only the number is read.",
+      "check": "Read the row."
+    },
+    {
+      "data": "서울시 주요 공원현황",
+      "item": "파리근린공원",
+      "field": "면적",
+      "original": "29619.3㎥",
+      "action": "read as 29619.3㎡",
+      "reason": "㎥ (cubic meters) is a typo for ㎡. A park area is in square meters.",
+      "check": "The other parks in the same data use ㎡."
+    },
+    {
+      "data": "서울시 주요 공원현황",
+      "item": "꿩고개근린공원",
+      "field": "면적",
+      "original": "180000㎥",
+      "action": "read as 180000㎡",
+      "reason": "㎥ (cubic meters) is a typo for ㎡. A park area is in square meters.",
+      "check": "The other parks in the same data use ㎡."
+    },
+    {
+      "data": "서울시 주요 공원현황",
+      "item": "탑골근린공원",
+      "field": "면적",
+      "original": "19599.70㎥",
+      "action": "read as 19599.70㎡",
+      "reason": "㎥ (cubic meters) is a typo for ㎡. A park area is in square meters.",
+      "check": "The other parks in the same data use ㎡."
+    },
+    {
+      "data": "서울시 주요 공원현황",
+      "item": "천마근린공원",
+      "field": "면적",
+      "original": "185295㎥",
+      "action": "read as 185295㎡",
+      "reason": "㎥ (cubic meters) is a typo for ㎡. A park area is in square meters.",
+      "check": "The other parks in the same data use ㎡."
+    },
+    {
+      "data": "서울시 주요 공원현황",
+      "item": "자매근린공원",
+      "field": "면적",
+      "original": "16500㎥",
+      "action": "read as 16500㎡",
+      "reason": "㎥ (cubic meters) is a typo for ㎡. A park area is in square meters.",
+      "check": "The other parks in the same data use ㎡."
+    },
+    {
+      "data": "서울시 주요 공원현황",
+      "item": "장지근린공원",
+      "field": "면적",
+      "original": "585652㎥",
+      "action": "read as 585652㎡",
+      "reason": "㎥ (cubic meters) is a typo for ㎡. A park area is in square meters.",
+      "check": "The other parks in the same data use ㎡."
+    },
+    {
+      "data": "서울시 주요 공원현황",
+      "item": "올림픽공원",
+      "field": "면적",
+      "original": "총 1,513,491.2㎡",
+      "action": "read as 1,513,491.2㎡",
+      "reason": "The value starts with \"총\" (total), so only the number is read.",
+      "check": "Read the row."
+    },
+    {
+      "data": "서울시 주요 공원현황",
+      "item": "북한산국립공원",
+      "field": "면적",
+      "original": "77,334,000,000㎡ (북한산국립공원 면적)",
+      "action": "excluded",
+      "reason": "The area (77,334,000,000㎡) is larger than most of Korea, and it is a national park, not a city park.",
+      "check": "Compared with the area of Korea."
+    },
+    {
+      "data": "서울시 주요 공원현황",
+      "item": "중랑캠핑숲",
+      "field": "면적",
+      "original": "179666㎥",
+      "action": "read as 179666㎡",
+      "reason": "㎥ (cubic meters) is a typo for ㎡. A park area is in square meters.",
+      "check": "The other parks in the same data use ㎡."
+    },
+    {
+      "data": "서울시 주요 공원현황",
+      "item": "서울식물원",
+      "field": "면적",
+      "original": "505,350.9㎥",
+      "action": "read as 505,350.9㎡",
+      "reason": "㎥ (cubic meters) is a typo for ㎡. A park area is in square meters.",
+      "check": "The other parks in the same data use ㎡."
+    },
+    {
+      "data": "서울시 주요 공원현황",
+      "item": "서소문역사공원",
+      "field": "면적",
+      "original": "",
+      "action": "excluded",
+      "reason": "No area in the data, so the park size is unknown.",
+      "check": "Read the row."
+    },
+    {
+      "data": "서울시 주요 공원현황",
+      "item": "순화문화공원",
+      "field": "면적",
+      "original": "",
+      "action": "excluded",
+      "reason": "No area in the data, so the park size is unknown.",
+      "check": "Read the row."
+    },
+    {
+      "data": "서울시 주요 공원현황",
+      "item": "답십리근린공원",
+      "field": "X좌표(WGS84), Y좌표(WGS84)",
+      "original": "127.0626512, 37.507396",
+      "action": "excluded",
+      "reason": "The WGS84 point is in Samseong-dong (Gangnam-gu), about 7.4km from the address (동대문구 답십리로 209). The same park is in the standard data at the right place (37.5733201, 127.0638172).",
+      "check": "Compared the WGS84 point with the address and with the GRS80TM columns of the same row, which match the address."
+    },
+    {
+      "data": "서울시 주요 공원현황",
+      "item": "서울로7017",
+      "field": "-",
+      "original": "(no area)",
+      "action": "excluded",
+      "reason": "It is an elevated walkway. It is listed as a park, but people use it mostly to walk through, not to spend time in like a park.",
+      "check": "Our team decision for the walk purpose (#20)."
+    },
+    {
+      "data": "한강공원 접근시설(나들목) 현황",
+      "item": "반포 세빛섬나들목 (보도)",
+      "field": "좌표X, 좌표Y",
+      "original": "37.303031, 126.594236",
+      "action": "changed to 37.508419, 126.9951",
+      "reason": "Degrees, minutes, and seconds were written as a decimal (37°30'30.31\" was written as 37.303031).",
+      "check": "Checked the new point on Naver Map: 반포동 1-10, at the entrance of Banpo Hangang Park."
+    },
+    {
+      "data": "서울시 영화상영관 인허가 정보",
+      "item": "메가박스중앙(주) 구의이스트폴지점 (8 screens)",
+      "field": "좌표정보(X), 좌표정보(Y)",
+      "original": "(empty)",
+      "action": "set to 37.53667, 127.08781",
+      "reason": "All 8 screens have no coordinates (registered 2025-05-27). The cinema is at 아차산로 402, next to Guui station, so without a point Guui would miss it.",
+      "check": "Average of the 61 stores at 아차산로 402 in 소상공인시장진흥공단 상가(상권)정보 (stdrYm 202609); they are all within about 4m. Checked on Naver Map on 2026-12-02: the point is on 아차산로 402 (자양동 870), next to Guui station."
+    },
+    {
+      "data": "서울시 영화상영관 인허가 정보",
+      "item": "(주)케이엠티브이",
+      "field": "영업상태명",
+      "original": "영업/정상 (서울특별시 강남구 학동로 171)",
+      "action": "excluded",
+      "reason": "There is no cinema at this address now. The building has 삼익아트홀, which is a concert hall, not a cinema.",
+      "check": "Checked the address on a map and searched the name on 2026-12-03."
+    },
+    {
+      "data": "서울시 영화상영관 인허가 정보",
+      "item": "이동상영관",
+      "field": "영업상태명",
+      "original": "영업/정상 (서울특별시 은평구 녹번로 16)",
+      "action": "excluded",
+      "reason": "This is 은평문화예술회관 (an arts center), not a cinema.",
+      "check": "Checked the address on a map and searched the name on 2026-12-03."
+    },
+    {
+      "data": "서울시 영화상영관 인허가 정보",
+      "item": "떼아뜨르 이동영화",
+      "field": "영업상태명",
+      "original": "영업/정상 (서울특별시 구로구 개봉로3길 109)",
+      "action": "excluded",
+      "reason": "It is closed; there is no cinema at this address now.",
+      "check": "Checked the address on a map and searched the name on 2026-12-03."
+    },
+    {
+      "data": "서울시 영화상영관 인허가 정보",
+      "item": "씨너스 이오이(EOE)4 남산자동차극장",
+      "field": "영업상태명",
+      "original": "영업/정상 (서울특별시 중구 장충단로 72)",
+      "action": "excluded",
+      "reason": "It is closed; the record still says open.",
+      "check": "Checked the address on a map and searched the name on 2026-12-03."
+    },
+    {
+      "data": "서울시 영화상영관 인허가 정보",
+      "item": "KTX시네마",
+      "field": "영업상태명",
+      "original": "영업/정상 (서울특별시 중구 청파로 426 (서울역))",
+      "action": "excluded",
+      "reason": "It is closed; there is no cinema in Seoul Station now.",
+      "check": "Checked the address on a map and searched the name on 2026-12-03."
+    }
+  ]
+}
