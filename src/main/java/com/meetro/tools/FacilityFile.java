@@ -24,7 +24,7 @@ import java.util.stream.Stream;
  *
  * <p>Two tools write these files (#20): the store tool writes food, cafe, karaoke, and study,
  * and FacilityWriter writes movie and walk. Each tool changes only its own purposes, its own
- * places (by "type"), and its own part of "source". The parts of "source" are joined with " | ", and each part starts with its
+ * places (by "type"), its own "counts", and its own part of "source". The parts of "source" are joined with " | ", and each part starts with its
  * purposes, for example:
  * {@code "food, cafe, karaoke, study: ... | movie, walk: ..."}.
  */
@@ -79,11 +79,22 @@ public final class FacilityFile {
     public static boolean write(Path directory, Map<String, Path> files, String station,
                                 Map<String, Integer> scores, List<JsonObject> places,
                                 String ownPart, String updated) throws IOException {
+        return write(directory, files, station, scores, places, Map.of(), ownPart, updated);
+    }
+
+    /**
+     * Same as above, and also writes "counts": the number of places for purposes with too many
+     * places to list, like { "cafe": 144 }. Then a result can show "144 cafés within 700m".
+     * Counts of other purposes are kept.
+     */
+    public static boolean write(Path directory, Map<String, Path> files, String station,
+                                Map<String, Integer> scores, List<JsonObject> places, Map<String, Integer> counts,
+                                String ownPart, String updated) throws IOException {
         Path file = files.getOrDefault(station, directory.resolve(fileName(station)));
         boolean isNew = !Files.exists(file);
         JsonObject old = isNew ? null : WalkData.read(file);
         Files.createDirectories(directory);
-        Files.writeString(file, format(update(old, station, scores, places, ownPart, updated)),
+        Files.writeString(file, format(update(old, station, scores, places, counts, ownPart, updated)),
                 StandardCharsets.UTF_8);
         return isNew;
     }
@@ -95,6 +106,12 @@ public final class FacilityFile {
      */
     static JsonObject update(JsonObject old, String station, Map<String, Integer> scores,
                              List<JsonObject> places, String ownPart, String updated) {
+        return update(old, station, scores, places, Map.of(), ownPart, updated);
+    }
+
+    static JsonObject update(JsonObject old, String station, Map<String, Integer> scores,
+                             List<JsonObject> places, Map<String, Integer> counts,
+                             String ownPart, String updated) {
         if (old != null && !old.get("station").getAsString().equals(station)) {
             throw new IllegalArgumentException("The file is for " + old.get("station").getAsString()
                     + ", not " + station);
@@ -108,11 +125,21 @@ public final class FacilityFile {
         String oldSource = old != null && old.has("source") ? old.get("source").getAsString() : null;
         result.addProperty("source", mergeSource(oldSource, ownPart, scores.keySet().stream().toList()));
         result.add("facilities", facilities);
+        // counts: keep the other purposes, replace this tool's purposes, and leave the field out if empty
+        JsonObject newCounts = old != null && old.has("counts") ? old.getAsJsonObject("counts").deepCopy() : new JsonObject();
+        for (String purpose : scores.keySet()) {
+            newCounts.remove(purpose);
+        }
+        counts.forEach(newCounts::addProperty);
+        if (!newCounts.isEmpty()) {
+            result.add("counts", newCounts);
+        }
         JsonArray oldPlaces = old != null && old.has("places") ? old.getAsJsonArray("places") : new JsonArray();
         result.add("places", mergePlaces(oldPlaces, places, scores.keySet()));
         if (old != null) {
             for (Map.Entry<String, JsonElement> e : old.entrySet()) {
-                if (!result.has(e.getKey())) {
+                // "counts" was already merged above (and left out if it became empty)
+                if (!result.has(e.getKey()) && !e.getKey().equals("counts")) {
                     result.add(e.getKey(), e.getValue().deepCopy());
                 }
             }
@@ -191,7 +218,7 @@ public final class FacilityFile {
         List<String> lines = new ArrayList<>();
         for (Map.Entry<String, JsonElement> e : file.entrySet()) {
             String value;
-            if (e.getKey().equals("facilities")) {
+            if (e.getKey().equals("facilities") || e.getKey().equals("counts")) {
                 value = formatScores(e.getValue().getAsJsonObject());
             } else if (e.getKey().equals("places")) {
                 value = formatPlaces(e.getValue().getAsJsonArray());

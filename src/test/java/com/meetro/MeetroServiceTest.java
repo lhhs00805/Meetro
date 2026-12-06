@@ -33,6 +33,17 @@ class MeetroServiceTest {
     }
 
     @Test
+    void eachResultCarriesTheReasonForItsFacilityScore() {
+        MeetroService withPlaces = new MeetroService(
+                new SubwayGraph(List.of(new Line("Test", false, List.of("A", "B", "C")))),
+                List.of(new Facility("B", Map.of("movie", 3), List.of(new Place("CGV 강남", "movie", "big", 3)), Map.of())));
+
+        StationResult result = withPlaces.search(List.of("A", "C"), "movie", TravelMode.LONGEST).get(0);
+
+        assertEquals("CGV 강남 +3", result.reason().text());
+    }
+
+    @Test
     void returnsFewerThanThreeWhenOnlySomeStationsFit() {
         // movie: B has 0 and D has no movie data
         List<StationResult> results = service.search(List.of("A", "E"), "movie", TravelMode.LONGEST);

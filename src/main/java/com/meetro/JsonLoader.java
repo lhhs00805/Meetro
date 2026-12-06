@@ -17,7 +17,7 @@ import java.util.TreeMap;
 import java.util.stream.Stream;
 
 /**
- * Loads subway lines and facility scores from JSON files.
+ * Loads subway lines and facility scores (with the places behind them) from JSON files.
  */
 public class JsonLoader {
         private static JsonElement requireField(
@@ -69,10 +69,67 @@ public class JsonLoader {
                 scores.put(entry.getKey(), entry.getValue().getAsInt());
             }
 
-            facilities.add(new Facility(station, scores));
+            facilities.add(new Facility(station, scores, readPlaces(json, file), readCounts(json, file)));
         }
 
         return facilities;
+    }
+
+    /**
+     * Reads "places": a list of { "name", "type", "size", "points" }. "size" and "points" are
+     * optional. A missing or empty "places" gives an empty list.
+     */
+    private static List<Place> readPlaces(JsonObject json, Path file) throws IOException {
+        List<Place> places = new ArrayList<>();
+        if (!json.has("places") || json.get("places").isJsonNull()) {
+            return places;
+        }
+        if (!json.get("places").isJsonArray()) {
+            throw new IOException("'places' must be a list in " + file.getFileName());
+        }
+        JsonArray array = json.getAsJsonArray("places");
+        for (int i = 0; i < array.size(); i++) {
+            String where = "places[" + i + "] in " + file.getFileName();
+            if (!array.get(i).isJsonObject()) {
+                throw new IOException(where + " must be an object like { \"name\": ..., \"type\": ... }");
+            }
+            JsonObject place = array.get(i).getAsJsonObject();
+            String name = requireText(place, "name", where);
+            String type = requireText(place, "type", where);
+            String size = place.has("size") && !place.get("size").isJsonNull()
+                    ? place.get("size").getAsString() : null;
+            Integer points = null;
+            if (place.has("points") && !place.get("points").isJsonNull()) {
+                points = place.get("points").getAsInt();
+                if (points < 0) {
+                    throw new IOException(where + " has negative points: " + points);
+                }
+            }
+            places.add(new Place(name, type, size, points));
+        }
+        return places;
+    }
+
+    /** Reads "counts": purpose → number of places. A missing "counts" gives an empty map. */
+    private static Map<String, Integer> readCounts(JsonObject json, Path file) throws IOException {
+        Map<String, Integer> counts = new TreeMap<>();
+        if (!json.has("counts") || json.get("counts").isJsonNull()) {
+            return counts;
+        }
+        if (!json.get("counts").isJsonObject()) {
+            throw new IOException("'counts' must be an object like { \"cafe\": 144 } in " + file.getFileName());
+        }
+        for (Map.Entry<String, JsonElement> entry : json.getAsJsonObject("counts").entrySet()) {
+            counts.put(entry.getKey(), entry.getValue().getAsInt());
+        }
+        return counts;
+    }
+
+    private static String requireText(JsonObject json, String field, String where) throws IOException {
+        if (!json.has(field) || json.get(field).isJsonNull() || json.get(field).getAsString().isBlank()) {
+            throw new IOException(where + " has no '" + field + "'");
+        }
+        return json.get(field).getAsString();
     }
 
     private static JsonObject readJson(Path file) throws IOException {

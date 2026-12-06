@@ -135,7 +135,8 @@ Stations listed next to each other are connected. If `circular` is `true` (as in
 | `facilities` | Yes (required) | A score from **0** (none) to **5** (a lot) for each purpose: `food`, `cafe`, `movie`, `karaoke`, `study`, `walk`. A missing purpose counts as 0. |
 | `updated` | No (for people) | The month you checked the data, e.g. `2026-11` |
 | `source` | No (for people) | Where and how you counted, and the date |
-| `places` | No (not shown yet) | The places that were counted, so people can see why a station got its score. FacilityWriter writes cinemas (`"type": "movie"`, `"size"`: `"big"` for a multiplex, `"small"` for other cinemas) and parks (`"type": "walk"`, `"size"`: `"big"` for a very big park or a Han River park, `"small"`, or `"trail"` for a forest trail). If you add a file by hand, you can leave it as `[]`. |
+| `counts` | No | The number of places for purposes with too many places to list, like `{ "cafe": 144 }`. The result shows it as "144 cafés within 700m". |
+| `places` | No | The places that were counted, so people can see why a station got its score. Each place has `"name"` and `"type"` (the purpose). FacilityWriter also writes `"size"` and `"points"`: cinemas are `"big"` (a multiplex, 3 points) or `"small"` (1 point), and parks are `"big"` (a very big park or a Han River park), `"small"`, or `"trail"` (a forest trail). The points of all places add up to the score before the maximum of 5. The console and the GUI show them under the score, like "Why this score: 노고산공원 +3, 경의선숲길 +2, 1 small park +1 (6 points, max 5)". If you add a file by hand, you can leave it as `[]`. |
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for how to score each purpose.
 

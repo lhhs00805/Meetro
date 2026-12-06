@@ -7,6 +7,7 @@ import org.junit.jupiter.api.io.TempDir;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.List;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -70,5 +71,21 @@ class ScoreRulesTest {
     @Test
     void hongikUnivGetsFiveForMovie() {
         assertEquals(5, rules.movie().score(movie.count(stations.get("Hongik Univ."))));
+    }
+
+    @Test
+    void forEveryStationThePointsOfThePlacesGiveTheScore() {
+        // The "Why this score" line adds up the points, so it must match the score for all 64 stations.
+        for (Map.Entry<String, GeoPoint> station : stations.entrySet()) {
+            List<String> cinemas = movie.count(station.getValue());
+            int moviePoints = FacilityWriter.moviePlaces(cinemas, rules.movie()).stream()
+                    .mapToInt(p -> p.get("points").getAsInt()).sum();
+            assertEquals(rules.movie().score(cinemas), Math.min(moviePoints, 5), station.getKey() + " movie");
+
+            WalkResult parks = walk.count(station.getValue());
+            int walkPoints = FacilityWriter.walkPlaces(parks, rules.walk()).stream()
+                    .mapToInt(p -> p.get("points").getAsInt()).sum();
+            assertEquals(rules.walk().score(parks), Math.min(walkPoints, 5), station.getKey() + " walk");
+        }
     }
 }

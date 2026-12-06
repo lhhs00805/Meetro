@@ -16,7 +16,10 @@ public final class ResultText {
     private ResultText() {
     }
 
-    /** "===== Recommended stations for Cafe =====" and one block per station. */
+    /**
+     * "===== Recommended stations for Cafe =====" and one block per station.
+     * If the data says why a station got its facility score, a "Why this score:" line follows the score.
+     */
     public static List<String> results(List<StationResult> results, String purpose) {
         List<String> lines = new ArrayList<>();
         lines.add("===== Recommended stations for " + capitalize(purpose) + " =====");
@@ -29,6 +32,9 @@ public final class ResultText {
                         + trip.stops() + " stops, about " + trip.minutes() + " min");
             }
             lines.add("   " + capitalize(purpose) + " score: " + r.facilityScore() + " / 5");
+            if (!r.reason().isEmpty()) {
+                lines.add("   Why this score: " + r.reason().text());
+            }
         }
         return lines;
     }
