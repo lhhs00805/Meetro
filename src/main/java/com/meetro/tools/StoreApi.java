@@ -109,20 +109,39 @@ public class StoreApi {
 
     /** All stores within {@link #RADIUS_M} of the point, from every page. */
     public List<Store> storesNear(double lat, double lng) throws IOException, InterruptedException {
-        List<Store> all = new ArrayList<>();
+        return collect(page -> parse(get(url(lat, lng, page))));
+    }
+
+    /** Reads one page of the answer. Tests give fake pages, so they need no internet. */
+    interface PageSource {
+        Page read(int page) throws IOException, InterruptedException;
+    }
+
+    /**
+     * Reads page 1, 2, 3, ... until it has the total count from page 1.
+     * A real 0 (no stores at all) is fine on page 1. Later, an empty page or a different
+     * total count means the answer is broken, so it stops with an error instead of
+     * returning only part of the stores.
+     */
+    static List<Store> collect(PageSource source) throws IOException, InterruptedException {
+        Page first = source.read(1);
+        int expected = first.totalCount();
+        List<Store> all = new ArrayList<>(first.stores());
         int page = 1;
-        while (true) {
-            Page result = parse(get(url(lat, lng, page)));
-            all.addAll(result.stores());
-            if (all.size() >= result.totalCount()) {
-                return all;
-            }
-            if (result.stores().isEmpty()) {
-                throw new IOException("Got only " + all.size() + " of "
-                        + result.totalCount() + " stores");
-            }
+        while (all.size() < expected) {
             page++;
+            Page next = source.read(page);
+            if (next.totalCount() != expected) {
+                throw new IOException("Page " + page + " says " + next.totalCount()
+                        + " stores, but page 1 said " + expected);
+            }
+            if (next.stores().isEmpty()) {
+                throw new IOException("Got only " + all.size() + " of " + expected
+                        + " stores: page " + page + " was empty");
+            }
+            all.addAll(next.stores());
         }
+        return all;
     }
 
     /**

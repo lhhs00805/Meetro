@@ -4,6 +4,7 @@ import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 import java.util.List;
+import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -45,4 +46,48 @@ class StoreApiTest {
         assertThrows(IOException.class, () -> StoreApi.parse(
                 "<OpenAPI_ServiceResponse>error</OpenAPI_ServiceResponse>"));
     }
-}
+
+    // Pages for collect(): fake pages, so no key and no internet.
+
+    private static final Store A = new Store("김밥천국", "I2", "I201", "I20101");
+    private static final Store B = new Store("스타벅스", "I2", "I212", "I21201");
+    private static final Store C = new Store("코인노래방", "R1", "R104", "R10407");
+
+    @Test
+    void collectsEveryPage() throws Exception {
+        Map<Integer, StoreApi.Page> pages = Map.of(
+                1, new StoreApi.Page(List.of(A, B), 3),
+                2, new StoreApi.Page(List.of(C), 3));
+        assertEquals(List.of(A, B, C), StoreApi.collect(pages::get));
+    }
+
+    @Test
+    void noStoresOnTheFirstPageIsARealZero() throws Exception {
+        Map<Integer, StoreApi.Page> pages = Map.of(1, new StoreApi.Page(List.of(), 0));
+        assertEquals(List.of(), StoreApi.collect(pages::get));
+    }
+
+    @Test
+    void noDataOnALaterPageThrows() {
+        // Page 1 says 3 stores, but page 2 answers "03" (no data): parse() gives 0 stores, total 0.
+        Map<Integer, StoreApi.Page> pages = Map.of(
+                1, new StoreApi.Page(List.of(A, B), 3),
+                2, new StoreApi.Page(List.of(), 0));
+        assertThrows(IOException.class, () -> StoreApi.collect(pages::get));
+    }
+
+    @Test
+    void emptyPageBeforeTheEndThrows() {
+        Map<Integer, StoreApi.Page> pages = Map.of(
+                1, new StoreApi.Page(List.of(A, B), 3),
+                2, new StoreApi.Page(List.of(), 3));
+        assertThrows(IOException.class, () -> StoreApi.collect(pages::get));
+    }
+
+    @Test
+    void differentTotalCountThrows() {
+        Map<Integer, StoreApi.Page> pages = Map.of(
+                1, new StoreApi.Page(List.of(A, B), 3),
+                2, new StoreApi.Page(List.of(C), 5));
+        assertThrows(IOException.class, () -> StoreApi.collect(pages::get));
+    }}
