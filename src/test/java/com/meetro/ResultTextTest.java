@@ -71,4 +71,15 @@ class ResultTextTest {
         assertEquals("Unknown station: \"없는역\".",
                 ResultText.unknownStation("없는역", List.of()));
     }
+
+    @Test
+    void saysOneStopForOneStop() {
+        List<String> lines = ResultText.results(
+                service.search(List.of("A", "C"), "cafe", TravelMode.LONGEST), "cafe");
+
+        // B is 1 stop from both A and C
+        assertEquals("1. B  (score 100)", lines.get(2));
+        assertEquals("   Person 1 (A): 1 stop, about 2 min", lines.get(3));
+        assertEquals("   Person 2 (C): 1 stop, about 2 min", lines.get(4));
+    }
 }
