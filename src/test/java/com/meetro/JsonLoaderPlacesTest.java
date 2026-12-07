@@ -104,6 +104,27 @@ class JsonLoaderPlacesTest {
     }
 
     @Test
+    void negativeCountsGiveTheFileAndThePurpose() throws IOException {
+        Path directory = facilities("hagye.json", """
+                { "station": "Hagye", "facilities": { "cafe": 3 }, "counts": { "cafe": -3 } }
+                """);
+
+        IOException e = assertThrows(IOException.class, () -> JsonLoader.loadFacilities(directory));
+        assertTrue(e.getMessage().contains("hagye.json"), e.getMessage());
+        assertTrue(e.getMessage().contains("cafe"), e.getMessage());
+    }
+
+    @Test
+    void aCountOfZeroIsAllowed() throws IOException {
+        Path directory = facilities("hagye.json", """
+                { "station": "Hagye", "facilities": { "study": 0 }, "counts": { "study": 0 } }
+                """);
+
+        Facility facility = JsonLoader.loadFacilities(directory).get(0);
+        assertEquals(0, facility.counts().get("study"));
+    }
+
+    @Test
     void everyRealFacilityFileCanBeLoaded() throws IOException {
         // the real files must keep loading after FacilityWriter adds places to them
         List<Facility> loaded = JsonLoader.loadFacilities(Path.of("data", "facilities"));
