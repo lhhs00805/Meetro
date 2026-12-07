@@ -239,14 +239,13 @@ The original console version is still available with `mvn -q compile exec:java`.
 ## Current limitations
 
 - Only **Line 2 and part of Line 7** (64 stations) are on the map.
-- Only **12 stations** have facility data, so only these 12 can be recommended.
+- All **64 stations** have facility data. Food, cafe, karaoke, and study are counted from public store data, so places registered under other names or codes may be missed.
 - Travel time is an estimate: about **2 minutes per stop**. Transfer time and waiting time are not included.
 - The score (0–100) compares the stations **within one search**, so the top station usually gets 90–100.
 - A **study** score of 0 means that no study café was found with our data and rules (public store data, and only names with "스터디카페"). It does not prove there is none: some study cafés use other names or are registered under other codes (#20).
 - Station names can be entered in English or Korean, but recommendation results and station suggestions are currently displayed in English.
 - Korean input requires a compatible font and input method. In some WSL environments, users may need to press Tab or confirm the final character before moving to another input field.
 - In some Windows terminals, Korean text in **console** messages can appear broken (for example, `Unknown station: "��"`). The search itself still works, and the **GUI shows Korean correctly**, so we recommend the GUI for Korean input. This is tracked in a follow-up issue.
-- Food and café scores are 5 at almost every station, so for these purposes the ranking depends mostly on travel. We are looking at better data in #20.
 
 ## Contributing
 
@@ -261,7 +260,7 @@ We use AI tools during development. For each feature, we record what we asked th
 
 - **Station names and line order:** the official English station names on the Seoul Metro subway map. Our naming rules are in #6.
 - **Korean station names and coordinates:** 서울시 역사마스터 정보 from Seoul Open Data (data.seoul.go.kr), downloaded on 2026-12-03 (#32). Its license has no limits on use (이용허락범위 제한 없음). Konkuk Univ. has one row for Line 2 and one for Line 7, so we use the midpoint of the two rows.
-- **Facility scores:** counted by the Meetro team with Naver Map search within 700m (about a 10-minute walk) of each station, checked on 2026-11-19 (#16). Each facility file also records this in its `source` field.
+- **Facility scores:** food, cafe, karaoke, and study are counted with 소상공인시장진흥공단 상가(상권)정보 from the Public Data Portal (data.go.kr, storeListInRadius API, 이용허락범위 제한 없음) within 700m of each station, on 2026-12-07 (#20). The score ranges are in `data/sources/score-rules.json`. Movie and walk come from the tools below. Each facility file records its sources in its `source` field.
 - **Big parks (walk tool):** 전국도시공원정보표준데이터 from the Public Data Portal (data.go.kr, modified 2026-06-22) and 서울시 주요 공원현황 from Seoul Open Data (이용허락범위 제한 없음), downloaded on 2026-12-03 (#34). Forest trail points were picked on Google Maps.
 - **Nowon-gu parks (walk tool):** 서울시 생활권계획 시설(공원) 공간정보 from Seoul Open Data (2018 data, 이용허락범위 제한 없음), downloaded on 2026-12-05 (#35). The standard data has only 4 parks in Nowon-gu, so we added the Nowon-gu parks of 10,000㎡ or more from this data. Parks built after 2018 are not in it.
 - **Han River park entrances (walk tool):** 한강공원 접근시설(나들목) 현황 from Seoul Open Data (공공누리 Type 1), downloaded on 2026-12-03 (#34).

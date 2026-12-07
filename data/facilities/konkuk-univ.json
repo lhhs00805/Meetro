@@ -1,7 +1,8 @@
 {
   "station": "Konkuk Univ.",
-  "updated": "2026-11",
-  "source": "Naver Map search within 700m of the station, checked 2026-11-19",
-  "facilities": { "food": 5, "cafe": 5, "movie": 4, "karaoke": 5, "study": 5, "walk": 2 },
+  "updated": "2026-12",
+  "source": "food, cafe, karaoke, study: stores within 700m from 소상공인시장진흥공단 상가(상권)정보 (public data API), scored with score-rules.json (2026-12-07) | movie, walk: Naver Map search within 700m of the station, checked 2026-11-19",
+  "facilities": { "food": 4, "cafe": 4, "movie": 4, "karaoke": 5, "study": 2, "walk": 2 },
+  "counts": { "food": 846, "cafe": 196, "karaoke": 77, "study": 3 },
   "places": []
 }

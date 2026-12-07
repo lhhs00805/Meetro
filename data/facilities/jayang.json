@@ -1,7 +1,8 @@
 {
   "station": "Jayang",
-  "updated": "2026-11",
-  "source": "Naver Map search within 700m of the station, checked 2026-11-19",
-  "facilities": { "food": 5, "cafe": 5, "movie": 3, "karaoke": 5, "study": 3, "walk": 5 },
+  "updated": "2026-12",
+  "source": "food, cafe, karaoke, study: stores within 700m from 소상공인시장진흥공단 상가(상권)정보 (public data API), scored with score-rules.json (2026-12-07) | movie, walk: Naver Map search within 700m of the station, checked 2026-11-19",
+  "facilities": { "food": 1, "cafe": 1, "movie": 3, "karaoke": 2, "study": 2, "walk": 5 },
+  "counts": { "food": 203, "cafe": 49, "karaoke": 15, "study": 3 },
   "places": []
 }

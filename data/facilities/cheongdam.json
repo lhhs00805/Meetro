@@ -1,0 +1,8 @@
+{
+  "station": "Cheongdam",
+  "updated": "2026-12",
+  "source": "food, cafe, karaoke, study: stores within 700m from 소상공인시장진흥공단 상가(상권)정보 (public data API), scored with score-rules.json (2026-12-07)",
+  "facilities": { "food": 1, "cafe": 2, "karaoke": 1, "study": 3 },
+  "counts": { "food": 290, "cafe": 76, "karaoke": 3, "study": 5 },
+  "places": []
+}

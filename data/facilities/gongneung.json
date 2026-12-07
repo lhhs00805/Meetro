@@ -1,7 +1,8 @@
 {
   "station": "Gongneung",
-  "updated": "2026-11",
-  "source": "Naver Map search within 700m of the station, checked 2026-11-19",
-  "facilities": { "food": 5, "cafe": 5, "movie": 0, "karaoke": 5, "study": 5, "walk": 3 },
+  "updated": "2026-12",
+  "source": "food, cafe, karaoke, study: stores within 700m from 소상공인시장진흥공단 상가(상권)정보 (public data API), scored with score-rules.json (2026-12-07) | movie, walk: Naver Map search within 700m of the station, checked 2026-11-19",
+  "facilities": { "food": 3, "cafe": 3, "movie": 0, "karaoke": 3, "study": 4, "walk": 3 },
+  "counts": { "food": 565, "cafe": 108, "karaoke": 34, "study": 9 },
   "places": []
 }
