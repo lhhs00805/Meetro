@@ -247,7 +247,7 @@ Line files are in `data/lines/`.
 mvn test
 ```
 
-- Use clear names for classes and methods (e.g. `MeetingPointFinder`, `distancesFrom`).
+- Use clear names for classes and methods (e.g. `Recommender`, `stopsFrom`).
 - Add short comments where the logic is not obvious.
 
 ---
