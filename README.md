@@ -73,13 +73,20 @@ This is a real result from the current data. With the "longest trip" mode, Ttuks
 | Core | Purpose-based recommendation (food, cafe, movie, karaoke, study, walk) | ✅ Done |
 | Core | Console demo: enter stations and purpose, show top 3 | ✅ Done |
 | Extension | Simple local UI (Java Swing) | ✅ Done |
-| Extension | Collect facility data automatically with an API | 📝 Planned |
-| Extension | Show nearby places and map search links | 📝 Planned |
-| Extension | Personal travel conditions (e.g. "at most 1 transfer", "stations with elevators only") | 📝 Planned |
-| Extension | Fairness history: give priority to people who traveled far last time | 📝 Planned |
-| Stretch | Return-home deadline and departure time for each person | 📝 Planned |
-| Stretch | Total cost (transport fare + expected spending) | 📝 Planned |
+| Extension | Search stations by Korean name (#38) | ✅ Done |
+| Extension | Show why a station got its facility score, like "Why this score: 올림픽공원 +3, 잠실한강공원 +3" (#47, #54) | ✅ Done |
+| Extension | Collect facility data automatically from public data (#20) | 🚧 This term |
+| Extension | Show GUI results as a table (#37) | 🚧 This term |
+| Extension | Typo suggestions for station names (#27) | ⏭️ Next step |
+| Extension | Map search links | ⏭️ Next step |
+| Extension | Personal travel conditions (e.g. "at most 1 transfer", "stations with elevators only") | ⏭️ Next step |
+| Extension | Fairness history: give priority to people who traveled far last time | ⏭️ Next step |
+| Extension | Update station data automatically when a station is renamed or closed | ⏭️ Next step |
+| Extension | Park data for all of Seoul from the park shape data | ⏭️ Next step |
+| Stretch | Return-home deadline and departure time for each person | ⏭️ Next step |
+| Stretch | Total cost (transport fare + expected spending) | ⏭️ Next step |
 
+🚧 This term: planned for the final version (v0.3.0). ⏭️ Next step: not in this term. The reason for each one is in #49.
 
 ## Data
 
