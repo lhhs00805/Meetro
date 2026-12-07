@@ -113,7 +113,7 @@ Stations listed next to each other are connected. If `circular` is `true` (as in
 | `line` | Yes (required) | The line name, e.g. `Line 7` |
 | `circular` | Yes (required) | `true` only if the line is a loop, like Line 2 |
 | `name` | Yes (required) | The official English station name |
-| `ko` | Not yet (planned Korean search, #38) | The Korean name without the sub-name in parentheses, e.g. `교대` |
+| `ko` | Yes (optional) | The Korean station name used for Korean search, without the sub-name in parentheses, e.g. `교대` |
 | `lat`, `lng` | Not yet (for the facility counting tools, #20) | Latitude and longitude in decimal degrees |
 | `source` | No (for people) | Where the Korean names and coordinates come from, their license, and the date |
 
@@ -167,7 +167,7 @@ Then answer the questions:
 | Question | What you can type |
 | --- | --- |
 | How many people? | a number from 2 to 6 |
-| Starting station | a station name in English. Upper/lower case, spaces, and symbols are ignored (`hongik univ` works for "Hongik Univ."), and the part in parentheses is optional (`euljiro 3-ga` works for "Euljiro 3(sam)-ga"). Type `list` to see all stations. |
+| Starting station | A station name in English or Korean. Upper/lower case, spaces, and symbols are ignored (`hongik univ` works for "Hongik Univ."). The part in parentheses is optional (`euljiro 3-ga` works for "Euljiro 3(sam)-ga"). Korean names can be entered with or without the suffix `역` (e.g. `강남` or `강남역`). English and Korean inputs can be mixed. Type `list` to see all stations. |
 | What do you want to do? | a number (1–6) or a name (`food`, `cafe`, `movie`, `karaoke`, `study`, `walk`) |
 | How should we compare travel? | `1` or Enter: fair (default), `2`: total |
 
@@ -204,7 +204,7 @@ The GUI displays:
 - Station name suggestions for partial matches
 - Notes about travel time estimates and facility data coverage
 
-The GUI uses the same recommendation algorithm, station matching rules, and result text as the console version. Station names must currently be entered in English; if you type a Korean name, Meetro asks you to use English for now.
+The GUI uses the same recommendation algorithm, station matching rules, and result text as the console version. Station names can be entered in English or Korean, with or without the Korean station suffix `역`. English and Korean inputs can be mixed. Partial station names in either language can produce matching suggestions.
 
 The original console version is still available with `mvn -q compile exec:java`.
 
@@ -219,7 +219,9 @@ The original console version is still available with `mvn -q compile exec:java`.
 - Only **12 stations** have facility data, so only these 12 can be recommended.
 - Travel time is an estimate: about **2 minutes per stop**. Transfer time and waiting time are not included.
 - The score (0–100) compares the stations **within one search**, so the top station usually gets 90–100.
-- Station names must be typed in English.
+- Station names can be entered in English or Korean, but recommendation results and station suggestions are currently displayed in English.
+- Korean input requires a compatible font and input method. In some WSL environments, users may need to press Tab or confirm the final character before moving to another input field.
+- In some Windows terminals, Korean text in **console** messages can appear broken (for example, `Unknown station: "��"`). The search itself still works, and the **GUI shows Korean correctly**, so we recommend the GUI for Korean input. This is tracked in a follow-up issue.
 - Food and café scores are 5 at almost every station, so for these purposes the ranking depends mostly on travel. We are looking at better data in #20.
 
 ## Contributing

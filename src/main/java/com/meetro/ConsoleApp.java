@@ -104,7 +104,7 @@ public class ConsoleApp {
             }
             List<String> similar = matcher.suggest(text);
             String message = ResultText.unknownStation(text, similar);
-            if (similar.isEmpty() && !ResultText.containsKorean(text)) {
+            if (similar.isEmpty()) {
                 message += " Type 'list' to see all stations.";
             }
             out.println("  " + message);

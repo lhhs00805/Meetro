@@ -3,6 +3,7 @@ package com.meetro;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Map;
 
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
@@ -16,13 +17,17 @@ public class GuiMain {
     public static void main(String[] args) {
         List<Line> lines;
         List<Facility> facilities;
+        Map<String, String> koreanNames;
 
         try {
             lines = JsonLoader.loadLines(
-                    Path.of("data", "lines"));
+                Path.of("data", "lines"));
+
+            koreanNames = JsonLoader.loadKoreanNames(
+                Path.of("data", "lines"));
 
             facilities = JsonLoader.loadFacilities(
-                    Path.of("data", "facilities"));
+                Path.of("data", "facilities"));
 
         } catch (IOException | RuntimeException e) {
             SwingUtilities.invokeLater(() ->
@@ -38,7 +43,7 @@ public class GuiMain {
         }
 
         MeetroService service = new MeetroService(
-                new SubwayGraph(lines), facilities);
+                new SubwayGraph(lines), facilities, koreanNames);
 
         SwingUtilities.invokeLater(() -> {
             MeetroWindow window = new MeetroWindow(service);

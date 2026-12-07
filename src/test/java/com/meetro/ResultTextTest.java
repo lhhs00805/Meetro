@@ -1,7 +1,6 @@
 package com.meetro;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
@@ -45,11 +44,10 @@ class ResultTextTest {
     }
 
     @Test
-    void koreanInputAsksForEnglish() {
-        assertEquals("Unknown station: \"홍익\". Please enter station names in English for now.",
-                ResultText.unknownStation("홍익", List.of()));
-        assertTrue(ResultText.containsKorean("건대입구"));
-        assertTrue(ResultText.containsKorean("ㄱㄷ"));
-        assertFalse(ResultText.containsKorean("Konkuk Univ."));
+    void koreanInputShowsSuggestions() {
+        assertEquals("Unknown station: \"홍익\". Did you mean: Hongik Univ.?",
+                ResultText.unknownStation("홍익", List.of("Hongik Univ.")));
+        assertEquals("Unknown station: \"없는역\".",
+                ResultText.unknownStation("없는역", List.of()));
     }
 }
