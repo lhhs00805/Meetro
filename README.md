@@ -73,9 +73,9 @@ This is a real result from the current data. With the "longest trip" mode, Ttuks
 | Core | Purpose-based recommendation (food, cafe, movie, karaoke, study, walk) | ✅ Done |
 | Core | Console demo: enter stations and purpose, show top 3 | ✅ Done |
 | Extension | Simple local UI (Java Swing) | ✅ Done |
-| Extension | Search stations by Korean name (#38) | 🚧 This term |
+| Extension | Search stations by Korean name (#38) | ✅ Done |
+| Extension | Show why a station got its facility score, like "Why this score: 올림픽공원 +3, 잠실한강공원 +3" (#47, #54) | ✅ Done |
 | Extension | Collect facility data automatically from public data (#20) | 🚧 This term |
-| Extension | Show the places behind a facility score, like "walk 3: 어린이대공원" (#47, #37) | 🚧 This term |
 | Extension | Show GUI results as a table (#37) | 🚧 This term |
 | Extension | Typo suggestions for station names (#27) | ⏭️ Next step |
 | Extension | Map search links | ⏭️ Next step |
