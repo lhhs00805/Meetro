@@ -7,6 +7,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -160,5 +161,96 @@ class JsonLoaderTest {
 
         assertEquals("Invalid JSON in line2.json: the file must start with { and end with }",
                 exception.getMessage());
+    }
+        @Test
+    void loadsKoreanStationNames() throws IOException {
+        Path directory = Files.createDirectory(tempDir.resolve("lines"));
+
+        Files.writeString(directory.resolve("line2.json"), """
+                {
+                    "line": "Line 2",
+                    "circular": true,
+                    "stations": [
+                        {"name": "Gangnam", "ko": "강남"},
+                        {"name": "Seongsu", "ko": "성수"},
+                        {"name": "Euljiro 3(sam)-ga", "ko": "을지로3가"}
+                    ]
+                }
+                """);
+
+        Map<String, String> names = JsonLoader.loadKoreanNames(directory);
+
+        assertEquals(3, names.size());
+        assertEquals("강남", names.get("Gangnam"));
+        assertEquals("성수", names.get("Seongsu"));
+        assertEquals("을지로3가", names.get("Euljiro 3(sam)-ga"));
+    }
+
+    @Test
+    void skipsMissingOrEmptyKoreanNames() throws IOException {
+        Path directory = Files.createDirectory(tempDir.resolve("lines"));
+
+        Files.writeString(directory.resolve("line7.json"), """
+                {
+                    "line": "Line 7",
+                    "circular": false,
+                    "stations": [
+                        {"name": "Nowon", "ko": "노원"},
+                        {"name": "Junggye"},
+                        {"name": "Hagye", "ko": null},
+                        {"name": "Gongneung", "ko": ""},
+                        {"name": "Taereung", "ko": "   "}
+                    ]
+                }
+                """);
+
+        Map<String, String> names = JsonLoader.loadKoreanNames(directory);
+
+        assertEquals(Map.of("Nowon", "노원"), names);
+    }
+
+    @Test
+    void loadsKoreanNamesFromMultipleFiles() throws IOException {
+        Path directory = Files.createDirectory(tempDir.resolve("lines"));
+
+        Files.writeString(directory.resolve("line2.json"), """
+                {
+                    "line": "Line 2",
+                    "circular": true,
+                    "stations": [
+                        {"name": "Gangnam", "ko": "강남"}
+                    ]
+                }
+                """);
+
+        Files.writeString(directory.resolve("line7.json"), """
+                {
+                    "line": "Line 7",
+                    "circular": false,
+                    "stations": [
+                        {"name": "Nowon", "ko": "노원"}
+                    ]
+                }
+                """);
+
+        assertEquals(
+                Map.of("Gangnam", "강남", "Nowon", "노원"),
+                JsonLoader.loadKoreanNames(directory));
+    }
+
+    @Test
+    void matchesKoreanNamesFromProjectData() throws IOException {
+        Path directory = Path.of("data", "lines");
+
+        List<Line> lines = JsonLoader.loadLines(directory);
+        Map<String, String> names = JsonLoader.loadKoreanNames(directory);
+
+        StationMatcher matcher = new StationMatcher(
+                new SubwayGraph(lines), names);
+
+        assertEquals("Gangnam", matcher.find("강남"));
+        assertEquals("Gangnam", matcher.find("강남역"));
+        assertEquals("Euljiro 3(sam)-ga", matcher.find("을지로3가"));
+        assertEquals("Nowon", matcher.find("노원"));
     }
 }

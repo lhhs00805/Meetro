@@ -7,7 +7,7 @@ import java.util.Map;
 
 /**
  * Connects the Recommender to any screen: it runs a search and builds results
- * with stops, minutes, and facility scores. It does not print anything.
+ * with stops, minutes, facility scores, and the reason for each score. It does not print anything.
  */
 public class MeetroService {
 
@@ -20,9 +20,14 @@ public class MeetroService {
     private final int stationsWithFacilities;
 
     public MeetroService(SubwayGraph graph, List<Facility> facilities) {
+        this(graph, facilities, Map.of());
+    }
+
+    public MeetroService(SubwayGraph graph, List<Facility> facilities,
+                        Map<String, String> koreanNames) {
         this.graph = graph;
         this.recommender = new Recommender(graph, facilities);
-        this.matcher = new StationMatcher(graph);
+        this.matcher = new StationMatcher(graph, koreanNames);
         for (Facility facility : facilities) {
             facilityByStation.put(facility.station(), facility);
         }
@@ -45,8 +50,9 @@ public class MeetroService {
                 int stops = r.stopsPerPerson().get(i);
                 trips.add(new StationResult.Trip(starts.get(i), stops, stops * MINUTES_PER_STOP));
             }
-            int facilityScore = facilityByStation.get(r.station()).scoreFor(purpose);
-            results.add(new StationResult(rank++, r.station(), r.score(), facilityScore, List.copyOf(trips)));
+            Facility facility = facilityByStation.get(r.station());
+            results.add(new StationResult(rank++, r.station(), r.score(), facility.scoreFor(purpose),
+                    List.copyOf(trips), facility.reasonFor(purpose)));
         }
         return results;
     }

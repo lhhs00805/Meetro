@@ -24,7 +24,8 @@ class ConsoleAppTest {
             new SubwayGraph(List.of(new Line("Test", false, List.of("A", "B", "C", "D", "E")))),
             List.of(new Facility("B", Map.of("cafe", 5, "movie", 0)),
                     new Facility("C", Map.of("cafe", 3, "movie", 4)),
-                    new Facility("D", Map.of("cafe", 1))));
+                    new Facility("D", Map.of("cafe", 1))),
+            Map.of("A", "강남", "E", "성수"));
 
     private String run(String input) {
         ByteArrayOutputStream bytes = new ByteArrayOutputStream();
@@ -97,10 +98,21 @@ class ConsoleAppTest {
     }
 
     @Test
-    void asksForEnglishWhenTheStationIsKorean() {
-        String output = run("2\n홍익\nA\nE\n2\n1\nN\n");
+    void acceptsKoreanStationNames() {
+        String output = run("2\n강남역\n성수\n2\n1\nN\n");
 
-        assertTrue(output.contains("Please enter station names in English for now."), output);
+        assertTrue(output.contains("1. C  (score"), output);
+        assertTrue(output.contains("Person 1 (A)"), output);
+        assertTrue(output.contains("Person 2 (E)"), output);
+        assertFalse(output.contains("Unknown station"), output);
+    }
+
+    @Test
+    void asksAgainAfterUnknownKoreanStation() {
+        String output = run("2\n없는역\n강남\n성수\n2\n1\nN\n");
+
+        assertTrue(output.contains("Unknown station: \"없는역\"."), output);
+        assertTrue(output.contains("Type 'list' to see all stations."), output);
         assertTrue(output.contains("Person 1 (A)"), output);
     }
 

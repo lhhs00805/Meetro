@@ -73,13 +73,20 @@ This is a real result from the current data. With the "longest trip" mode, Ttuks
 | Core | Purpose-based recommendation (food, cafe, movie, karaoke, study, walk) | ✅ Done |
 | Core | Console demo: enter stations and purpose, show top 3 | ✅ Done |
 | Extension | Simple local UI (Java Swing) | ✅ Done |
-| Extension | Collect facility data automatically with an API | 📝 Planned |
-| Extension | Show nearby places and map search links | 📝 Planned |
-| Extension | Personal travel conditions (e.g. "at most 1 transfer", "stations with elevators only") | 📝 Planned |
-| Extension | Fairness history: give priority to people who traveled far last time | 📝 Planned |
-| Stretch | Return-home deadline and departure time for each person | 📝 Planned |
-| Stretch | Total cost (transport fare + expected spending) | 📝 Planned |
+| Extension | Search stations by Korean name (#38) | ✅ Done |
+| Extension | Show why a station got its facility score, like "Why this score: 올림픽공원 +3, 잠실한강공원 +3" (#47, #54) | ✅ Done |
+| Extension | Collect facility data automatically from public data (#20) | 🚧 This term |
+| Extension | Show GUI results as a table (#37) | 🚧 This term |
+| Extension | Typo suggestions for station names (#27) | ⏭️ Next step |
+| Extension | Map search links | ⏭️ Next step |
+| Extension | Personal travel conditions (e.g. "at most 1 transfer", "stations with elevators only") | ⏭️ Next step |
+| Extension | Fairness history: give priority to people who traveled far last time | ⏭️ Next step |
+| Extension | Update station data automatically when a station is renamed or closed | ⏭️ Next step |
+| Extension | Park data for all of Seoul from the park shape data | ⏭️ Next step |
+| Stretch | Return-home deadline and departure time for each person | ⏭️ Next step |
+| Stretch | Total cost (transport fare + expected spending) | ⏭️ Next step |
 
+🚧 This term: planned for the final version (v0.3.0). ⏭️ Next step: not in this term. The reason for each one is in #49.
 
 ## Data
 
@@ -113,7 +120,7 @@ Stations listed next to each other are connected. If `circular` is `true` (as in
 | `line` | Yes (required) | The line name, e.g. `Line 7` |
 | `circular` | Yes (required) | `true` only if the line is a loop, like Line 2 |
 | `name` | Yes (required) | The official English station name |
-| `ko` | Not yet (planned Korean search, #38) | The Korean name without the sub-name in parentheses, e.g. `교대` |
+| `ko` | Yes (optional) | The Korean station name used for Korean search, without the sub-name in parentheses, e.g. `교대` |
 | `lat`, `lng` | Not yet (for the facility counting tools, #20) | Latitude and longitude in decimal degrees |
 | `source` | No (for people) | Where the Korean names and coordinates come from, their license, and the date |
 
@@ -135,7 +142,8 @@ Stations listed next to each other are connected. If `circular` is `true` (as in
 | `facilities` | Yes (required) | A score from **0** (none) to **5** (a lot) for each purpose: `food`, `cafe`, `movie`, `karaoke`, `study`, `walk`. A missing purpose counts as 0. |
 | `updated` | No (for people) | The month you checked the data, e.g. `2026-11` |
 | `source` | No (for people) | Where and how you counted, and the date |
-| `places` | No (not shown yet) | The places that were counted, so people can see why a station got its score. FacilityWriter writes cinemas (`"type": "movie"`, `"size"`: `"big"` for a multiplex, `"small"` for other cinemas) and parks (`"type": "walk"`, `"size"`: `"big"` for a very big park or a Han River park, `"small"`, or `"trail"` for a forest trail). If you add a file by hand, you can leave it as `[]`. |
+| `counts` | No | The number of places for purposes with too many places to list, like `{ "cafe": 144 }`. The result shows it as "144 cafés within 700m (about the middle of our stations)". These scores compare our stations with each other (#20), so the result also says how the station compares. |
+| `places` | No | The places that were counted, so people can see why a station got its score. Each place has `"name"` and `"type"` (the purpose). FacilityWriter also writes `"size"` and `"points"`: cinemas are `"big"` (a multiplex, 3 points) or `"small"` (1 point), and parks are `"big"` (a very big park or a Han River park), `"small"`, or `"trail"` (a forest trail). The points of all places add up to the score before the maximum of 5. The console and the GUI show them under the score, like "Why this score: 노고산공원 +3, 경의선숲길 +2, 1 small park +1 (6 points, max 5)". If you add a file by hand, you can leave it as `[]`. |
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for how to score each purpose.
 
@@ -167,7 +175,7 @@ Then answer the questions:
 | Question | What you can type |
 | --- | --- |
 | How many people? | a number from 2 to 6 |
-| Starting station | a station name in English. Upper/lower case, spaces, and symbols are ignored (`hongik univ` works for "Hongik Univ."), and the part in parentheses is optional (`euljiro 3-ga` works for "Euljiro 3(sam)-ga"). Type `list` to see all stations. |
+| Starting station | A station name in English or Korean. Upper/lower case, spaces, and symbols are ignored (`hongik univ` works for "Hongik Univ."). The part in parentheses is optional (`euljiro 3-ga` works for "Euljiro 3(sam)-ga"). Korean names can be entered with or without the suffix `역` (e.g. `강남` or `강남역`). English and Korean inputs can be mixed. Type `list` to see all stations. |
 | What do you want to do? | a number (1–6) or a name (`food`, `cafe`, `movie`, `karaoke`, `study`, `walk`) |
 | How should we compare travel? | `1` or Enter: fair (default), `2`: total |
 
@@ -204,7 +212,7 @@ The GUI displays:
 - Station name suggestions for partial matches
 - Notes about travel time estimates and facility data coverage
 
-The GUI uses the same recommendation algorithm, station matching rules, and result text as the console version. Station names must currently be entered in English; if you type a Korean name, Meetro asks you to use English for now.
+The GUI uses the same recommendation algorithm, station matching rules, and result text as the console version. Station names can be entered in English or Korean, with or without the Korean station suffix `역`. English and Korean inputs can be mixed. Partial station names in either language can produce matching suggestions.
 
 The original console version is still available with `mvn -q compile exec:java`.
 
@@ -219,7 +227,9 @@ The original console version is still available with `mvn -q compile exec:java`.
 - Only **12 stations** have facility data, so only these 12 can be recommended.
 - Travel time is an estimate: about **2 minutes per stop**. Transfer time and waiting time are not included.
 - The score (0–100) compares the stations **within one search**, so the top station usually gets 90–100.
-- Station names must be typed in English.
+- Station names can be entered in English or Korean, but recommendation results and station suggestions are currently displayed in English.
+- Korean input requires a compatible font and input method. In some WSL environments, users may need to press Tab or confirm the final character before moving to another input field.
+- In some Windows terminals, Korean text in **console** messages can appear broken (for example, `Unknown station: "��"`). The search itself still works, and the **GUI shows Korean correctly**, so we recommend the GUI for Korean input. This is tracked in a follow-up issue.
 - Food and café scores are 5 at almost every station, so for these purposes the ranking depends mostly on travel. We are looking at better data in #20.
 
 ## Contributing
@@ -237,6 +247,7 @@ We use AI tools during development. For each feature, we record what we asked th
 - **Korean station names and coordinates:** 서울시 역사마스터 정보 from Seoul Open Data (data.seoul.go.kr), downloaded on 2026-12-03 (#32). Its license has no limits on use (이용허락범위 제한 없음). Konkuk Univ. has one row for Line 2 and one for Line 7, so we use the midpoint of the two rows.
 - **Facility scores:** counted by the Meetro team with Naver Map search within 700m (about a 10-minute walk) of each station, checked on 2026-11-19 (#16). Each facility file also records this in its `source` field.
 - **Big parks (walk tool):** 전국도시공원정보표준데이터 from the Public Data Portal (data.go.kr, modified 2026-06-22) and 서울시 주요 공원현황 from Seoul Open Data (이용허락범위 제한 없음), downloaded on 2026-12-03 (#34). Forest trail points were picked on Google Maps.
+- **Nowon-gu parks (walk tool):** 서울시 생활권계획 시설(공원) 공간정보 from Seoul Open Data (2018 data, 이용허락범위 제한 없음), downloaded on 2026-12-05 (#35). The standard data has only 4 parks in Nowon-gu, so we added the Nowon-gu parks of 10,000㎡ or more from this data. Parks built after 2018 are not in it.
 - **Han River park entrances (walk tool):** 한강공원 접근시설(나들목) 현황 from Seoul Open Data (공공누리 Type 1), downloaded on 2026-12-03 (#34).
 - **Cinemas (movie tool):** 서울시 영화상영관 인허가 정보 from Seoul Open Data (이용허락범위 제한 없음), downloaded on 2026-12-03 (#36). Each row in the data is one screen, so screens at the same point count as one cinema, and only open screens are counted. The open status may not always be up to date.
 - Rows we fixed or left out are in `data/sources/corrections.json`, with the reason for each one.

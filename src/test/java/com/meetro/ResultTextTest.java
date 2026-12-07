@@ -1,7 +1,6 @@
 package com.meetro;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
@@ -31,6 +30,27 @@ class ResultTextTest {
     }
 
     @Test
+    void showsWhyAStationGotItsFacilityScore() {
+        MeetroService withPlaces = new MeetroService(
+                new SubwayGraph(List.of(new Line("Test", false, List.of("A", "B", "C")))),
+                List.of(new Facility("B", Map.of("walk", 5),
+                        List.of(new Place("노고산공원", "walk", "big", 3), new Place("경의선숲길", "walk", "trail", 2),
+                                new Place("와우공원", "walk", "small", 1)), Map.of())));
+        List<String> lines = ResultText.results(
+                withPlaces.search(List.of("A", "C"), "walk", TravelMode.LONGEST), "walk");
+
+        assertEquals("   Walk score: 5 / 5", lines.get(5));
+        assertEquals("   Why this score: 노고산공원 +3, 경의선숲길 +2, 1 small park +1 (6 points, max 5)", lines.get(6));
+    }
+
+    @Test
+    void noWhyLineWhenTheDataHasNoPlaces() {
+        List<String> lines = ResultText.results(
+                service.search(List.of("A", "E"), "cafe", TravelMode.LONGEST), "cafe");
+        assertTrue(lines.stream().noneMatch(line -> line.contains("Why this score")), lines.toString());
+    }
+
+    @Test
     void noResultMessageNamesThePurpose() {
         assertEquals("No station has a place for \"karaoke\" that everyone can reach. "
                 + "Try another purpose.", ResultText.noResult("karaoke"));
@@ -45,11 +65,10 @@ class ResultTextTest {
     }
 
     @Test
-    void koreanInputAsksForEnglish() {
-        assertEquals("Unknown station: \"홍익\". Please enter station names in English for now.",
-                ResultText.unknownStation("홍익", List.of()));
-        assertTrue(ResultText.containsKorean("건대입구"));
-        assertTrue(ResultText.containsKorean("ㄱㄷ"));
-        assertFalse(ResultText.containsKorean("Konkuk Univ."));
+    void koreanInputShowsSuggestions() {
+        assertEquals("Unknown station: \"홍익\". Did you mean: Hongik Univ.?",
+                ResultText.unknownStation("홍익", List.of("Hongik Univ.")));
+        assertEquals("Unknown station: \"없는역\".",
+                ResultText.unknownStation("없는역", List.of()));
     }
 }
