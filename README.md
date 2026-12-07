@@ -2,7 +2,7 @@
 
 **Meet + Metro.** Meetro finds a fair subway station for your group, based on everyone's travel time and what you want to do there.
 
-> 🚧 **Work in progress.** Meetro is being built as a team project for the Open Source Software course at Seoul National University of Science and Technology (Fall 2026). Both the console demo and the Java Swing GUI are available. Some features below are planned and not finished yet.
+> 📌 **Course project.** Meetro was built as a team project for the Open Source Software course at Seoul National University of Science and Technology (Fall 2026). This is our final version for the course (v0.3.0): both the console demo and the Java Swing GUI work. Features we did not build in this term are marked as ⏭️ Next step below.
 
 ## Why Meetro?
 
@@ -26,11 +26,12 @@ University students and friend groups in Seoul who meet often but find it hard t
 5. The remaining stations are scored:
 
    ```
-   total score = distance score × weight + facility score × weight
+   total score = 100 × (0.7 × distance score + 0.3 × facility score)
    ```
 
-   - **Distance score**: higher when the person who travels the longest still arrives quickly. You can also choose the smallest total travel time instead.
-   - **Facility score**: higher when the station has more places for your purpose.
+   - **Distance score** (0 to 1): higher when the person who travels the longest still arrives quickly. You can also choose the smallest total travel time instead. It compares the stations in this search: the station with the least travel gets 1, and the station with the most travel gets 0.
+   - **Facility score** (0 to 1): the station's score for your purpose (0 to 5), divided by 5.
+   - Because the facility score also counts, the first station is not always the one with the shortest trip. For example, for Gangnam and Hongik Univ. with movie, Sindorim is first (score 90, the longest trip is 12 stops) and Sillim is second (score 88, the longest trip is 9 stops), because Sindorim has more cinemas.
 6. Meetro shows the **top 3 stations**, how many stops and minutes each person needs to travel, and the facility score for your purpose.
 
 ## Example output
@@ -81,6 +82,8 @@ This is a real result from the current data. With the "longest trip" mode, Ttuks
 | Extension | Collect facility data automatically from public data (#20) | ✅ Done |
 | Extension | Show GUI results as a table (#37) | ✅ Done |
 | Extension | Typo suggestions for station names (#27) | ⏭️ Next step |
+| Extension | Show station names in both English and Korean in the results (#51) | ⏭️ Next step |
+| Extension | Search with an unfinished Korean character (#52) | ⏭️ Next step |
 | Extension | Map search links | ⏭️ Next step |
 | Extension | Personal travel conditions (e.g. "at most 1 transfer", "stations with elevators only") | ⏭️ Next step |
 | Extension | Fairness history: give priority to people who traveled far last time | ⏭️ Next step |
@@ -89,7 +92,7 @@ This is a real result from the current data. With the "longest trip" mode, Ttuks
 | Stretch | Return-home deadline and departure time for each person | ⏭️ Next step |
 | Stretch | Total cost (transport fare + expected spending) | ⏭️ Next step |
 
-⏭️ Next step: not in this term. The reason for each one is in #49.
+⏭️ Next step: not in this term. The reason for each one is in #49 or in its own issue.
 
 ## Data
 
@@ -98,7 +101,8 @@ All data is stored as JSON files, so you can contribute **without writing Java c
 ```
 data/
 ├── lines/         subway lines and stations
-└── facilities/    facility scores around each station
+├── facilities/    facility scores around each station
+└── sources/       public data for the facility tools, score rules, and our corrections
 ```
 
 **Line file** (`data/lines/line7.json`, first 3 of 22 stations)
