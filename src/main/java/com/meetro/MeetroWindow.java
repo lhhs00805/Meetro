@@ -5,10 +5,14 @@ import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.GridLayout;
+import java.awt.event.MouseEvent;
 import java.util.ArrayList;
 import java.util.List;
 
 import javax.swing.*;
+import javax.swing.table.DefaultTableCellRenderer;
+import javax.swing.table.DefaultTableModel;
+import javax.swing.table.JTableHeader;
 
 /**
  * Swing window for entering starting stations and displaying
@@ -39,7 +43,41 @@ public class MeetroWindow extends JFrame {
     private final JRadioButton totalButton =
             new JRadioButton("Total");
 
-    private final JTextArea resultArea = new JTextArea(16, 50);
+    private final JTable resultTable = new JTable() {
+        @Override
+        public String getToolTipText(MouseEvent event) {
+            int row = rowAtPoint(event.getPoint());
+            int column = columnAtPoint(event.getPoint());
+
+            if (row < 0 || column < 0) {
+                return null;
+            }
+
+            Object value = getValueAt(row, column);
+
+            return value == null ? null : value.toString();
+        }
+
+        @Override
+        protected JTableHeader createDefaultTableHeader() {
+            return new JTableHeader(getColumnModel()) {
+                @Override
+                public String getToolTipText(MouseEvent event) {
+                    int column = columnAtPoint(event.getPoint());
+
+                    if (column < 0) {
+                        return null;
+                    }
+
+                    return getColumnModel().getColumn(column)
+                            .getHeaderValue().toString();
+                }
+            };
+        }
+    };
+
+    private final JTextArea resultMessage = new JTextArea(
+            "Enter starting stations and click Find.");
 
     public MeetroWindow(MeetroService service) {
         super("Meetro - Meeting Station Finder");
@@ -137,21 +175,33 @@ public class MeetroWindow extends JFrame {
     }
 
     private JPanel createResultPanel() {
-        JPanel panel = new JPanel(new BorderLayout());
+        JPanel panel = new JPanel(new BorderLayout(5, 5));
 
         panel.setBorder(
                 BorderFactory.createTitledBorder(
                         "Recommendation results"));
 
-        resultArea.setEditable(false);
-        resultArea.setLineWrap(true);
-        resultArea.setWrapStyleWord(true);
+        resultMessage.setEditable(false);
+        resultMessage.setLineWrap(true);
+        resultMessage.setWrapStyleWord(true);
+        resultMessage.setOpaque(false);
 
-        resultArea.setText(
-                "Enter starting stations and click Find.");
+        resultTable.setRowHeight(30);
+        resultTable.setFillsViewportHeight(true);
+        resultTable.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
-        panel.add(new JScrollPane(resultArea),
-                BorderLayout.CENTER);
+        resultTable.getTableHeader().setReorderingAllowed(false);
+
+        DefaultTableCellRenderer centerRenderer =
+                new DefaultTableCellRenderer();
+        centerRenderer.setHorizontalAlignment(SwingConstants.CENTER);
+        resultTable.setDefaultRenderer(Object.class, centerRenderer);
+
+        JScrollPane tableScroll = new JScrollPane(resultTable);
+        tableScroll.setPreferredSize(new Dimension(850, 280));
+
+        panel.add(resultMessage, BorderLayout.NORTH);
+        panel.add(tableScroll, BorderLayout.CENTER);
 
         return panel;
     }
@@ -234,10 +284,12 @@ public class MeetroWindow extends JFrame {
                 searchForm.validate(inputs, purpose, mode);
 
         if (!validation.isValid()) {
-            resultArea.setText(
+            resultTable.setModel(new DefaultTableModel());
+
+            resultMessage.setText(
                     String.join("\n", validation.errors()));
 
-            resultArea.setCaretPosition(0);
+            resultMessage.setCaretPosition(0);
             return;
         }
 
@@ -251,11 +303,41 @@ public class MeetroWindow extends JFrame {
 
     private void showResults(List<StationResult> results, String purpose) {
         if (results.isEmpty()) {
-            resultArea.setText(ResultText.noResult(purpose));
-        } else {
-            // Same text as the console, from ResultText
-            resultArea.setText(String.join("\n", ResultText.results(results, purpose)));
+            resultTable.setModel(new DefaultTableModel());
+            resultMessage.setText(ResultText.noResult(purpose));
+            resultMessage.setCaretPosition(0);
+            return;
         }
-        resultArea.setCaretPosition(0);
+
+        ResultTableData data = ResultTableData.from(results, purpose);
+
+        String[] columns = data.columns().toArray(String[]::new);
+
+        String[][] rows = data.rows().stream()
+                .map(row -> row.toArray(String[]::new))
+                .toArray(String[][]::new);
+
+        DefaultTableModel model = new DefaultTableModel(rows, columns) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
+
+        resultTable.setModel(model);
+
+        resultTable.getColumnModel().getColumn(0)
+                .setPreferredWidth(190);
+
+        for (int i = 1; i < resultTable.getColumnCount(); i++) {
+            resultTable.getColumnModel().getColumn(i)
+                    .setPreferredWidth(210);
+        }
+
+        resultMessage.setText(
+                "Recommended stations for "
+                        + ResultText.capitalize(purpose));
+
+        resultMessage.setCaretPosition(0);
     }
 }

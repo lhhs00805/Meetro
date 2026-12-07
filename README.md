@@ -203,16 +203,31 @@ The GUI requires a desktop environment that supports Java Swing. If you use WSL,
 4. Select a travel mode: **Fair** (default) or **Total**.
 5. Click **Find meeting stations** to see the recommendations.
 
-The GUI displays:
+The GUI displays a side-by-side comparison table with:
 
-- Up to 3 recommended meeting stations
+- Up to 3 recommended meeting stations, arranged in ranked columns
 - Overall scores (0–100) and facility scores (0–5)
-- The number of stops and estimated travel time for each person
+- A **Why this score?** row explaining facility scores when detailed data is available
+- The number of stops and estimated travel time for each person (2–6 people)
 - Error messages for empty or unknown station names
 - Station name suggestions for partial matches
 - Notes about travel time estimates and facility data coverage
 
-The GUI uses the same recommendation algorithm, station matching rules, and result text as the console version. Station names can be entered in English or Korean, with or without the Korean station suffix `역`. English and Korean inputs can be mixed. Partial station names in either language can produce matching suggestions.
+Hover over a table cell or station header to see its full text. Long facility explanations are shortened in the table to keep the results readable. A dash (—) indicates that detailed score information is unavailable.
+
+The GUI uses the same recommendation algorithm, station matching rules, and score explanations as the console version. Station names can be entered in English or Korean, with or without the Korean station suffix `역`. English and Korean inputs can be mixed. Partial station names in either language can produce matching suggestions.
+
+#### GUI comparison table examples
+
+The following screenshots show the comparison table using movie and walk data generated locally by FacilityWriter for all 64 stations.
+
+**Movie recommendations**
+
+![Movie recommendation comparison table](docs/images/gui-movie-comparison.png)
+
+**Walk recommendations**
+
+![Walk recommendation comparison table](docs/images/gui-walk-comparison.png)
 
 The original console version is still available with `mvn -q compile exec:java`.
 
