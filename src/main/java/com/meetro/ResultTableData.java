@@ -47,12 +47,13 @@ public record ResultTableData(
 
         rows.add(facilityRow);
 
-        // Score explanations will be connected after PR #55.
+        // Facility score explanations
         List<String> reasonRow = new ArrayList<>();
         reasonRow.add("Why this score?");
 
         for (StationResult result : results) {
-            reasonRow.add("—");
+            ScoreReason reason = result.reason();
+            reasonRow.add(reason.isEmpty() ? "—" : reason.text());
         }
 
         rows.add(reasonRow);
@@ -70,9 +71,9 @@ public record ResultTableData(
             for (StationResult result : results) {
                 StationResult.Trip trip = result.trips().get(i);
 
-                    tripRow.add(trip.stops()
-                        + (trip.stops() == 1 ? " stop, " : " stops, ")
-                        + trip.minutes() + " min");
+                tripRow.add(trip.stops()
+                    + (trip.stops() == 1 ? " stop, " : " stops, ")
+                    + trip.minutes() + " min");
             }
 
             rows.add(tripRow);

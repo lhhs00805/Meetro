@@ -179,4 +179,81 @@ class ResultTableDataTest {
                 "Why this score?", "—", "—"
         ), data.rows().get(2));
     }
+        @Test
+    void displaysStoreCountReason() {
+        ScoreReason reason = ScoreReason.of(
+                List.of(), 144, 3, "cafe");
+
+        StationResult result = new StationResult(
+                1, "Gunja", 100, 3,
+                firstResult().trips(), reason);
+
+        ResultTableData data = ResultTableData.from(
+                List.of(result), "cafe");
+
+        assertEquals(
+                "144 cafés within 700m (about the middle of our stations)",
+                data.rows().get(2).get(1));
+    }
+
+    @Test
+    void displaysMovieReasonWithScoreCap() {
+        ScoreReason reason = new ScoreReason(
+                List.of(
+                        new ScoreReason.Part("Cinema A", 3),
+                        new ScoreReason.Part("Cinema B", 3)
+                ),
+                6, 5, null, "movie");
+
+        StationResult result = new StationResult(
+                1, "Gunja", 100, 5,
+                firstResult().trips(), reason);
+
+        ResultTableData data = ResultTableData.from(
+                List.of(result), "movie");
+
+        assertEquals(
+                "Cinema A +3, Cinema B +3 (6 points, max 5)",
+                data.rows().get(2).get(1));
+    }
+
+    @Test
+    void displaysWalkReasonAndMissingReasonTogether() {
+        ScoreReason reason = new ScoreReason(
+                List.of(
+                        new ScoreReason.Part("보라매공원", 3),
+                        new ScoreReason.Part("1 small park", 1)
+                ),
+                4, 4, null, "walk");
+
+        StationResult result = new StationResult(
+                1, "Gunja", 100, 4,
+                firstResult().trips(), reason);
+
+        ResultTableData data = ResultTableData.from(
+                List.of(result, secondResult()), "walk");
+
+        assertEquals(List.of(
+                "Why this score?",
+                "보라매공원 +3, 1 small park +1",
+                "—"
+        ), data.rows().get(2));
+    }
+
+    @Test
+    void distinguishesZeroCountFromMissingReason() {
+        ScoreReason reason = ScoreReason.of(
+                List.of(), 0, 0, "study");
+
+        StationResult result = new StationResult(
+                1, "Gunja", 100, 0,
+                firstResult().trips(), reason);
+
+        ResultTableData data = ResultTableData.from(
+                List.of(result), "study");
+
+        assertEquals(
+                "0 study cafés within 700m",
+                data.rows().get(2).get(1));
+    }
 }
