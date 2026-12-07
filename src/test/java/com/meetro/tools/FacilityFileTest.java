@@ -185,4 +185,29 @@ class FacilityFileTest {
         // and it can be read back
         assertEquals(2, JsonParser.parseString(text).getAsJsonObject().getAsJsonArray("places").size());
     }
+
+    @Test
+    void ownCountsAreReplacedAndOtherCountsAreKept() {
+        JsonObject old = JsonParser.parseString("""
+                { "station": "Sinchon", "facilities": { "cafe": 3, "movie": 1 }, "counts": { "cafe": 100, "movie": 9 } }
+                """).getAsJsonObject();
+        Map<String, Integer> cafe = Map.of("cafe", 4);
+        JsonObject updated = FacilityFile.update(old, "Sinchon", cafe, List.of(), Map.of("cafe", 144),
+                "food, cafe, karaoke, study: test", "2026-12");
+
+        assertEquals(144, updated.getAsJsonObject("counts").get("cafe").getAsInt());
+        assertEquals(9, updated.getAsJsonObject("counts").get("movie").getAsInt());
+        assertTrue(FacilityFile.format(updated).contains("\"counts\": { \"cafe\": 144, \"movie\": 9 }"));
+    }
+
+    @Test
+    void countsAreLeftOutWhenThereAreNone() {
+        JsonObject old = JsonParser.parseString("""
+                { "station": "Sinchon", "facilities": { "cafe": 3 }, "counts": { "cafe": 100 } }
+                """).getAsJsonObject();
+        JsonObject updated = FacilityFile.update(old, "Sinchon", Map.of("cafe", 4), List.of(), Map.of(),
+                "food, cafe, karaoke, study: test", "2026-12");
+
+        assertFalse(updated.has("counts"));
+    }
 }

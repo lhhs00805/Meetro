@@ -6,9 +6,11 @@ import java.nio.file.Path;
 import java.time.LocalDate;
 import java.time.YearMonth;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * Writes the movie and walk scores of every station to data/facilities/ (#20), and the
@@ -61,36 +63,52 @@ public class FacilityWriter {
 
     /**
      * The parks as places with a "size": "big" (a very big park or a Han River park),
-     * "small", or "trail" (a forest trail). Mountains that are not counted are left out.
-     * Then a result can show why a station got its score, for example "어린이대공원, 1 small park".
+     * "small", or "trail" (a forest trail), and the "points" each one added. Each kind counts
+     * once, so only the first place of a kind gets the points and the others get 0. Then the
+     * points of all places add up to the score before the maximum of 5. Mountains that are not
+     * counted are left out. A result can then show "노고산공원 +3, 경의선숲길 +2, 1 small park +1".
      */
     static List<JsonObject> walkPlaces(WalkResult result, WalkRule rule) {
         List<JsonObject> places = new ArrayList<>();
+        Set<String> countedKinds = new HashSet<>();
         for (String park : result.bigParks()) {
-            if (!rule.isExcluded(park)) {
-                places.add(place(park, "walk", rule.sizeOf(result.areaOf(park))));
+            if (rule.isExcluded(park)) {
+                continue;
             }
+            String size = rule.sizeOf(result.areaOf(park));
+            int points = switch (size) {
+                case "big" -> rule.bigParkPoints();
+                case "trail" -> rule.trailPoints();
+                default -> rule.smallParkPoints();
+            };
+            places.add(place(park, "walk", size, countedKinds.add(size) ? points : 0));
         }
         for (String park : result.hanRiverParks()) {
-            places.add(place(park, "walk", "big"));
+            places.add(place(park, "walk", "big", countedKinds.add("hanRiver") ? rule.hanRiverPoints() : 0));
         }
         return places;
     }
 
-    /** The cinemas as places with a "size": "big" for a multiplex and "small" for other cinemas. */
+    /**
+     * The cinemas as places with a "size" ("big" for a multiplex, "small" for other cinemas)
+     * and the "points" each one added.
+     */
     static List<JsonObject> moviePlaces(List<String> cinemas, MovieRule rule) {
         List<JsonObject> places = new ArrayList<>();
         for (String cinema : cinemas) {
-            places.add(place(cinema, "movie", rule.isMultiplex(cinema) ? "big" : "small"));
+            boolean multiplex = rule.isMultiplex(cinema);
+            places.add(place(cinema, "movie", multiplex ? "big" : "small",
+                    multiplex ? rule.multiplexPoints() : rule.otherPoints()));
         }
         return places;
     }
 
-    private static JsonObject place(String name, String type, String size) {
+    private static JsonObject place(String name, String type, String size, int points) {
         JsonObject place = new JsonObject();
         place.addProperty("name", name);
         place.addProperty("type", type);
         place.addProperty("size", size);
+        place.addProperty("points", points);
         return place;
     }
 }
