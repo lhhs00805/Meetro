@@ -1,0 +1,8 @@
+{
+  "station": "Seoul Nat'l Univ. of Education",
+  "updated": "2026-12",
+  "source": "food, cafe, karaoke, study: stores within 700m from 소상공인시장진흥공단 상가(상권)정보 (public data API), scored with score-rules.json (2026-12-07)",
+  "facilities": { "food": 4, "cafe": 4, "karaoke": 4, "study": 4 },
+  "counts": { "food": 717, "cafe": 159, "karaoke": 36, "study": 8 },
+  "places": []
+}

@@ -1,0 +1,8 @@
+{
+  "station": "Ewha Womans Univ.",
+  "updated": "2026-12",
+  "source": "food, cafe, karaoke, study: stores within 700m from 소상공인시장진흥공단 상가(상권)정보 (public data API), scored with score-rules.json (2026-12-07)",
+  "facilities": { "food": 2, "cafe": 3, "karaoke": 1, "study": 3 },
+  "counts": { "food": 470, "cafe": 135, "karaoke": 8, "study": 7 },
+  "places": []
+}

@@ -1,0 +1,8 @@
+{
+  "station": "Sinchon",
+  "updated": "2026-12",
+  "source": "food, cafe, karaoke, study: stores within 700m from 소상공인시장진흥공단 상가(상권)정보 (public data API), scored with score-rules.json (2026-12-07)",
+  "facilities": { "food": 5, "cafe": 5, "karaoke": 3, "study": 5 },
+  "counts": { "food": 946, "cafe": 220, "karaoke": 25, "study": 13 },
+  "places": []
+}

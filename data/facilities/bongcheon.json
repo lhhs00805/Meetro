@@ -1,0 +1,8 @@
+{
+  "station": "Bongcheon",
+  "updated": "2026-12",
+  "source": "food, cafe, karaoke, study: stores within 700m from 소상공인시장진흥공단 상가(상권)정보 (public data API), scored with score-rules.json (2026-12-07)",
+  "facilities": { "food": 3, "cafe": 2, "karaoke": 3, "study": 4 },
+  "counts": { "food": 623, "cafe": 89, "karaoke": 31, "study": 9 },
+  "places": []
+}

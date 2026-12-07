@@ -1,0 +1,8 @@
+{
+  "station": "Express Bus Terminal",
+  "updated": "2026-12",
+  "source": "food, cafe, karaoke, study: stores within 700m from 소상공인시장진흥공단 상가(상권)정보 (public data API), scored with score-rules.json (2026-12-07)",
+  "facilities": { "food": 2, "cafe": 2, "karaoke": 1, "study": 5 },
+  "counts": { "food": 424, "cafe": 77, "karaoke": 6, "study": 15 },
+  "places": []
+}
