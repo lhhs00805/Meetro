@@ -152,7 +152,12 @@ public class JsonLoader {
             throw new IOException("'counts' must be an object like { \"cafe\": 144 } in " + file.getFileName());
         }
         for (Map.Entry<String, JsonElement> entry : json.getAsJsonObject("counts").entrySet()) {
-            counts.put(entry.getKey(), entry.getValue().getAsInt());
+            int count = entry.getValue().getAsInt();
+            if (count < 0) {
+                throw new IOException("counts." + entry.getKey() + " in " + file.getFileName()
+                        + " is negative: " + count);
+            }
+            counts.put(entry.getKey(), count);
         }
         return counts;
     }
