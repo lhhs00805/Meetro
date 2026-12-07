@@ -72,7 +72,7 @@ public record ResultTableData(
                 StationResult.Trip trip = result.trips().get(i);
 
                 tripRow.add(trip.stops()
-                    + (trip.stops() == 1 ? " stop, " : " stops, ")
+                    + (trip.stops() == 1 ? " stop, about " : " stops, about ")
                     + trip.minutes() + " min");
             }
 

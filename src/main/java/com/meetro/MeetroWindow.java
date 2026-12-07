@@ -43,7 +43,7 @@ public class MeetroWindow extends JFrame {
     private final JRadioButton totalButton =
             new JRadioButton("Total");
 
-        private final JTable resultTable = new JTable() {
+    private final JTable resultTable = new JTable() {
         @Override
         public String getToolTipText(MouseEvent event) {
             int row = rowAtPoint(event.getPoint());
@@ -174,7 +174,7 @@ public class MeetroWindow extends JFrame {
         return panel;
     }
 
-        private JPanel createResultPanel() {
+    private JPanel createResultPanel() {
         JPanel panel = new JPanel(new BorderLayout(5, 5));
 
         panel.setBorder(
@@ -269,7 +269,7 @@ public class MeetroWindow extends JFrame {
         stationPanel.repaint();
     }
 
-        private void findStations() {
+    private void findStations() {
         List<String> inputs = stationFields.stream()
                 .map(JTextField::getText)
                 .toList();
@@ -301,7 +301,7 @@ public class MeetroWindow extends JFrame {
         showResults(results, validation.purpose());
     }
 
-        private void showResults(List<StationResult> results, String purpose) {
+    private void showResults(List<StationResult> results, String purpose) {
         if (results.isEmpty()) {
             resultTable.setModel(new DefaultTableModel());
             resultMessage.setText(ResultText.noResult(purpose));

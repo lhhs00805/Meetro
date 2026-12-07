@@ -75,14 +75,14 @@ class ResultTableDataTest {
 
         assertEquals(List.of(
                 "Person 1 (Gangnam)",
-                "12 stops, 24 min",
-                "11 stops, 22 min"
+                "12 stops, about 24 min",
+                "11 stops, about 22 min"
         ), data.rows().get(3));
 
         assertEquals(List.of(
                 "Person 2 (Nowon)",
-                "12 stops, 24 min",
-                "13 stops, 26 min"
+                "12 stops, about 24 min",
+                "13 stops, about 26 min"
         ), data.rows().get(4));
     }
 
@@ -160,13 +160,13 @@ class ResultTableDataTest {
         ResultTableData data = ResultTableData.from(
                 List.of(result), "cafe");
 
-        assertEquals("0 stops, 0 min",
+        assertEquals("0 stops, about 0 min",
                 data.rows().get(3).get(1));
 
-        assertEquals("1 stop, 2 min",
+        assertEquals("1 stop, about 2 min",
                 data.rows().get(4).get(1));
 
-        assertEquals("2 stops, 4 min",
+        assertEquals("2 stops, about 4 min",
                 data.rows().get(5).get(1));
     }
 
