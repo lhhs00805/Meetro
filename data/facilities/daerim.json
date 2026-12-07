@@ -1,8 +1,8 @@
 {
   "station": "Daerim",
   "updated": "2026-12",
-  "source": "food, cafe, karaoke, study: stores within 700m from 소상공인시장진흥공단 상가(상권)정보 (public data API), scored with score-rules.json (2026-12-07)",
-  "facilities": { "food": 4, "cafe": 2, "karaoke": 5, "study": 1 },
+  "source": "food, cafe, karaoke, study: stores within 700m from 소상공인시장진흥공단 상가(상권)정보 (public data API), scored with score-rules.json (2026-12-07) | movie, walk: cinemas, parks, forest trails, and Han River park entrances within 700m from the data in data/sources/, scored with score-rules.json (2026-12-07)",
+  "facilities": { "food": 4, "cafe": 2, "movie": 0, "karaoke": 5, "study": 1, "walk": 0 },
   "counts": { "food": 718, "cafe": 89, "karaoke": 120, "study": 2 },
   "places": []
 }

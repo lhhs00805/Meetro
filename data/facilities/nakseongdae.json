@@ -1,8 +1,11 @@
 {
   "station": "Nakseongdae",
   "updated": "2026-12",
-  "source": "food, cafe, karaoke, study: stores within 700m from 소상공인시장진흥공단 상가(상권)정보 (public data API), scored with score-rules.json (2026-12-07)",
-  "facilities": { "food": 2, "cafe": 2, "karaoke": 2, "study": 4 },
+  "source": "food, cafe, karaoke, study: stores within 700m from 소상공인시장진흥공단 상가(상권)정보 (public data API), scored with score-rules.json (2026-12-07) | movie, walk: cinemas, parks, forest trails, and Han River park entrances within 700m from the data in data/sources/, scored with score-rules.json (2026-12-07)",
+  "facilities": { "food": 2, "cafe": 2, "movie": 0, "karaoke": 2, "study": 4, "walk": 4 },
   "counts": { "food": 422, "cafe": 89, "karaoke": 22, "study": 9 },
-  "places": []
+  "places": [
+    { "name": "삼일", "type": "walk", "size": "small", "points": 1 },
+    { "name": "까치산근린공원", "type": "walk", "size": "big", "points": 3 }
+  ]
 }

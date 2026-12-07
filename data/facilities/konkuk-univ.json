@@ -1,8 +1,11 @@
 {
   "station": "Konkuk Univ.",
   "updated": "2026-12",
-  "source": "food, cafe, karaoke, study: stores within 700m from 소상공인시장진흥공단 상가(상권)정보 (public data API), scored with score-rules.json (2026-12-07) | movie, walk: Naver Map search within 700m of the station, checked 2026-11-19",
-  "facilities": { "food": 4, "cafe": 4, "movie": 4, "karaoke": 5, "study": 2, "walk": 2 },
+  "source": "food, cafe, karaoke, study: stores within 700m from 소상공인시장진흥공단 상가(상권)정보 (public data API), scored with score-rules.json (2026-12-07) | movie, walk: cinemas, parks, forest trails, and Han River park entrances within 700m from the data in data/sources/, scored with score-rules.json (2026-12-07)",
+  "facilities": { "food": 4, "cafe": 4, "movie": 4, "karaoke": 5, "study": 2, "walk": 0 },
   "counts": { "food": 846, "cafe": 196, "karaoke": 77, "study": 3 },
-  "places": []
+  "places": [
+    { "name": "KU시네마테크", "type": "movie", "size": "small", "points": 1 },
+    { "name": "롯데시네마 건대입구관", "type": "movie", "size": "big", "points": 3 }
+  ]
 }

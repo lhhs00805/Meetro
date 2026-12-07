@@ -1,8 +1,18 @@
 {
   "station": "Hongik Univ.",
   "updated": "2026-12",
-  "source": "food, cafe, karaoke, study: stores within 700m from 소상공인시장진흥공단 상가(상권)정보 (public data API), scored with score-rules.json (2026-12-07) | movie, walk: Naver Map search within 700m of the station, checked 2026-11-19",
-  "facilities": { "food": 5, "cafe": 5, "movie": 5, "karaoke": 4, "study": 0, "walk": 4 },
+  "source": "food, cafe, karaoke, study: stores within 700m from 소상공인시장진흥공단 상가(상권)정보 (public data API), scored with score-rules.json (2026-12-07) | movie, walk: cinemas, parks, forest trails, and Han River park entrances within 700m from the data in data/sources/, scored with score-rules.json (2026-12-07)",
+  "facilities": { "food": 5, "cafe": 5, "movie": 5, "karaoke": 4, "study": 0, "walk": 3 },
   "counts": { "food": 1559, "cafe": 479, "karaoke": 47, "study": 0 },
-  "places": []
+  "places": [
+    { "name": "CGV연남", "type": "movie", "size": "big", "points": 3 },
+    { "name": "CGV홍대", "type": "movie", "size": "big", "points": 3 },
+    { "name": "KT&G 상상마당 cinema", "type": "movie", "size": "small", "points": 1 },
+    { "name": "독립영화전용관 인디스페이스", "type": "movie", "size": "small", "points": 1 },
+    { "name": "롯데시네마 홍대입구관", "type": "movie", "size": "big", "points": 3 },
+    { "name": "메가박스중앙(주) 홍대지점", "type": "movie", "size": "big", "points": 3 },
+    { "name": "베스트슬립시네마 앳 라이즈", "type": "movie", "size": "small", "points": 1 },
+    { "name": "와우공원", "type": "walk", "size": "small", "points": 1 },
+    { "name": "경의선숲길", "type": "walk", "size": "trail", "points": 2 }
+  ]
 }

@@ -1,8 +1,11 @@
 {
   "station": "Express Bus Terminal",
   "updated": "2026-12",
-  "source": "food, cafe, karaoke, study: stores within 700m from 소상공인시장진흥공단 상가(상권)정보 (public data API), scored with score-rules.json (2026-12-07)",
-  "facilities": { "food": 2, "cafe": 2, "karaoke": 1, "study": 5 },
+  "source": "food, cafe, karaoke, study: stores within 700m from 소상공인시장진흥공단 상가(상권)정보 (public data API), scored with score-rules.json (2026-12-07) | movie, walk: cinemas, parks, forest trails, and Han River park entrances within 700m from the data in data/sources/, scored with score-rules.json (2026-12-07)",
+  "facilities": { "food": 2, "cafe": 2, "movie": 3, "karaoke": 1, "study": 5, "walk": 1 },
   "counts": { "food": 424, "cafe": 77, "karaoke": 6, "study": 15 },
-  "places": []
+  "places": [
+    { "name": "메가박스중앙(주) 센트럴 더부티크 101호", "type": "movie", "size": "big", "points": 3 },
+    { "name": "신반포", "type": "walk", "size": "small", "points": 1 }
+  ]
 }

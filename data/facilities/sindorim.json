@@ -1,8 +1,12 @@
 {
   "station": "Sindorim",
   "updated": "2026-12",
-  "source": "food, cafe, karaoke, study: stores within 700m from 소상공인시장진흥공단 상가(상권)정보 (public data API), scored with score-rules.json (2026-12-07)",
-  "facilities": { "food": 3, "cafe": 3, "karaoke": 3, "study": 3 },
+  "source": "food, cafe, karaoke, study: stores within 700m from 소상공인시장진흥공단 상가(상권)정보 (public data API), scored with score-rules.json (2026-12-07) | movie, walk: cinemas, parks, forest trails, and Han River park entrances within 700m from the data in data/sources/, scored with score-rules.json (2026-12-07)",
+  "facilities": { "food": 3, "cafe": 3, "movie": 5, "karaoke": 3, "study": 3, "walk": 1 },
   "counts": { "food": 553, "cafe": 115, "karaoke": 29, "study": 6 },
-  "places": []
+  "places": [
+    { "name": "CINE Q 신도림점", "type": "movie", "size": "big", "points": 3 },
+    { "name": "롯데컬처웍스(주)롯데시네마", "type": "movie", "size": "big", "points": 3 },
+    { "name": "신도림테크노", "type": "walk", "size": "small", "points": 1 }
+  ]
 }

@@ -1,8 +1,10 @@
 {
   "station": "Hak-dong",
   "updated": "2026-12",
-  "source": "food, cafe, karaoke, study: stores within 700m from 소상공인시장진흥공단 상가(상권)정보 (public data API), scored with score-rules.json (2026-12-07)",
-  "facilities": { "food": 3, "cafe": 4, "karaoke": 1, "study": 0 },
+  "source": "food, cafe, karaoke, study: stores within 700m from 소상공인시장진흥공단 상가(상권)정보 (public data API), scored with score-rules.json (2026-12-07) | movie, walk: cinemas, parks, forest trails, and Han River park entrances within 700m from the data in data/sources/, scored with score-rules.json (2026-12-07)",
+  "facilities": { "food": 3, "cafe": 4, "movie": 0, "karaoke": 1, "study": 0, "walk": 1 },
   "counts": { "food": 606, "cafe": 170, "karaoke": 4, "study": 0 },
-  "places": []
+  "places": [
+    { "name": "학동근린공원", "type": "walk", "size": "small", "points": 1 }
+  ]
 }

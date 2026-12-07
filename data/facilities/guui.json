@@ -1,8 +1,10 @@
 {
   "station": "Guui",
   "updated": "2026-12",
-  "source": "food, cafe, karaoke, study: stores within 700m from 소상공인시장진흥공단 상가(상권)정보 (public data API), scored with score-rules.json (2026-12-07)",
-  "facilities": { "food": 3, "cafe": 3, "karaoke": 5, "study": 4 },
+  "source": "food, cafe, karaoke, study: stores within 700m from 소상공인시장진흥공단 상가(상권)정보 (public data API), scored with score-rules.json (2026-12-07) | movie, walk: cinemas, parks, forest trails, and Han River park entrances within 700m from the data in data/sources/, scored with score-rules.json (2026-12-07)",
+  "facilities": { "food": 3, "cafe": 3, "movie": 3, "karaoke": 5, "study": 4, "walk": 0 },
   "counts": { "food": 613, "cafe": 103, "karaoke": 56, "study": 9 },
-  "places": []
+  "places": [
+    { "name": "메가박스 구의이스트폴", "type": "movie", "size": "big", "points": 3 }
+  ]
 }

@@ -1,8 +1,10 @@
 {
   "station": "Jayang",
   "updated": "2026-12",
-  "source": "food, cafe, karaoke, study: stores within 700m from 소상공인시장진흥공단 상가(상권)정보 (public data API), scored with score-rules.json (2026-12-07) | movie, walk: Naver Map search within 700m of the station, checked 2026-11-19",
-  "facilities": { "food": 1, "cafe": 1, "movie": 3, "karaoke": 2, "study": 2, "walk": 5 },
+  "source": "food, cafe, karaoke, study: stores within 700m from 소상공인시장진흥공단 상가(상권)정보 (public data API), scored with score-rules.json (2026-12-07) | movie, walk: cinemas, parks, forest trails, and Han River park entrances within 700m from the data in data/sources/, scored with score-rules.json (2026-12-07)",
+  "facilities": { "food": 1, "cafe": 1, "movie": 0, "karaoke": 2, "study": 2, "walk": 3 },
   "counts": { "food": 203, "cafe": 49, "karaoke": 15, "study": 3 },
-  "places": []
+  "places": [
+    { "name": "뚝섬한강공원", "type": "walk", "size": "big", "points": 3 }
+  ]
 }

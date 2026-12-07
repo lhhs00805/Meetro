@@ -1,8 +1,11 @@
 {
   "station": "Dongdaemun History & Culture Park",
   "updated": "2026-12",
-  "source": "food, cafe, karaoke, study: stores within 700m from 소상공인시장진흥공단 상가(상권)정보 (public data API), scored with score-rules.json (2026-12-07)",
-  "facilities": { "food": 4, "cafe": 4, "karaoke": 3, "study": 0 },
+  "source": "food, cafe, karaoke, study: stores within 700m from 소상공인시장진흥공단 상가(상권)정보 (public data API), scored with score-rules.json (2026-12-07) | movie, walk: cinemas, parks, forest trails, and Han River park entrances within 700m from the data in data/sources/, scored with score-rules.json (2026-12-07)",
+  "facilities": { "food": 4, "cafe": 4, "movie": 3, "karaoke": 3, "study": 0, "walk": 1 },
   "counts": { "food": 837, "cafe": 174, "karaoke": 25, "study": 0 },
-  "places": []
+  "places": [
+    { "name": "CGV 동대문", "type": "movie", "size": "big", "points": 3 },
+    { "name": "훈련원공원", "type": "walk", "size": "small", "points": 1 }
+  ]
 }

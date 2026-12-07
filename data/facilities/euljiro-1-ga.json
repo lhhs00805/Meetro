@@ -1,8 +1,14 @@
 {
   "station": "Euljiro 1(il)-ga",
   "updated": "2026-12",
-  "source": "food, cafe, karaoke, study: stores within 700m from 소상공인시장진흥공단 상가(상권)정보 (public data API), scored with score-rules.json (2026-12-07)",
-  "facilities": { "food": 5, "cafe": 5, "karaoke": 3, "study": 1 },
+  "source": "food, cafe, karaoke, study: stores within 700m from 소상공인시장진흥공단 상가(상권)정보 (public data API), scored with score-rules.json (2026-12-07) | movie, walk: cinemas, parks, forest trails, and Han River park entrances within 700m from the data in data/sources/, scored with score-rules.json (2026-12-07)",
+  "facilities": { "food": 5, "cafe": 5, "movie": 5, "karaoke": 3, "study": 1, "walk": 1 },
   "counts": { "food": 1779, "cafe": 441, "karaoke": 27, "study": 1 },
-  "places": []
+  "places": [
+    { "name": "CGV 명동", "type": "movie", "size": "big", "points": 3 },
+    { "name": "롯데시네마 에비뉴엘", "type": "movie", "size": "big", "points": 3 },
+    { "name": "씨큐엔(CQN)명동", "type": "movie", "size": "small", "points": 1 },
+    { "name": "인사이드시네마", "type": "movie", "size": "small", "points": 1 },
+    { "name": "탑골공원", "type": "walk", "size": "small", "points": 1 }
+  ]
 }

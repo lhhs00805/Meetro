@@ -1,8 +1,16 @@
 {
   "station": "Junggye",
   "updated": "2026-12",
-  "source": "food, cafe, karaoke, study: stores within 700m from 소상공인시장진흥공단 상가(상권)정보 (public data API), scored with score-rules.json (2026-12-07)",
-  "facilities": { "food": 1, "cafe": 1, "karaoke": 1, "study": 1 },
+  "source": "food, cafe, karaoke, study: stores within 700m from 소상공인시장진흥공단 상가(상권)정보 (public data API), scored with score-rules.json (2026-12-07) | movie, walk: cinemas, parks, forest trails, and Han River park entrances within 700m from the data in data/sources/, scored with score-rules.json (2026-12-07)",
+  "facilities": { "food": 1, "cafe": 1, "movie": 4, "karaoke": 1, "study": 1, "walk": 1 },
   "counts": { "food": 184, "cafe": 39, "karaoke": 4, "study": 2 },
-  "places": []
+  "places": [
+    { "name": "CGV 중계", "type": "movie", "size": "big", "points": 3 },
+    { "name": "건영스포렉스", "type": "movie", "size": "small", "points": 1 },
+    { "name": "마들근린공원", "type": "walk", "size": "small", "points": 1 },
+    { "name": "노해근린공원", "type": "walk", "size": "small", "points": 0 },
+    { "name": "중계·등나무근린공원", "type": "walk", "size": "small", "points": 0 },
+    { "name": "가재울근린공원", "type": "walk", "size": "small", "points": 0 },
+    { "name": "원터근린공원", "type": "walk", "size": "small", "points": 0 }
+  ]
 }

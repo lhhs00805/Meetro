@@ -1,8 +1,10 @@
 {
   "station": "Wangsimni",
   "updated": "2026-12",
-  "source": "food, cafe, karaoke, study: stores within 700m from 소상공인시장진흥공단 상가(상권)정보 (public data API), scored with score-rules.json (2026-12-07) | movie, walk: Naver Map search within 700m of the station, checked 2026-11-19",
-  "facilities": { "food": 4, "cafe": 3, "movie": 3, "karaoke": 3, "study": 3, "walk": 3 },
+  "source": "food, cafe, karaoke, study: stores within 700m from 소상공인시장진흥공단 상가(상권)정보 (public data API), scored with score-rules.json (2026-12-07) | movie, walk: cinemas, parks, forest trails, and Han River park entrances within 700m from the data in data/sources/, scored with score-rules.json (2026-12-07)",
+  "facilities": { "food": 4, "cafe": 3, "movie": 3, "karaoke": 3, "study": 3, "walk": 0 },
   "counts": { "food": 777, "cafe": 128, "karaoke": 33, "study": 7 },
-  "places": []
+  "places": [
+    { "name": "CGV 왕십리", "type": "movie", "size": "big", "points": 3 }
+  ]
 }

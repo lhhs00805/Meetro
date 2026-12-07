@@ -1,8 +1,12 @@
 {
   "station": "Taereung",
   "updated": "2026-12",
-  "source": "food, cafe, karaoke, study: stores within 700m from 소상공인시장진흥공단 상가(상권)정보 (public data API), scored with score-rules.json (2026-12-07)",
-  "facilities": { "food": 2, "cafe": 3, "karaoke": 3, "study": 3 },
+  "source": "food, cafe, karaoke, study: stores within 700m from 소상공인시장진흥공단 상가(상권)정보 (public data API), scored with score-rules.json (2026-12-07) | movie, walk: cinemas, parks, forest trails, and Han River park entrances within 700m from the data in data/sources/, scored with score-rules.json (2026-12-07)",
+  "facilities": { "food": 2, "cafe": 3, "movie": 3, "karaoke": 3, "study": 3, "walk": 3 },
   "counts": { "food": 528, "cafe": 116, "karaoke": 33, "study": 6 },
-  "places": []
+  "places": [
+    { "name": "롯데시네마 중랑관", "type": "movie", "size": "big", "points": 3 },
+    { "name": "한내근린공원", "type": "walk", "size": "small", "points": 1 },
+    { "name": "경춘선숲길", "type": "walk", "size": "trail", "points": 2 }
+  ]
 }
