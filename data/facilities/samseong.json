@@ -1,8 +1,12 @@
 {
   "station": "Samseong",
   "updated": "2026-12",
-  "source": "food, cafe, karaoke, study: stores within 700m from 소상공인시장진흥공단 상가(상권)정보 (public data API), scored with score-rules.json (2026-12-07)",
-  "facilities": { "food": 3, "cafe": 4, "karaoke": 1, "study": 1 },
+  "source": "food, cafe, karaoke, study: stores within 700m from 소상공인시장진흥공단 상가(상권)정보 (public data API), scored with score-rules.json (2026-12-07) | movie, walk: cinemas, parks, forest trails, and Han River park entrances within 700m from the data in data/sources/, scored with score-rules.json (2026-12-07)",
+  "facilities": { "food": 3, "cafe": 4, "movie": 4, "karaoke": 1, "study": 1, "walk": 3 },
   "counts": { "food": 681, "cafe": 178, "karaoke": 9, "study": 1 },
-  "places": []
+  "places": [
+    { "name": "메가박스씨네플렉스(주)", "type": "movie", "size": "big", "points": 3 },
+    { "name": "모노플렉스 바이 이비스 스타일 앰배서더 강남", "type": "movie", "size": "small", "points": 1 },
+    { "name": "봉은공원", "type": "walk", "size": "big", "points": 3 }
+  ]
 }

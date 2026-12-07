@@ -1,8 +1,11 @@
 {
   "station": "Jamsilsaenae",
   "updated": "2026-12",
-  "source": "food, cafe, karaoke, study: stores within 700m from 소상공인시장진흥공단 상가(상권)정보 (public data API), scored with score-rules.json (2026-12-07)",
-  "facilities": { "food": 3, "cafe": 3, "karaoke": 4, "study": 5 },
+  "source": "food, cafe, karaoke, study: stores within 700m from 소상공인시장진흥공단 상가(상권)정보 (public data API), scored with score-rules.json (2026-12-07) | movie, walk: cinemas, parks, forest trails, and Han River park entrances within 700m from the data in data/sources/, scored with score-rules.json (2026-12-07)",
+  "facilities": { "food": 3, "cafe": 3, "movie": 0, "karaoke": 4, "study": 5, "walk": 4 },
   "counts": { "food": 594, "cafe": 105, "karaoke": 41, "study": 13 },
-  "places": []
+  "places": [
+    { "name": "뽕나무", "type": "walk", "size": "small", "points": 1 },
+    { "name": "잠실한강공원", "type": "walk", "size": "big", "points": 3 }
+  ]
 }

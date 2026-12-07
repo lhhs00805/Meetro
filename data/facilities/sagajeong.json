@@ -1,8 +1,10 @@
 {
   "station": "Sagajeong",
   "updated": "2026-12",
-  "source": "food, cafe, karaoke, study: stores within 700m from 소상공인시장진흥공단 상가(상권)정보 (public data API), scored with score-rules.json (2026-12-07)",
-  "facilities": { "food": 2, "cafe": 1, "karaoke": 5, "study": 3 },
+  "source": "food, cafe, karaoke, study: stores within 700m from 소상공인시장진흥공단 상가(상권)정보 (public data API), scored with score-rules.json (2026-12-07) | movie, walk: cinemas, parks, forest trails, and Han River park entrances within 700m from the data in data/sources/, scored with score-rules.json (2026-12-07)",
+  "facilities": { "food": 2, "cafe": 1, "movie": 0, "karaoke": 5, "study": 3, "walk": 1 },
   "counts": { "food": 473, "cafe": 69, "karaoke": 57, "study": 5 },
-  "places": []
+  "places": [
+    { "name": "용마도시자연공원(사가정공원)", "type": "walk", "size": "small", "points": 1 }
+  ]
 }

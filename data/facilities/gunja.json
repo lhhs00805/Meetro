@@ -1,8 +1,11 @@
 {
   "station": "Gunja",
   "updated": "2026-12",
-  "source": "food, cafe, karaoke, study: stores within 700m from 소상공인시장진흥공단 상가(상권)정보 (public data API), scored with score-rules.json (2026-12-07) | movie, walk: Naver Map search within 700m of the station, checked 2026-11-19",
-  "facilities": { "food": 2, "cafe": 3, "movie": 3, "karaoke": 4, "study": 3, "walk": 5 },
+  "source": "food, cafe, karaoke, study: stores within 700m from 소상공인시장진흥공단 상가(상권)정보 (public data API), scored with score-rules.json (2026-12-07) | movie, walk: cinemas, parks, forest trails, and Han River park entrances within 700m from the data in data/sources/, scored with score-rules.json (2026-12-07)",
+  "facilities": { "food": 2, "cafe": 3, "movie": 3, "karaoke": 4, "study": 3, "walk": 3 },
   "counts": { "food": 541, "cafe": 105, "karaoke": 48, "study": 5 },
-  "places": []
+  "places": [
+    { "name": "메가박스 군자6", "type": "movie", "size": "big", "points": 3 },
+    { "name": "어린이대공원", "type": "walk", "size": "big", "points": 3 }
+  ]
 }

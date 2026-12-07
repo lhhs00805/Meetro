@@ -1,8 +1,14 @@
 {
   "station": "Cheongdam",
   "updated": "2026-12",
-  "source": "food, cafe, karaoke, study: stores within 700m from 소상공인시장진흥공단 상가(상권)정보 (public data API), scored with score-rules.json (2026-12-07)",
-  "facilities": { "food": 1, "cafe": 2, "karaoke": 1, "study": 3 },
+  "source": "food, cafe, karaoke, study: stores within 700m from 소상공인시장진흥공단 상가(상권)정보 (public data API), scored with score-rules.json (2026-12-07) | movie, walk: cinemas, parks, forest trails, and Han River park entrances within 700m from the data in data/sources/, scored with score-rules.json (2026-12-07)",
+  "facilities": { "food": 1, "cafe": 2, "movie": 0, "karaoke": 1, "study": 3, "walk": 4 },
   "counts": { "food": 290, "cafe": 76, "karaoke": 3, "study": 5 },
-  "places": []
+  "places": [
+    { "name": "청수근린공원", "type": "walk", "size": "small", "points": 1 },
+    { "name": "청담근린공원", "type": "walk", "size": "small", "points": 0 },
+    { "name": "봉은역사공원", "type": "walk", "size": "small", "points": 0 },
+    { "name": "삼성해맞이근린공원", "type": "walk", "size": "small", "points": 0 },
+    { "name": "봉은공원", "type": "walk", "size": "big", "points": 3 }
+  ]
 }

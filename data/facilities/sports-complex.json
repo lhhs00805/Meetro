@@ -1,8 +1,10 @@
 {
   "station": "Sports Complex",
   "updated": "2026-12",
-  "source": "food, cafe, karaoke, study: stores within 700m from 소상공인시장진흥공단 상가(상권)정보 (public data API), scored with score-rules.json (2026-12-07)",
-  "facilities": { "food": 1, "cafe": 1, "karaoke": 1, "study": 2 },
+  "source": "food, cafe, karaoke, study: stores within 700m from 소상공인시장진흥공단 상가(상권)정보 (public data API), scored with score-rules.json (2026-12-07) | movie, walk: cinemas, parks, forest trails, and Han River park entrances within 700m from the data in data/sources/, scored with score-rules.json (2026-12-07)",
+  "facilities": { "food": 1, "cafe": 1, "movie": 0, "karaoke": 1, "study": 2, "walk": 1 },
   "counts": { "food": 175, "cafe": 37, "karaoke": 5, "study": 3 },
-  "places": []
+  "places": [
+    { "name": "아시아", "type": "walk", "size": "small", "points": 1 }
+  ]
 }

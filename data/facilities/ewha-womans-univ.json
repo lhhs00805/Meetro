@@ -1,8 +1,12 @@
 {
   "station": "Ewha Womans Univ.",
   "updated": "2026-12",
-  "source": "food, cafe, karaoke, study: stores within 700m from 소상공인시장진흥공단 상가(상권)정보 (public data API), scored with score-rules.json (2026-12-07)",
-  "facilities": { "food": 2, "cafe": 3, "karaoke": 1, "study": 3 },
+  "source": "food, cafe, karaoke, study: stores within 700m from 소상공인시장진흥공단 상가(상권)정보 (public data API), scored with score-rules.json (2026-12-07) | movie, walk: cinemas, parks, forest trails, and Han River park entrances within 700m from the data in data/sources/, scored with score-rules.json (2026-12-07)",
+  "facilities": { "food": 2, "cafe": 3, "movie": 4, "karaoke": 1, "study": 3, "walk": 3 },
   "counts": { "food": 470, "cafe": 135, "karaoke": 8, "study": 7 },
-  "places": []
+  "places": [
+    { "name": "CGV신촌아트레온", "type": "movie", "size": "big", "points": 3 },
+    { "name": "아트하우스 모모-이화?KB 시네마", "type": "movie", "size": "small", "points": 1 },
+    { "name": "노고산공원", "type": "walk", "size": "big", "points": 3 }
+  ]
 }

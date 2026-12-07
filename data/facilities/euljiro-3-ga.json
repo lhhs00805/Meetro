@@ -1,8 +1,14 @@
 {
   "station": "Euljiro 3(sam)-ga",
   "updated": "2026-12",
-  "source": "food, cafe, karaoke, study: stores within 700m from 소상공인시장진흥공단 상가(상권)정보 (public data API), scored with score-rules.json (2026-12-07)",
-  "facilities": { "food": 5, "cafe": 5, "karaoke": 3, "study": 1 },
+  "source": "food, cafe, karaoke, study: stores within 700m from 소상공인시장진흥공단 상가(상권)정보 (public data API), scored with score-rules.json (2026-12-07) | movie, walk: cinemas, parks, forest trails, and Han River park entrances within 700m from the data in data/sources/, scored with score-rules.json (2026-12-07)",
+  "facilities": { "food": 5, "cafe": 5, "movie": 5, "karaoke": 3, "study": 1, "walk": 1 },
   "counts": { "food": 1528, "cafe": 368, "karaoke": 33, "study": 2 },
-  "places": []
+  "places": [
+    { "name": "CGV피카디리1958", "type": "movie", "size": "big", "points": 3 },
+    { "name": "명보", "type": "movie", "size": "small", "points": 1 },
+    { "name": "서울영화센터 상영관Ⅰ", "type": "movie", "size": "small", "points": 1 },
+    { "name": "시네아스트극장", "type": "movie", "size": "small", "points": 1 },
+    { "name": "탑골공원", "type": "walk", "size": "small", "points": 1 }
+  ]
 }

@@ -45,25 +45,28 @@ Three friends start from Gongneung, Hongik Univ., and Gangnam and want to go to 
    Person 2 (Hongik Univ.): 14 stops, about 28 min
    Person 3 (Gangnam): 12 stops, about 24 min
    Cafe score: 5 / 5
+   Why this score: 219 cafés within 700m (more than most of our stations)
 
-2. Wangsimni  (score 95)
-   Person 1 (Gongneung): 15 stops, about 30 min
-   Person 2 (Hongik Univ.): 12 stops, about 24 min
-   Person 3 (Gangnam): 14 stops, about 28 min
-   Cafe score: 5 / 5
+2. Seongsu  (score 90)
+   Person 1 (Gongneung): 12 stops, about 24 min
+   Person 2 (Hongik Univ.): 15 stops, about 30 min
+   Person 3 (Gangnam): 11 stops, about 22 min
+   Cafe score: 4 / 5
+   Why this score: 189 cafés within 700m (more than many of our stations)
 
-3. Konkuk Univ.  (score 89)
+3. Konkuk Univ.  (score 86)
    Person 1 (Gongneung): 11 stops, about 22 min
    Person 2 (Hongik Univ.): 16 stops, about 32 min
    Person 3 (Gangnam): 10 stops, about 20 min
-   Cafe score: 5 / 5
+   Cafe score: 4 / 5
+   Why this score: 196 cafés within 700m (more than many of our stations)
 
 * Score compares the stations in this search (0-100).
 * Travel time is an estimate (about 2 minutes per stop). Transfer time is not included.
-* Only stations with facility data (12 of 64) can be recommended.
+* Only stations with facility data (64 of 64) can be recommended.
 ```
 
-This is a real result from the current data. With the "longest trip" mode, Ttukseom is first because nobody travels more than 14 stops.
+This is a real result from the current data. With the "longest trip" mode, Ttukseom is first because nobody travels more than 14 stops. Seongsu was not in our old 12-station data, so it could not be recommended before.
 
 ## Features
 
@@ -75,8 +78,8 @@ This is a real result from the current data. With the "longest trip" mode, Ttuks
 | Extension | Simple local UI (Java Swing) | ✅ Done |
 | Extension | Search stations by Korean name (#38) | ✅ Done |
 | Extension | Show why a station got its facility score, like "Why this score: 올림픽공원 +3, 잠실한강공원 +3" (#47, #54) | ✅ Done |
-| Extension | Collect facility data automatically from public data (#20) | 🚧 This term |
-| Extension | Show GUI results as a table (#37) | 🚧 This term |
+| Extension | Collect facility data automatically from public data (#20) | ✅ Done |
+| Extension | Show GUI results as a table (#37) | ✅ Done |
 | Extension | Typo suggestions for station names (#27) | ⏭️ Next step |
 | Extension | Map search links | ⏭️ Next step |
 | Extension | Personal travel conditions (e.g. "at most 1 transfer", "stations with elevators only") | ⏭️ Next step |
@@ -86,7 +89,7 @@ This is a real result from the current data. With the "longest trip" mode, Ttuks
 | Stretch | Return-home deadline and departure time for each person | ⏭️ Next step |
 | Stretch | Total cost (transport fare + expected spending) | ⏭️ Next step |
 
-🚧 This term: planned for the final version (v0.3.0). ⏭️ Next step: not in this term. The reason for each one is in #49.
+⏭️ Next step: not in this term. The reason for each one is in #49.
 
 ## Data
 
@@ -121,7 +124,7 @@ Stations listed next to each other are connected. If `circular` is `true` (as in
 | `circular` | Yes (required) | `true` only if the line is a loop, like Line 2 |
 | `name` | Yes (required) | The official English station name |
 | `ko` | Yes (optional) | The Korean station name used for Korean search, without the sub-name in parentheses, e.g. `교대` |
-| `lat`, `lng` | Not yet (for the facility counting tools, #20) | Latitude and longitude in decimal degrees |
+| `lat`, `lng` | Only by the facility tools (#20) | Latitude and longitude in decimal degrees |
 | `source` | No (for people) | Where the Korean names and coordinates come from, their license, and the date |
 
 **Facility file** (`data/facilities/gangnam.json`)
@@ -219,7 +222,7 @@ The GUI uses the same recommendation algorithm, station matching rules, and scor
 
 #### GUI comparison table examples
 
-The following screenshots show the comparison table using movie and walk data generated locally by FacilityWriter for all 64 stations.
+The following screenshots show the comparison table with the movie and walk data for all 64 stations.
 
 **Movie recommendations**
 

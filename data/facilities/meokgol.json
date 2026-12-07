@@ -1,8 +1,11 @@
 {
   "station": "Meokgol",
   "updated": "2026-12",
-  "source": "food, cafe, karaoke, study: stores within 700m from 소상공인시장진흥공단 상가(상권)정보 (public data API), scored with score-rules.json (2026-12-07)",
-  "facilities": { "food": 1, "cafe": 1, "karaoke": 4, "study": 3 },
+  "source": "food, cafe, karaoke, study: stores within 700m from 소상공인시장진흥공단 상가(상권)정보 (public data API), scored with score-rules.json (2026-12-07) | movie, walk: cinemas, parks, forest trails, and Han River park entrances within 700m from the data in data/sources/, scored with score-rules.json (2026-12-07)",
+  "facilities": { "food": 1, "cafe": 1, "movie": 3, "karaoke": 4, "study": 3, "walk": 3 },
   "counts": { "food": 343, "cafe": 61, "karaoke": 38, "study": 7 },
-  "places": []
+  "places": [
+    { "name": "롯데시네마 중랑관", "type": "movie", "size": "big", "points": 3 },
+    { "name": "봉화산근린공원", "type": "walk", "size": "big", "points": 3 }
+  ]
 }

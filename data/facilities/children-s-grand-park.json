@@ -1,8 +1,11 @@
 {
   "station": "Children's Grand Park",
   "updated": "2026-12",
-  "source": "food, cafe, karaoke, study: stores within 700m from 소상공인시장진흥공단 상가(상권)정보 (public data API), scored with score-rules.json (2026-12-07) | movie, walk: Naver Map search within 700m of the station, checked 2026-11-19",
-  "facilities": { "food": 3, "cafe": 3, "movie": 0, "karaoke": 2, "study": 3, "walk": 5 },
+  "source": "food, cafe, karaoke, study: stores within 700m from 소상공인시장진흥공단 상가(상권)정보 (public data API), scored with score-rules.json (2026-12-07) | movie, walk: cinemas, parks, forest trails, and Han River park entrances within 700m from the data in data/sources/, scored with score-rules.json (2026-12-07)",
+  "facilities": { "food": 3, "cafe": 3, "movie": 1, "karaoke": 2, "study": 3, "walk": 3 },
   "counts": { "food": 550, "cafe": 143, "karaoke": 23, "study": 7 },
-  "places": []
+  "places": [
+    { "name": "KU시네마테크", "type": "movie", "size": "small", "points": 1 },
+    { "name": "어린이대공원", "type": "walk", "size": "big", "points": 3 }
+  ]
 }
