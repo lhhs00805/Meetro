@@ -17,6 +17,10 @@ import java.util.Map;
  * data/sources/score-rules.json. The numbers are in a file, so the team can change them
  * without a code change.
  *
+ * <p>The scores compare our stations with each other. A study score of 0 means that no study
+ * café was found with our data and rules (the public data and the "스터디카페" name rule),
+ * not that there is surely none.
+ *
  * @param minimums purpose → the smallest count for scores 1, 2, 3, 4, and 5
  */
 public record StoreRule(Map<String, List<Integer>> minimums) {
@@ -28,6 +32,10 @@ public record StoreRule(Map<String, List<Integer>> minimums) {
             List<Integer> list = minimums.get(purpose);
             if (list == null || list.size() != 5) {
                 throw new IllegalStateException("\"" + purpose + "\" needs 5 numbers, got " + list);
+            }
+            if (list.get(0) != 1) {
+                // 0 places must always be score 0, so score 1 starts at 1 place
+                throw new IllegalStateException("\"" + purpose + "\" must start at 1, got " + list);
             }
             for (int i = 1; i < list.size(); i++) {
                 if (list.get(i) <= list.get(i - 1)) {
