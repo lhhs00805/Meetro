@@ -245,6 +245,69 @@
       "check": "Checked the address on a map and searched the name on 2026-12-03."
     },
     {
+      "data": "서울시 영화상영관 인허가 정보",
+      "item": "건영스포렉스",
+      "field": "영업상태명",
+      "original": "영업/정상 (4 screens at the 건영 building, 섬밭로 258, near Hagye station)",
+      "action": "excluded",
+      "reason": "This record is CGV 하계 (4 screens, in 건영옴니백화점 at 섬밭로 258). It closed on 2025-08-31 and was merged into CGV 중계, about 400m away, which is a separate record in the data. The record still says open.",
+      "check": "Namu Wiki 'CGV 하계' (read on 2026-12-07) gives the same address and 4 screens, and says it closed on 2025-08-31 and was merged into CGV 중계. On 2026-12-07, the CGV booking page (cgv.co.kr, 극장별 예매, Seoul) lists 중계 but not 하계."
+    },
+    {
+      "data": "서울시 영화상영관 인허가 정보",
+      "item": "클래식시네마스페이스(주)",
+      "field": "영업상태명",
+      "original": "영업/정상 (3 screens, about 580m from Nonhyeon station)",
+      "action": "excluded",
+      "reason": "There is no cinema at this point now; the record still says open.",
+      "check": "Checked the point on Naver Map on 2026-12-07: there is only a hospital there, and no cinema."
+    },
+    {
+      "data": "서울시 영화상영관 인허가 정보",
+      "item": "메가박스 씨티(강남대로)",
+      "field": "영업상태명",
+      "original": "영업/정상 (1 screen, about 280m from Gangnam station)",
+      "action": "excluded",
+      "reason": "The 강남대로(씨티) branch is closed; the record still says open. The Megabox near Gangnam station now is 메가박스 강남, which is a separate record in the data.",
+      "check": "The Megabox theater list (megabox.co.kr/theater/list, 2026-12-07) has 강남 but not 강남대로(씨티)."
+    },
+    {
+      "data": "서울시 영화상영관 인허가 정보",
+      "item": "아트하우스 모모-이화?KB 시네마",
+      "field": "사업장명",
+      "original": "아트하우스 모모-이화?KB 시네마",
+      "action": "renamed to 아트하우스 모모",
+      "reason": "One character of the name is broken (?) in the data. 아트하우스 모모 is the public name of this cinema in Ewha Womans University (ECC).",
+      "check": "Checked on Naver Map on 2026-12-07: 아트하우스 모모 is at 이화여대길 52, ECC B402 (Ewha Womans University)."
+    },
+    {
+      "data": "서울시 영화상영관 인허가 정보",
+      "item": "롯데컬처웍스(주)롯데시네마",
+      "field": "사업장명",
+      "original": "롯데컬처웍스(주)롯데시네마",
+      "action": "renamed to 롯데시네마 신도림",
+      "reason": "The record has the company name (롯데컬처웍스(주)) and no branch name, so users could not tell which cinema it is.",
+      "check": "Checked on Naver Map on 2026-12-07: 롯데시네마 신도림 is at 경인로 662, 7F (D-CUBE CITY)."
+    },
+    {
+      "data": "서울시 영화상영관 인허가 정보",
+      "item": "메가박스씨네플렉스(주)",
+      "field": "사업장명",
+      "original": "메가박스씨네플렉스(주)",
+      "action": "renamed to 메가박스 코엑스",
+      "reason": "The record has only the company name, so users could not tell which cinema it is. The point is in COEX Mall.",
+      "check": "The Megabox theater list (megabox.co.kr/theater/list, 2026-12-07) has 코엑스, and the point in the data is in COEX Mall."
+    },
+    {
+      "data": "서울시 영화상영관 인허가 정보",
+      "item": "메가박스중앙(주) 강남, 메가박스중앙(주) 홍대지점, 메가박스중앙(주) 센트럴 더부티크 101호",
+      "field": "사업장명",
+      "original": "메가박스중앙(주) 강남, 메가박스중앙(주) 홍대지점, 메가박스중앙(주) 센트럴 더부티크 101호",
+      "action": "renamed to 메가박스 강남, 메가박스 홍대, 메가박스 센트럴",
+      "reason": "The record uses the company name (메가박스중앙(주) is Megabox's company), so users could not tell which cinema it is. We use the cinema's public name, like 메가박스 구의이스트폴.",
+      "check": "The Megabox theater list (megabox.co.kr/theater/list, 2026-12-07) has 강남, 센트럴, and 홍대 (listed as 홍대(아니메))."
+    },
+    {
       "data": "서울시 생활권계획 시설(공원) 공간정보",
       "item": "강변공원(중랑천)",
       "field": "-",
@@ -261,6 +324,15 @@
       "action": "merged into one park: 중계·등나무근린공원, 46190.6㎡, at the area-weighted center (37.639911, 127.066455)",
       "reason": "They are on both sides of Dongil-ro and joined by a footbridge, so people use them as one green space. Counting them as two would give Junggye and Hagye one extra park.",
       "check": "Checked on Naver Map: 중계문화공원 and 등나무문화공원 are next to each other with a footbridge over Dongil-ro."
+    },
+    {
+      "data": "전국도시공원정보표준데이터",
+      "item": "현충",
+      "field": "공원명",
+      "original": "현충",
+      "action": "renamed to 현충근린공원",
+      "reason": "The standard data has only 현충, so the result showed \"현충 +3\" and users could not tell which park it is. It is 현충근린공원, a park of about 109만㎡ around the outside of 국립서울현충원; the area in the data (1,106,402㎡) matches. Known limit: the point in the data is at the south end of the park, not in its middle, so the circle we draw for it (radius 593m) reaches farther south than the real park. Sadang gets +3 for walk from it, although the real park edge may be more than 700m away. We keep the point for now and note this in the README (Current limitations).",
+      "check": "Checked the point on Naver Map on 2026-12-07: it is at 사당동 산24-17 (사당청소년센터, next to 삼일공원), at the south end of the park."
     }
   ]
 }
