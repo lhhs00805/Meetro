@@ -5,7 +5,7 @@
   "facilities": { "food": 3, "cafe": 4, "movie": 4, "karaoke": 1, "study": 1, "walk": 3 },
   "counts": { "food": 681, "cafe": 178, "karaoke": 9, "study": 1 },
   "places": [
-    { "name": "메가박스씨네플렉스(주)", "type": "movie", "size": "big", "points": 3 },
+    { "name": "메가박스 코엑스", "type": "movie", "size": "big", "points": 3 },
     { "name": "모노플렉스 바이 이비스 스타일 앰배서더 강남", "type": "movie", "size": "small", "points": 1 },
     { "name": "봉은공원", "type": "walk", "size": "big", "points": 3 }
   ]

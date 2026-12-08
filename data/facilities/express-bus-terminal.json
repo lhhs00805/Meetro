@@ -5,7 +5,7 @@
   "facilities": { "food": 2, "cafe": 2, "movie": 3, "karaoke": 1, "study": 5, "walk": 1 },
   "counts": { "food": 424, "cafe": 77, "karaoke": 6, "study": 15 },
   "places": [
-    { "name": "메가박스중앙(주) 센트럴 더부티크 101호", "type": "movie", "size": "big", "points": 3 },
+    { "name": "메가박스 센트럴", "type": "movie", "size": "big", "points": 3 },
     { "name": "신반포", "type": "walk", "size": "small", "points": 1 }
   ]
 }

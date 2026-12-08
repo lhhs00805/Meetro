@@ -10,7 +10,7 @@
     { "name": "KT&G 상상마당 cinema", "type": "movie", "size": "small", "points": 1 },
     { "name": "독립영화전용관 인디스페이스", "type": "movie", "size": "small", "points": 1 },
     { "name": "롯데시네마 홍대입구관", "type": "movie", "size": "big", "points": 3 },
-    { "name": "메가박스중앙(주) 홍대지점", "type": "movie", "size": "big", "points": 3 },
+    { "name": "메가박스 홍대", "type": "movie", "size": "big", "points": 3 },
     { "name": "베스트슬립시네마 앳 라이즈", "type": "movie", "size": "small", "points": 1 },
     { "name": "와우공원", "type": "walk", "size": "small", "points": 1 },
     { "name": "경의선숲길", "type": "walk", "size": "trail", "points": 2 }

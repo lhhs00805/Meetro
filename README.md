@@ -137,8 +137,7 @@ Stations listed next to each other are connected. If `circular` is `true` (as in
   "counts": { "food": 1313, "cafe": 293, "karaoke": 36, "study": 8 },
   "places": [
     { "name": "CGV 강남", "type": "movie", "size": "big", "points": 3 },
-    { "name": "메가박스 씨티(강남대로)", "type": "movie", "size": "big", "points": 3 },
-    { "name": "메가박스중앙(주) 강남", "type": "movie", "size": "big", "points": 3 },
+    { "name": "메가박스 강남", "type": "movie", "size": "big", "points": 3 },
     { "name": "역삼문화공원", "type": "walk", "size": "small", "points": 1 }
   ]
 }
@@ -252,6 +251,7 @@ The original console version is still available with `mvn -q compile exec:java`.
 - Travel time is an estimate: about **2 minutes per stop**. Transfer time and waiting time are not included.
 - The score (0–100) compares the stations **within one search**, so the top station usually gets 90–100.
 - A **study** score of 0 means that no study café was found with our data and rules (public store data, and only names with "스터디카페"). It does not prove there is none: some study cafés use other names or are registered under other codes (#20).
+- For **walk**, most parks are treated as a circle around one point from the park data. For some big parks, this point is at the edge of the park, not in the middle, so the circle can reach places the park does not. For example, the point of 현충근린공원 is at its south end, so Sadang gets it (+3) although the real park may be more than 700m away. See `data/sources/corrections.json`.
 - Station names can be entered in English or Korean, but recommendation results and station suggestions are currently displayed in English.
 - Korean input requires a compatible font and input method. In some WSL environments, users may need to press Tab or confirm the final character before moving to another input field.
 - In some Windows terminals, Korean text and some symbols in **console** messages can appear broken (for example, `Unknown station: "��"`, or `cafés` shown as `caf?s`). The search itself still works, and the **GUI shows them correctly**, so we recommend the GUI. This is tracked in #50.
