@@ -138,8 +138,7 @@ Stations listed next to each other are connected. If `circular` is `true` (as in
   "counts": { "food": 1313, "cafe": 293, "karaoke": 36, "study": 8 },
   "places": [
     { "name": "CGV 강남", "type": "movie", "size": "big", "points": 3 },
-    { "name": "메가박스 씨티(강남대로)", "type": "movie", "size": "big", "points": 3 },
-    { "name": "메가박스중앙(주) 강남", "type": "movie", "size": "big", "points": 3 },
+    { "name": "메가박스 강남", "type": "movie", "size": "big", "points": 3 },
     { "name": "역삼문화공원", "type": "walk", "size": "small", "points": 1 }
   ]
 }
