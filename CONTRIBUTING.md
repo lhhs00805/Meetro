@@ -11,7 +11,8 @@ Please read our [Code of Conduct](CODE_OF_CONDUCT.md) before you start.
 
 | What you can do | Need Java? | Good first contribution? |
 | --- | --- | --- |
-| Add or update **facility data** for a station | No | ✅ Yes |
+| Report wrong **facility data** for a station | No | ✅ Yes |
+| Update **facility data** with the tools | Yes (Maven) | After your first PR |
 | Add a **subway line** | No | ✅ Yes |
 | Report a **bug** or suggest an idea | No | ✅ Yes |
 | Improve **documentation** (README, this guide) | No | ✅ Yes |
@@ -127,63 +128,54 @@ Do not work directly on the `main` branch. Create a new branch with one of these
 
 ---
 
-## Adding facility data (no Java needed!)
+## Facility data
 
-This is the easiest way to contribute. Facility files are in `data/facilities/`.
+Facility files are in `data/facilities/`, one file for each station. They are made by two tools, so please **do not change the scores by hand**. The tools count the places within 700m of each station from public data and score them with the rules in `data/sources/score-rules.json` (#20).
 
-### Step by step
+| Purposes | Tool | Data | Needs a key? |
+| --- | --- | --- | --- |
+| `food`, `cafe`, `karaoke`, `study` | StoreWriter | 소상공인시장진흥공단 상가(상권)정보 (public data API) | Yes, a free key from data.go.kr |
+| `movie`, `walk` | FacilityWriter | The cinema and park data in `data/sources/` | No |
 
-1. Copy an existing file, for example `data/facilities/gangnam.json`.
-2. Rename it with the station's name (see [Station and file names](#station-and-file-names)), e.g. `hongik-univ.json`.
-3. Fill in the information:
+Each tool changes only its own purposes, their counts and places, and its own part of `"source"`. It keeps the rest of the file.
 
-```json
-{
-  "station": "Gangnam",
-  "updated": "2026-11",
-  "source": "Naver Map search within 700m of the station, checked 2026-11-19",
-  "facilities": { "food": 5, "cafe": 5, "movie": 4, "karaoke": 5, "study": 5, "walk": 2 },
-  "places": []
-}
+### Found wrong facility data? (no Java needed!)
+
+This is the easiest way to contribute. Open an issue with:
+
+- the station and the purpose (e.g. Hongik Univ., movie)
+- what is wrong (e.g. a cinema is closed, a park is missing)
+- how you checked it (e.g. the cinema's website, a visit)
+
+We fix the source data and record the change in `data/sources/corrections.json`, with the original value and the reason.
+
+### Running the tools
+
+Run the tools after you add a subway line or update the source data:
+
+```bash
+# movie and walk (no key needed)
+mvn -q compile exec:java "-Dexec.mainClass=com.meetro.tools.FacilityWriter"
+
+# food, cafe, karaoke, and study (needs your own key)
+# PowerShell: $env:DATA_GO_KR_KEY = "your key"
+# Bash:       export DATA_GO_KR_KEY="your key"
+mvn -q compile exec:java "-Dexec.mainClass=com.meetro.tools.StoreWriter"
+
+mvn test
 ```
 
-4. Open a PR with the title `Add facility data for <station name>`.
+- **Never write your key in a file or a commit.** The tools read it only from the environment variable.
+- If StoreWriter fails for one station, it writes nothing, so you can run it again.
+- Both tools write the same files. If two people update facility data, please do it one PR at a time, on the latest main.
+- In your PR, write the date you ran the tools and check that `git status` shows changes only in `data/facilities/`.
 
-### How to score facilities (0–5)
+### How the scores work
 
-Count the places within **700m (about a 10-minute walk)** of the station with a map app search. We use Naver Map. Map search results are not exact (ads, closed places), so the ranges get wider for higher scores.
-
-| Score | food, cafe | karaoke, study | movie (theaters) |
-| --- | --- | --- | --- |
-| 0 | 0 | 0 | 0 |
-| 1 | 1–3 | 1 | – |
-| 2 | 4–8 | 2–3 | – |
-| 3 | 9–15 | 4–6 | 1 |
-| 4 | 16–30 | 7–10 | 2 |
-| 5 | 31+ | 11+ | 3+ |
-
-For `movie`, one theater is already enough for the purpose, so it starts from 3.
-
-`walk` is based on what kind of place is near the station:
-
-| Score | walk |
-| --- | --- |
-| 0 | No park or walking path |
-| 1 | One small park |
-| 2 | Two or more small parks |
-| 3 | One large park or a stream walking path |
-| 4 | Both a large park and a stream walking path |
-| 5 | A Han River park or a large park (e.g. Seoul Forest, Olympic Park) |
-
-These are the rules used for the current hand-collected data (#10). In #20, we are working on calculating the scores from public data: food, cafe, karaoke, and study with a collection tool, and movie and walk with separate code. This section will be updated when those PRs are merged.
-
-### Rules for facility data
-
-- Use the purpose keys exactly: `food`, `cafe`, `movie`, `karaoke`, `study`, `walk`.
-- Write a `"source"`: the map app or data you used, the search area, and the date you checked.
-- Update `"updated"` to the year and month you checked (e.g. `"2026-11"`).
-- Leave `"places"` as `[]` for now.
-- Only add information you checked yourself. **Do not copy text, reviews, or photos from map services or other websites.**
+- **movie:** a multiplex (CGV, 롯데시네마, 메가박스, CINE Q) gives 3 points, and other cinemas give 1 point.
+- **walk:** any small parks give 1 point, a forest trail 2, and a very big park (200,000㎡ or more) or a Han River park 3. Each kind counts once.
+- **food, cafe, karaoke, study:** the score ranges compare our stations, so each score from 1 to 5 has about a fifth of the 64 stations. If we add many stations, we should check these ranges again.
+- The points are added up, and the score is at most 5. The exact numbers are in `data/sources/score-rules.json`.
 
 ### Station and file names
 
@@ -232,6 +224,7 @@ Line files are in `data/lines/`.
 - Follow the [station name rules](#station-and-file-names). A transfer station is recognized when two lines use the same name.
 - If you use public data, write the source in your PR and in the README's **Data sources** section.
 - Run `mvn test` before you open a PR. `LineDataTest` checks that every station has a Korean name and coordinates in the Seoul area, and that a transfer station has the same values in every line file.
+- After you add a line, run the two facility tools (see [Running the tools](#running-the-tools)), so the new stations get facility files.
 
 ---
 
