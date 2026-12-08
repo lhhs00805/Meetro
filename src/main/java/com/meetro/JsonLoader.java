@@ -20,6 +20,9 @@ import java.util.stream.Stream;
  * Loads subway lines and facility scores (with the places behind them) from JSON files.
  */
 public class JsonLoader {
+    /** Facility scores go from 0 (none) to 5 (a lot). */
+    private static final int MAX_SCORE = 5;
+
     private static JsonElement requireField(
             JsonObject json, String field, Path file)
             throws IOException {
@@ -93,12 +96,20 @@ public class JsonLoader {
             JsonObject json = readJson(file);
 
             String station = requireField(json, "station", file).getAsString();
-            JsonObject scoresJson = requireField(json, "facilities", file).getAsJsonObject();
+            JsonElement scoresElement = requireField(json, "facilities", file);
+            if (!scoresElement.isJsonObject()) {
+                throw new IOException("'facilities' must be an object like { \"cafe\": 4 } in " + file.getFileName());
+            }
             Map<String, Integer> scores = new TreeMap<>();
 
             for (Map.Entry<String, JsonElement> entry
-                    : scoresJson.entrySet()) {
-                scores.put(entry.getKey(), entry.getValue().getAsInt());
+                    : scoresElement.getAsJsonObject().entrySet()) {
+                String what = "facilities." + entry.getKey() + " in " + file.getFileName();
+                int score = wholeNumber(entry.getValue(), what);
+                if (score < 0 || score > MAX_SCORE) {
+                    throw new IOException(what + " must be from 0 to " + MAX_SCORE + ", but it is " + score);
+                }
+                scores.put(entry.getKey(), score);
             }
 
             facilities.add(new Facility(station, scores, readPlaces(json, file), readCounts(json, file)));
@@ -132,7 +143,7 @@ public class JsonLoader {
                     ? place.get("size").getAsString() : null;
             Integer points = null;
             if (place.has("points") && !place.get("points").isJsonNull()) {
-                points = place.get("points").getAsInt();
+                points = wholeNumber(place.get("points"), "points of " + where);
                 if (points < 0) {
                     throw new IOException(where + " has negative points: " + points);
                 }
@@ -152,7 +163,7 @@ public class JsonLoader {
             throw new IOException("'counts' must be an object like { \"cafe\": 144 } in " + file.getFileName());
         }
         for (Map.Entry<String, JsonElement> entry : json.getAsJsonObject("counts").entrySet()) {
-            int count = entry.getValue().getAsInt();
+            int count = wholeNumber(entry.getValue(), "counts." + entry.getKey() + " in " + file.getFileName());
             if (count < 0) {
                 throw new IOException("counts." + entry.getKey() + " in " + file.getFileName()
                         + " is negative: " + count);
@@ -160,6 +171,20 @@ public class JsonLoader {
             counts.put(entry.getKey(), count);
         }
         return counts;
+    }
+
+    /**
+     * Reads a whole number like 3. Text like "five" or a number like 2.5 gives an error
+     * that says which value is wrong, instead of a Java exception.
+     */
+    private static int wholeNumber(JsonElement value, String what) throws IOException {
+        if (value.isJsonPrimitive() && value.getAsJsonPrimitive().isNumber()) {
+            double number = value.getAsDouble();
+            if (number == Math.rint(number) && Math.abs(number) <= Integer.MAX_VALUE) {
+                return (int) number;
+            }
+        }
+        throw new IOException(what + " must be a whole number, but it is " + value);
     }
 
     private static String requireText(JsonObject json, String field, String where) throws IOException {

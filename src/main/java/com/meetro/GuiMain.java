@@ -35,7 +35,7 @@ public class GuiMain {
                             null,
                             "Could not read the data files: "
                                     + e.getMessage()
-                                    + "\nPlease run Meetro from the project folder.",
+                                    + "\nPlease check the file named above, and run Meetro from the project folder.",
                             "Meetro - Data Error",
                             JOptionPane.ERROR_MESSAGE));
 

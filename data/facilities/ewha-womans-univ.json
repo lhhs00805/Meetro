@@ -6,7 +6,7 @@
   "counts": { "food": 470, "cafe": 135, "karaoke": 8, "study": 7 },
   "places": [
     { "name": "CGV신촌아트레온", "type": "movie", "size": "big", "points": 3 },
-    { "name": "아트하우스 모모-이화?KB 시네마", "type": "movie", "size": "small", "points": 1 },
+    { "name": "아트하우스 모모", "type": "movie", "size": "small", "points": 1 },
     { "name": "노고산공원", "type": "walk", "size": "big", "points": 3 }
   ]
 }

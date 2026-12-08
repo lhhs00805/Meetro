@@ -68,9 +68,10 @@ class MovieDataTest {
 
     @Test
     void recordsThatAreNotCinemasNowAreLeftOut() {
-        // Closed or not a cinema, checked on 2026-12-03 (corrections.json).
+        // Closed or not a cinema (corrections.json).
         for (String name : List.of("(주)케이엠티브이", "이동상영관", "떼아뜨르 이동영화",
-                "씨너스 이오이(EOE)4 남산자동차극장", "KTX시네마")) {
+                "씨너스 이오이(EOE)4 남산자동차극장", "KTX시네마", "건영스포렉스", "클래식시네마스페이스(주)",
+                "메가박스 씨티(강남대로)")) {
             assertTrue(cinemas.stream().noneMatch(c -> c.name().equals(name)), name);
         }
     }

@@ -64,7 +64,6 @@ Three friends start from Gongneung, Hongik Univ., and Gangnam and want to go to 
 
 * Score compares the stations in this search (0-100).
 * Travel time is an estimate (about 2 minutes per stop). Transfer time is not included.
-* Only stations with facility data (64 of 64) can be recommended.
 ```
 
 This is a real result from the current data. With the "longest trip" mode, Ttukseom is first because nobody travels more than 14 stops. Seongsu was not in our old 12-station data, so it could not be recommended before.
@@ -136,10 +135,15 @@ Stations listed next to each other are connected. If `circular` is `true` (as in
 ```json
 {
   "station": "Gangnam",
-  "updated": "2026-11",
-  "source": "Naver Map search within 700m of the station, checked 2026-11-19",
-  "facilities": { "food": 5, "cafe": 5, "movie": 4, "karaoke": 5, "study": 5, "walk": 2 },
-  "places": []
+  "updated": "2026-12",
+  "source": "food, cafe, karaoke, study: stores within 700m from 소상공인시장진흥공단 상가(상권)정보 (public data API), scored with score-rules.json (2026-12-07) | movie, walk: cinemas, parks, forest trails, and Han River park entrances within 700m from the data in data/sources/, scored with score-rules.json (2026-12-07)",
+  "facilities": { "food": 5, "cafe": 5, "movie": 5, "karaoke": 4, "study": 4, "walk": 1 },
+  "counts": { "food": 1313, "cafe": 293, "karaoke": 36, "study": 8 },
+  "places": [
+    { "name": "CGV 강남", "type": "movie", "size": "big", "points": 3 },
+    { "name": "메가박스 강남", "type": "movie", "size": "big", "points": 3 },
+    { "name": "역삼문화공원", "type": "walk", "size": "small", "points": 1 }
+  ]
 }
 ```
 
@@ -149,8 +153,8 @@ Stations listed next to each other are connected. If `circular` is `true` (as in
 | `facilities` | Yes (required) | A score from **0** (none) to **5** (a lot) for each purpose: `food`, `cafe`, `movie`, `karaoke`, `study`, `walk`. A missing purpose counts as 0. |
 | `updated` | No (for people) | The month you checked the data, e.g. `2026-11` |
 | `source` | No (for people) | Where and how you counted, and the date |
-| `counts` | No | The number of places for purposes with too many places to list, like `{ "cafe": 144 }`. The result shows it as "144 cafés within 700m (about the middle of our stations)". These scores compare our stations with each other (#20), so the result also says how the station compares. |
-| `places` | No | The places that were counted, so people can see why a station got its score. Each place has `"name"` and `"type"` (the purpose). FacilityWriter also writes `"size"` and `"points"`: cinemas are `"big"` (a multiplex, 3 points) or `"small"` (1 point), and parks are `"big"` (a very big park or a Han River park), `"small"`, or `"trail"` (a forest trail). The points of all places add up to the score before the maximum of 5. The console and the GUI show them under the score, like "Why this score: 노고산공원 +3, 경의선숲길 +2, 1 small park +1 (6 points, max 5)". If you add a file by hand, you can leave it as `[]`. |
+| `counts` | Yes (optional): for "Why this score" | The number of places for purposes with too many places to list, like `{ "cafe": 144 }`. The result shows it as "144 cafés within 700m (about the middle of our stations)". These scores compare our stations with each other (#20), so the result also says how the station compares. |
+| `places` | Yes (optional): for "Why this score" | The places that were counted, so people can see why a station got its score. Each place has `"name"` and `"type"` (the purpose). FacilityWriter also writes `"size"` and `"points"`: cinemas are `"big"` (a multiplex, 3 points) or `"small"` (1 point), and parks are `"big"` (a very big park or a Han River park), `"small"`, or `"trail"` (a forest trail). The points of all places add up to the score before the maximum of 5. The console and the GUI show them under the score, like "Why this score: 노고산공원 +3, 경의선숲길 +2, 1 small park +1 (6 points, max 5)". If you add a file by hand, you can leave it as `[]`. |
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for how to score each purpose.
 
@@ -218,7 +222,7 @@ The GUI displays a side-by-side comparison table with:
 - The number of stops and estimated travel time for each person (2–6 people)
 - Error messages for empty or unknown station names
 - Station name suggestions for partial matches
-- Notes about travel time estimates and facility data coverage
+- Notes about the score and travel time estimates
 
 Hover over a table cell or station header to see its full text. Long facility explanations are shortened in the table to keep the results readable. A dash (—) indicates that detailed score information is unavailable.
 
@@ -242,6 +246,7 @@ The original console version is still available with `mvn -q compile exec:java`.
 
 - **Fair (default):** make the longest trip as short as possible, so nobody has to travel much more than the others.
 - **Total:** make everyone's travel added together as small as possible. One person may travel much more than the others.
+- **Ties:** if two stations have the same score and the same travel in the chosen mode, the one with less travel in the other mode comes first. In Total mode, this puts the station where the longest trip is shorter first. If they are still the same, they are sorted by name.
 
 ## Current limitations
 
@@ -250,13 +255,14 @@ The original console version is still available with `mvn -q compile exec:java`.
 - Travel time is an estimate: about **2 minutes per stop**. Transfer time and waiting time are not included.
 - The score (0–100) compares the stations **within one search**, so the top station usually gets 90–100.
 - A **study** score of 0 means that no study café was found with our data and rules (public store data, and only names with "스터디카페"). It does not prove there is none: some study cafés use other names or are registered under other codes (#20).
+- For **walk**, most parks are treated as a circle around one point from the park data. For some big parks, this point is at the edge of the park, not in the middle, so the circle can reach places the park does not. For example, the point of 현충근린공원 is at its south end, so Sadang gets it (+3) although the real park may be more than 700m away. See `data/sources/corrections.json`.
 - Station names can be entered in English or Korean, but recommendation results and station suggestions are currently displayed in English.
 - Korean input requires a compatible font and input method. In some WSL environments, users may need to press Tab or confirm the final character before moving to another input field.
-- In some Windows terminals, Korean text in **console** messages can appear broken (for example, `Unknown station: "��"`). The search itself still works, and the **GUI shows Korean correctly**, so we recommend the GUI for Korean input. This is tracked in a follow-up issue.
+- In some Windows terminals, Korean text and some symbols in **console** messages can appear broken (for example, `Unknown station: "��"`, or `cafés` shown as `caf?s`). The search itself still works, and the **GUI shows them correctly**, so we recommend the GUI. This is tracked in #50.
 
 ## Contributing
 
-We welcome contributions! The easiest way to start is to **add or update facility data for a station you know well**.
+We welcome contributions! The easiest way to start is to **tell us about wrong facility data for a station you know well**, like a closed cinema or a missing park.
 Please read [CONTRIBUTING.md](CONTRIBUTING.md) and our [Code of Conduct](CODE_OF_CONDUCT.md) before you open a pull request.
 
 ## Use of AI tools
