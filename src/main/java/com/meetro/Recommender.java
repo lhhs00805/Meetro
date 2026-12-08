@@ -74,6 +74,7 @@ public class Recommender {
         candidates.sort(Comparator
                 .comparingInt((Candidate c) -> -score(c, minTravel, maxTravel))   // higher score first
                 .thenComparingInt(Candidate::travel)                                // then less travel
+                .thenComparingInt(c -> travel(c.stops(), other(mode)))             // then less travel in the other mode
                 .thenComparing(Candidate::station));                                // then by name (A to Z)
 
         // Step 4: return the top 3
@@ -95,6 +96,11 @@ public class Recommender {
             stops.add(s);
         }
         return stops;
+    }
+
+    /** The travel mode that is not the chosen one, used to break ties. */
+    private static TravelMode other(TravelMode mode) {
+        return mode == TravelMode.LONGEST ? TravelMode.TOTAL : TravelMode.LONGEST;
     }
 
     private static int travel(List<Integer> stops, TravelMode mode) {

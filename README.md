@@ -243,6 +243,7 @@ The original console version is still available with `mvn -q compile exec:java`.
 
 - **Fair (default):** make the longest trip as short as possible, so nobody has to travel much more than the others.
 - **Total:** make everyone's travel added together as small as possible. One person may travel much more than the others.
+- **Ties:** if two stations have the same score and the same travel in the chosen mode, the one with less travel in the other mode comes first. In Total mode, this puts the station where the longest trip is shorter first. If they are still the same, they are sorted by name.
 
 ## Current limitations
 
