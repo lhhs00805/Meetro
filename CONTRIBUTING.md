@@ -13,7 +13,7 @@ Please read our [Code of Conduct](CODE_OF_CONDUCT.md) before you start.
 | --- | --- | --- |
 | Report wrong **facility data** for a station | No | ✅ Yes |
 | Update **facility data** with the tools | Yes (Maven) | After your first PR |
-| Add a **subway line** | No | ✅ Yes |
+| Add a **subway line** | Yes (Maven, and a free data.go.kr key for the facility tools) | After your first PR |
 | Report a **bug** or suggest an idea | No | ✅ Yes |
 | Improve **documentation** (README, this guide) | No | ✅ Yes |
 | Fix a bug or add a **feature** | Yes | After your first PR |
@@ -173,7 +173,7 @@ mvn test
 ### How the scores work
 
 - **movie:** a multiplex (CGV, 롯데시네마, 메가박스, CINE Q) gives 3 points, and other cinemas give 1 point.
-- **walk:** any small parks give 1 point, a forest trail 2, and a very big park (200,000㎡ or more) or a Han River park 3. Each kind counts once.
+- **walk:** any small parks (10,000㎡ to 200,000㎡; our park data has no smaller parks) give 1 point, a forest trail 2, and a very big park (200,000㎡ or more) or a Han River park 3. Each kind counts once.
 - **food, cafe, karaoke, study:** the score ranges compare our stations, so each score from 1 to 5 has about a fifth of the 64 stations. If we add many stations, we should check these ranges again.
 - The points are added up, and the score is at most 5. The exact numbers are in `data/sources/score-rules.json`.
 
@@ -224,7 +224,8 @@ Line files are in `data/lines/`.
 - Follow the [station name rules](#station-and-file-names). A transfer station is recognized when two lines use the same name.
 - If you use public data, write the source in your PR and in the README's **Data sources** section.
 - Run `mvn test` before you open a PR. `LineDataTest` checks that every station has a Korean name and coordinates in the Seoul area, and that a transfer station has the same values in every line file.
-- After you add a line, run the two facility tools (see [Running the tools](#running-the-tools)), so the new stations get facility files.
+- After you add a line, run the two facility tools (see [Running the tools](#running-the-tools)), so the new stations get facility files. `FacilityDataTest` fails until every station on the map has a facility file.
+- If you cannot get a data.go.kr key, open a data issue with the line instead. A team member can run the tools for you.
 
 ---
 

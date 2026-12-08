@@ -95,7 +95,7 @@ This is a real result from the current data. With the "longest trip" mode, Ttuks
 
 ## Data
 
-All data is stored as JSON files, so you can contribute **without writing Java code**.
+All data is stored as JSON files. You can report wrong data **without writing Java code** (see [CONTRIBUTING.md](CONTRIBUTING.md)).
 
 ```
 data/
@@ -151,12 +151,12 @@ Stations listed next to each other are connected. If `circular` is `true` (as in
 | --- | --- | --- |
 | `station` | Yes (required) | The same name as in the line files |
 | `facilities` | Yes (required) | A score from **0** (none) to **5** (a lot) for each purpose: `food`, `cafe`, `movie`, `karaoke`, `study`, `walk`. A missing purpose counts as 0. |
-| `updated` | No (for people) | The month you checked the data, e.g. `2026-11` |
-| `source` | No (for people) | Where and how you counted, and the date |
+| `updated` | No (for people) | The month the tools made the file, e.g. `2026-12`. The tools write it. |
+| `source` | No (for people) | Where the data comes from, the score rules, and the date. The tools write it. |
 | `counts` | Yes (optional): for "Why this score" | The number of places for purposes with too many places to list, like `{ "cafe": 144 }`. The result shows it as "144 cafés within 700m (about the middle of our stations)". These scores compare our stations with each other (#20), so the result also says how the station compares. |
-| `places` | Yes (optional): for "Why this score" | The places that were counted, so people can see why a station got its score. Each place has `"name"` and `"type"` (the purpose). FacilityWriter also writes `"size"` and `"points"`: cinemas are `"big"` (a multiplex, 3 points) or `"small"` (1 point), and parks are `"big"` (a very big park or a Han River park), `"small"`, or `"trail"` (a forest trail). The points of all places add up to the score before the maximum of 5. The console and the GUI show them under the score, like "Why this score: 노고산공원 +3, 경의선숲길 +2, 1 small park +1 (6 points, max 5)". If you add a file by hand, you can leave it as `[]`. |
+| `places` | Yes (optional): for "Why this score" | The places that were counted, so people can see why a station got its score. Each place has `"name"` and `"type"` (the purpose). FacilityWriter also writes `"size"` and `"points"`: cinemas are `"big"` (a multiplex, 3 points) or `"small"` (1 point), and parks are `"big"` (a park of 200,000㎡ or more, or a Han River park), `"small"` (a park of 10,000㎡ to 200,000㎡), or `"trail"` (a forest trail). The points of all places add up to the score before the maximum of 5. The console and the GUI show them under the score, like "Why this score: 노고산공원 +3, 경의선숲길 +2, 1 small park +1 (6 points, max 5)". |
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for how to score each purpose.
+The tools write `counts` and `places` together with the scores, so please do not edit them by hand. See [CONTRIBUTING.md](CONTRIBUTING.md) for how the tools score each purpose and how to report wrong data.
 
 ## Getting started
 
@@ -257,7 +257,7 @@ The original console version is still available with `mvn -q compile exec:java`.
 - A **study** score of 0 means that no study café was found with our data and rules (public store data, and only names with "스터디카페"). It does not prove there is none: some study cafés use other names or are registered under other codes (#20).
 - For **walk**, most parks are treated as a circle around one point from the park data. For some big parks, this point is at the edge of the park, not in the middle, so the circle can reach places the park does not. For example, the point of 현충근린공원 is at its south end, so Sadang gets it (+3) although the real park may be more than 700m away. See `data/sources/corrections.json`.
 - Station names can be entered in English or Korean, but recommendation results and station suggestions are currently displayed in English.
-- Korean input requires a compatible font and input method. In some WSL environments, users may need to press Tab or confirm the final character before moving to another input field.
+- Korean input requires a compatible font and input method. In some WSL environments, users may need to press Tab or confirm the final character before moving to another input field (#60).
 - In some Windows terminals, Korean text and some symbols in **console** messages can appear broken (for example, `Unknown station: "��"`, or `cafés` shown as `caf?s`). The search itself still works, and the **GUI shows them correctly**, so we recommend the GUI. This is tracked in #50.
 
 ## Contributing
