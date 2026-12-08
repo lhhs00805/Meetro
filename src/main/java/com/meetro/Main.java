@@ -19,9 +19,10 @@ public class Main {
             lines = JsonLoader.loadLines(Path.of("data", "lines"));
             koreanNames = JsonLoader.loadKoreanNames(Path.of("data", "lines"));
             facilities = JsonLoader.loadFacilities(Path.of("data", "facilities"));
-        } catch (IOException e) {
+        } catch (IOException | RuntimeException e) {
+            // RuntimeException: a data problem that JsonLoader does not check yet (GuiMain catches it the same way)
             System.out.println("Could not read the data files: " + e.getMessage());
-            System.out.println("Please run Meetro from the project folder (the folder that has data/).");
+            System.out.println("Please check the file named above, and run Meetro from the project folder (the folder that has data/).");
             return;
         }
 
