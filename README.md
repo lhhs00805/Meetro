@@ -132,10 +132,16 @@ Stations listed next to each other are connected. If `circular` is `true` (as in
 ```json
 {
   "station": "Gangnam",
-  "updated": "2026-11",
-  "source": "Naver Map search within 700m of the station, checked 2026-11-19",
-  "facilities": { "food": 5, "cafe": 5, "movie": 4, "karaoke": 5, "study": 5, "walk": 2 },
-  "places": []
+  "updated": "2026-12",
+  "source": "food, cafe, karaoke, study: stores within 700m from 소상공인시장진흥공단 상가(상권)정보 (public data API), scored with score-rules.json (2026-12-07) | movie, walk: cinemas, parks, forest trails, and Han River park entrances within 700m from the data in data/sources/, scored with score-rules.json (2026-12-07)",
+  "facilities": { "food": 5, "cafe": 5, "movie": 5, "karaoke": 4, "study": 4, "walk": 1 },
+  "counts": { "food": 1313, "cafe": 293, "karaoke": 36, "study": 8 },
+  "places": [
+    { "name": "CGV 강남", "type": "movie", "size": "big", "points": 3 },
+    { "name": "메가박스 씨티(강남대로)", "type": "movie", "size": "big", "points": 3 },
+    { "name": "메가박스중앙(주) 강남", "type": "movie", "size": "big", "points": 3 },
+    { "name": "역삼문화공원", "type": "walk", "size": "small", "points": 1 }
+  ]
 }
 ```
 
@@ -145,8 +151,8 @@ Stations listed next to each other are connected. If `circular` is `true` (as in
 | `facilities` | Yes (required) | A score from **0** (none) to **5** (a lot) for each purpose: `food`, `cafe`, `movie`, `karaoke`, `study`, `walk`. A missing purpose counts as 0. |
 | `updated` | No (for people) | The month you checked the data, e.g. `2026-11` |
 | `source` | No (for people) | Where and how you counted, and the date |
-| `counts` | No | The number of places for purposes with too many places to list, like `{ "cafe": 144 }`. The result shows it as "144 cafés within 700m (about the middle of our stations)". These scores compare our stations with each other (#20), so the result also says how the station compares. |
-| `places` | No | The places that were counted, so people can see why a station got its score. Each place has `"name"` and `"type"` (the purpose). FacilityWriter also writes `"size"` and `"points"`: cinemas are `"big"` (a multiplex, 3 points) or `"small"` (1 point), and parks are `"big"` (a very big park or a Han River park), `"small"`, or `"trail"` (a forest trail). The points of all places add up to the score before the maximum of 5. The console and the GUI show them under the score, like "Why this score: 노고산공원 +3, 경의선숲길 +2, 1 small park +1 (6 points, max 5)". If you add a file by hand, you can leave it as `[]`. |
+| `counts` | Yes (optional): for "Why this score" | The number of places for purposes with too many places to list, like `{ "cafe": 144 }`. The result shows it as "144 cafés within 700m (about the middle of our stations)". These scores compare our stations with each other (#20), so the result also says how the station compares. |
+| `places` | Yes (optional): for "Why this score" | The places that were counted, so people can see why a station got its score. Each place has `"name"` and `"type"` (the purpose). FacilityWriter also writes `"size"` and `"points"`: cinemas are `"big"` (a multiplex, 3 points) or `"small"` (1 point), and parks are `"big"` (a very big park or a Han River park), `"small"`, or `"trail"` (a forest trail). The points of all places add up to the score before the maximum of 5. The console and the GUI show them under the score, like "Why this score: 노고산공원 +3, 경의선숲길 +2, 1 small park +1 (6 points, max 5)". If you add a file by hand, you can leave it as `[]`. |
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for how to score each purpose.
 
@@ -252,7 +258,7 @@ The original console version is still available with `mvn -q compile exec:java`.
 
 ## Contributing
 
-We welcome contributions! The easiest way to start is to **add or update facility data for a station you know well**.
+We welcome contributions! The easiest way to start is to **tell us about wrong facility data for a station you know well**, like a closed cinema or a missing park.
 Please read [CONTRIBUTING.md](CONTRIBUTING.md) and our [Code of Conduct](CODE_OF_CONDUCT.md) before you open a pull request.
 
 ## Use of AI tools
