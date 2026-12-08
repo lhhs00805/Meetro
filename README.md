@@ -63,7 +63,6 @@ Three friends start from Gongneung, Hongik Univ., and Gangnam and want to go to 
 
 * Score compares the stations in this search (0-100).
 * Travel time is an estimate (about 2 minutes per stop). Transfer time is not included.
-* Only stations with facility data (64 of 64) can be recommended.
 ```
 
 This is a real result from the current data. With the "longest trip" mode, Ttukseom is first because nobody travels more than 14 stops. Seongsu was not in our old 12-station data, so it could not be recommended before.
@@ -220,7 +219,7 @@ The GUI displays a side-by-side comparison table with:
 - The number of stops and estimated travel time for each person (2–6 people)
 - Error messages for empty or unknown station names
 - Station name suggestions for partial matches
-- Notes about travel time estimates and facility data coverage
+- Notes about the score and travel time estimates
 
 Hover over a table cell or station header to see its full text. Long facility explanations are shortened in the table to keep the results readable. A dash (—) indicates that detailed score information is unavailable.
 
@@ -254,7 +253,7 @@ The original console version is still available with `mvn -q compile exec:java`.
 - A **study** score of 0 means that no study café was found with our data and rules (public store data, and only names with "스터디카페"). It does not prove there is none: some study cafés use other names or are registered under other codes (#20).
 - Station names can be entered in English or Korean, but recommendation results and station suggestions are currently displayed in English.
 - Korean input requires a compatible font and input method. In some WSL environments, users may need to press Tab or confirm the final character before moving to another input field.
-- In some Windows terminals, Korean text in **console** messages can appear broken (for example, `Unknown station: "��"`). The search itself still works, and the **GUI shows Korean correctly**, so we recommend the GUI for Korean input. This is tracked in a follow-up issue.
+- In some Windows terminals, Korean text and some symbols in **console** messages can appear broken (for example, `Unknown station: "��"`, or `cafés` shown as `caf?s`). The search itself still works, and the **GUI shows them correctly**, so we recommend the GUI. This is tracked in #50.
 
 ## Contributing
 
