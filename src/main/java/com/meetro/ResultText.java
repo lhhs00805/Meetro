@@ -26,7 +26,8 @@ public final class ResultText {
             for (int i = 0; i < r.trips().size(); i++) {
                 StationResult.Trip trip = r.trips().get(i);
                 lines.add("   Person " + (i + 1) + " (" + trip.start() + "): "
-                        + trip.stops() + " stops, about " + trip.minutes() + " min");
+                        + trip.stops() + (trip.stops() == 1 ? " stop" : " stops")
+                        + ", about " + trip.minutes() + " min");
             }
             lines.add("   " + capitalize(purpose) + " score: " + r.facilityScore() + " / 5");
             if (!r.reason().isEmpty()) {

@@ -31,8 +31,12 @@ public class ConsoleApp {
     /** Runs until the user chooses not to search again, or the input ends. */
     public void run() {
         out.println("===== Welcome to Meetro =====");
-        out.println("Stations on the map: " + service.totalStations() + " ("
-                + service.stationsWithFacilities() + " have facility data and can be recommended)");
+        if (service.allStationsHaveFacilities()) {
+            out.println("Stations on the map: " + service.totalStations());
+        } else {
+            out.println("Stations on the map: " + service.totalStations() + " ("
+                    + service.stationsWithFacilities() + " have facility data and can be recommended)");
+        }
         try {
             do {
                 searchOnce();

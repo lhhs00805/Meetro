@@ -84,7 +84,8 @@ class RecommenderTest {
 
     @Test
     void breaksTiesByStationName() {
-        // cafe: B and D both have longest trip 3 and cafe 5, so they have the same score
+        // cafe: B and D have the same longest trip (3), the same total (4), and cafe 5,
+        // so only the station name is left to decide the order
         List<Recommendation> result = recommender.recommend(List.of("A", "E"), "cafe", TravelMode.LONGEST);
 
         assertEquals(result.get(0).score(), result.get(1).score());
@@ -115,5 +116,38 @@ class RecommenderTest {
     void rejectsAnUnknownPurpose() {
         assertThrows(IllegalArgumentException.class,
                 () -> recommender.recommend(List.of("A"), "shopping", TravelMode.LONGEST));
+    }
+
+    @Test
+    void totalModeBreaksTiesByTheLongestTrip() {
+        // food from A and E: B, C, and D all have total 4 and food 5, so they have the same score.
+        // C is in the middle (2 + 2), so nobody travels 3 stops. C comes first, then B and D by name.
+        List<Recommendation> result = recommender.recommend(List.of("A", "E"), "food", TravelMode.TOTAL);
+
+        assertEquals(result.get(0).score(), result.get(1).score());
+        assertEquals(List.of("C", "B", "D"), stations(result));
+    }
+
+    @Test
+    void fairModeBreaksTiesByTheTotalTrip() {
+        // food from A, D, and E: B (1, 2, 3) and D (3, 0, 1) both have longest trip 3.
+        // D has less total travel (4 instead of 6), so D comes before B.
+        List<Recommendation> result = recommender.recommend(List.of("A", "D", "E"), "food", TravelMode.LONGEST);
+
+        assertEquals(result.get(1).score(), result.get(2).score());
+        assertEquals(List.of("C", "D", "B"), stations(result));
+    }
+
+    @Test
+    void skipsStationsThatSomeoneCannotReach() {
+        // Two lines that are not connected: A - B and X - Y
+        SubwayGraph twoParts = new SubwayGraph(List.of(
+                new Line("Left", false, List.of("A", "B")),
+                new Line("Right", false, List.of("X", "Y"))));
+        Recommender r = new Recommender(twoParts, List.of(
+                new Facility("B", Map.of("food", 5)),
+                new Facility("Y", Map.of("food", 5))));
+
+        assertEquals(List.of("B"), stations(r.recommend(List.of("A", "B"), "food", TravelMode.LONGEST)));
     }
 }

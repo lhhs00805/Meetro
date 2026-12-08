@@ -63,4 +63,15 @@ class MeetroServiceTest {
         assertEquals(3, service.stationsWithFacilities());
         assertTrue(service.notes().get(2).contains("3 of 5"));
     }
+
+    @Test
+    void noCoverageNoteWhenEveryStationHasFacilityData() {
+        MeetroService full = new MeetroService(
+                new SubwayGraph(List.of(new Line("Test", false, List.of("A", "B")))),
+                List.of(new Facility("A", Map.of("cafe", 1)), new Facility("B", Map.of("cafe", 2))));
+
+        assertTrue(full.allStationsHaveFacilities());
+        assertEquals(2, full.notes().size());
+        assertTrue(full.notes().stream().noneMatch(note -> note.contains("facility data")), full.notes().toString());
+    }
 }

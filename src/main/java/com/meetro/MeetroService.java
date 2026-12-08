@@ -59,16 +59,23 @@ public class MeetroService {
 
     /** Short notes to show under the results, so users know the limits. */
     public List<String> notes() {
-        return List.of(
+        List<String> notes = new ArrayList<>(List.of(
                 "Score compares the stations in this search (0-100).",
                 "Travel time is an estimate (about " + MINUTES_PER_STOP
-                        + " minutes per stop). Transfer time is not included.",
-                "Only stations with facility data (" + stationsWithFacilities + " of "
-                        + graph.stations().size() + ") can be recommended.");
+                        + " minutes per stop). Transfer time is not included."));
+        if (!allStationsHaveFacilities()) {
+            notes.add("Only stations with facility data (" + stationsWithFacilities + " of "
+                    + graph.stations().size() + ") can be recommended.");
+        }
+        return List.copyOf(notes);
     }
 
     public int totalStations() {
         return graph.stations().size();
+    }
+
+    public boolean allStationsHaveFacilities() {
+        return stationsWithFacilities == graph.stations().size();
     }
 
     public int stationsWithFacilities() {
