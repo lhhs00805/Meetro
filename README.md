@@ -293,6 +293,6 @@ Data taken from public sources follows the terms of its original source.
 
 | Name | GitHub | Role |
 | --- | --- | --- |
-| Yoo Myeongju | [@yoomyeongju0113](https://github.com/yoomyeongju0113) | CI Setup & Code Review |
-| Lim Hyunseo | [@lhhs00805](https://github.com/lhhs00805) | Project Lead, Documentation, Data Collection & Java Development |
-| Jeon Hajin | [@jeonhajinn](https://github.com/jeonhajinn) | Subway Data, BFS & Recommendation Algorithm |
+| Yoo Myeongju | [@yoomyeongju0113](https://github.com/yoomyeongju0113) | Project Docs & CI Setup, Public Store Data API, Food/Cafe/Karaoke/Study Data Tools, Store Score Ranges (64-station report), Code Review |
+| Lim Hyunseo | [@lhhs00805](https://github.com/lhhs00805) | Project Lead & Setup, JSON Data Loading, Console & Swing GUI Development, Korean Station Search, GUI Comparison Table, Integration Testing & Release Management |
+| Jeon Hajin | [@jeonhajinn](https://github.com/jeonhajinn) | Subway Line Data (Korean Names & Coordinates), BFS & Recommendation Algorithm, Movie/Walk Data Tools, Score Explanations, Data Validation & Final Docs Review |
